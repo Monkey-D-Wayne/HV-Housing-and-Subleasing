@@ -348,13 +348,18 @@ begin
     'text', public.sublease_text(s), 'hash', public.sublease_hash(s));
 end $$;
 
+-- What a signature covers: the text, plus the landlord's email (it isn't in the text, but it decides who gets to
+-- approve the sublease, so changing it after someone signed clears the signatures too)
+create or replace function public.sublease_sig_key(s public.subleases) returns text
+language sql stable set search_path = public as $$ select public.sublease_hash(s) || '|' || coalesce(lower(s.landlord_email), '') $$;
+
 -- Clears both signatures when what they'd sign changed (called after every change below)
 create or replace function public.sublease_changed(p_id bigint, p_before text, p_who text) returns void
 language plpgsql security definer set search_path = public as $$
 declare s public.subleases;
 begin
   select * into s from public.subleases where id = p_id;
-  if public.sublease_hash(s) = p_before then return; end if;
+  if public.sublease_sig_key(s) = p_before then return; end if;
   update public.subleases set updated_at = now() where id = p_id;
   if s.poster_signed_at is not null or s.student_signed_at is not null then
     update public.subleases set poster_signed_at = null, poster_sig_name = null, poster_sig_hash = null, poster_sig_ip = null, poster_sig_agent = null,
@@ -375,7 +380,7 @@ begin
   if not found or me is distinct from s.poster_id then raise exception 'Only the student who posted the sublet can change these details'; end if;
   if s.status <> 'draft' then raise exception 'This sublease is already signed, so it can''t change. To change it, make a new agreement with the other student and the landlord.'; end if;
   if (select closed_at from public.conversations where id = s.conversation_id) is not null then raise exception 'This chat is closed'; end if;
-  before := public.sublease_hash(s);
+  before := public.sublease_sig_key(s);
   first_time := s.details_saved_at is null;
   p := to_jsonb(s) || coalesce(p, '{}'::jsonb);   -- anything not sent stays as it is
   em := lower(public.sublease_clean(p ->> 'landlord_email'));
@@ -430,7 +435,7 @@ begin
   if not found or me is null or me not in (s.poster_id, s.student_id) then raise exception 'That sublease no longer exists'; end if;
   if s.status <> 'draft' then raise exception 'This sublease is already signed'; end if;
   if nm is null or char_length(nm) < 3 or nm !~ '\S+\s+\S+' then raise exception 'Type your full legal name (first and last), as on your ID'; end if;
-  before := public.sublease_hash(s);
+  before := public.sublease_sig_key(s);
   if me = s.poster_id then update public.subleases set poster_legal_name = nm where id = p_id;
   else update public.subleases set student_legal_name = nm where id = p_id; end if;
   perform public.sublease_log(p_id, case when me = s.poster_id then 'poster' else 'student' end, 'Full name added', nm);
@@ -689,6 +694,7 @@ end $$;
 -- H. Who can call what ------------------------------------------------------------------------------------
 revoke all on function public.req_header(text), public.req_ip(), public.req_agent(), public.sublease_log(bigint, text, text, text),
   public.sublease_note(bigint, text), public.sublease_changed(bigint, text, text), public.sublease_pack(bigint),
+  public.sublease_sig_key(public.subleases),
   public.subleases_due(), public.sublease_apply_chat(bigint, jsonb), public.sublease_text(public.subleases),
   public.sublease_hash(public.subleases), public.sublease_missing(public.subleases) from public, anon, authenticated;
 revoke all on function public.sublease_start(bigint), public.my_sublease(bigint), public.sublease_save(bigint, jsonb),
@@ -733,3 +739,18 @@ select cron.schedule('subleases', '17 * * * *', $job$
     body := '{}'::jsonb,
     timeout_milliseconds := 120000)
 $job$);
+
+-- Z. Tidy-up the Supabase security advisor asks for (safe to run again; at the end of setup.sql, messaging.sql
+-- and subleases.sql, so it's redone whichever file you run last).
+--   * Website visitors never need TRUNCATE, TRIGGER or REFERENCES on any table (the API can't use them anyway).
+--   * Every Rhedr function gets a fixed search_path, so nothing can slip in a look-alike function or table.
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+do $$
+declare f record;
+begin
+  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prokind = 'f' and p.proconfig is null
+              and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') loop
+    execute format('alter function %s set search_path = public, pg_temp', f.sig);
+  end loop;
+end $$;

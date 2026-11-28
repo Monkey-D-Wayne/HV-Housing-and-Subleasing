@@ -123,6 +123,13 @@ begin
       and exists (select 1 from storage.objects o where o.bucket_id = 'lease-proofs' and o.name = new.lease_path);
     if not new.has_lease_doc then new.lease_path := null; end if;
   else new.has_lease_doc := old.has_lease_doc; new.lease_path := old.lease_path; end if;
+  -- the lease proof was for one place: moving the listing (address, unit, building or pin) takes the
+  -- "Lease checked" badge off, and the poster can send proof for the new place
+  if tg_op = 'UPDATE' and old.lease_verified
+     and (new.address is distinct from old.address or new.unit is distinct from old.unit
+          or new.building_id is distinct from old.building_id or new.lat is distinct from old.lat or new.lng is distinct from old.lng) then
+    new.lease_verified := false; new.has_lease_doc := false; new.lease_path := null;
+  end if;
   -- when lease proof is required (site_settings), a post needs one and stays hidden until it's checked
   if tg_op = 'INSERT' and public.lease_required() then
     if not new.has_lease_doc then raise exception 'Add proof that you live there (a lease page or a bill) to post a sublet'; end if;
@@ -170,14 +177,15 @@ create trigger sublet_reported after insert on public.sublet_reports
   for each row execute function public.sublet_reported();
 
 -- 6. Contact details: only signed-in Penn State students can see them --------
+-- The poster's name and unit only. Emails are never shown here: they're shared in the chat once both students sign
+-- the sublease (messaging.sql has the same definition, so running the files in any order is safe).
+drop function if exists public.sublet_contact(bigint);
 create or replace function public.sublet_contact(sid bigint)
-returns table (email text, contact_name text, unit text)
+returns table (contact_name text, unit text)
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.is_psu() then raise exception 'Sign in with your Penn State email to contact the poster'; end if;
-  return query select u.email::text, s.contact_name, s.unit
-    from public.sublets s join auth.users u on u.id = s.user_id
-   where s.id = sid and s.status = 'live';
+  if not public.is_psu() and not public.is_admin() then raise exception 'Sign in with your Penn State email to see this'; end if;
+  return query select s.contact_name, s.unit from public.sublets s where s.id = sid and s.status = 'live';
 end $$;
 revoke all on function public.sublet_contact(bigint) from public, anon;
 grant execute on function public.sublet_contact(bigint) to authenticated;
@@ -639,3 +647,18 @@ select cron.schedule('send-alerts', '*/15 * * * *', $job$
     body := '{}'::jsonb,
     timeout_milliseconds := 60000)
 $job$);
+
+-- Z. Tidy-up the Supabase security advisor asks for (safe to run again; at the end of setup.sql, messaging.sql
+-- and subleases.sql, so it's redone whichever file you run last).
+--   * Website visitors never need TRUNCATE, TRIGGER or REFERENCES on any table (the API can't use them anyway).
+--   * Every Rhedr function gets a fixed search_path, so nothing can slip in a look-alike function or table.
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+do $$
+declare f record;
+begin
+  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prokind = 'f' and p.proconfig is null
+              and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') loop
+    execute format('alter function %s set search_path = public, pg_temp', f.sig);
+  end loop;
+end $$;

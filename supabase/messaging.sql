@@ -356,6 +356,8 @@ language plpgsql security definer set search_path = public as $$
 declare r record; ids bigint[] := '{}'; joined text := n.body; glued text := ''; run boolean := char_length(n.body) <= 6;
         hit boolean := false; j text; g text;
 begin
+  -- only for the message being sent right now (from message_checks): nobody can ask it about someone else's chat
+  if n.sender_id is null or n.sender_id is distinct from auth.uid() or not public.in_chat(n.conversation_id) then return false; end if;
   if run then glued := n.body; end if;
   for r in select m.id, m.body from public.messages m
             where m.conversation_id = n.conversation_id and m.sender_id = n.sender_id and not m.masked
@@ -928,3 +930,18 @@ select cron.schedule('chat-emails', '*/5 * * * *', $job$
     body := '{}'::jsonb,
     timeout_milliseconds := 60000)
 $job$);
+
+-- Z. Tidy-up the Supabase security advisor asks for (safe to run again; at the end of setup.sql, messaging.sql
+-- and subleases.sql, so it's redone whichever file you run last).
+--   * Website visitors never need TRUNCATE, TRIGGER or REFERENCES on any table (the API can't use them anyway).
+--   * Every Rhedr function gets a fixed search_path, so nothing can slip in a look-alike function or table.
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+do $$
+declare f record;
+begin
+  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prokind = 'f' and p.proconfig is null
+              and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') loop
+    execute format('alter function %s set search_path = public, pg_temp', f.sig);
+  end loop;
+end $$;

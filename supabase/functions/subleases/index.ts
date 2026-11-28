@@ -425,7 +425,8 @@ Deno.serve(async (req) => {
     if (body?.test_pdf) {   // a look at the PDF without sending anything: returns a 10-minute link
       const p = await pack(admin, Number(body.test_pdf));
       const bytes = await makePdf(p, ["approved", "declined"].includes(p.s.status), !!body.record);
-      const path = `${p.s.id}/preview-${Date.now()}.pdf`;
+      // previews go in the admins-only records/ folder: a record-copy preview must never land where the students can open it
+      const path = `records/previews/${p.s.id}-${Date.now()}${body.record ? "-record" : ""}.pdf`;
       await admin.storage.from(BUCKET).upload(path, bytes, { contentType: "application/pdf", upsert: true });
       const { data: u } = await admin.storage.from(BUCKET).createSignedUrl(path, 600);
       return json({ url: u?.signedUrl });
