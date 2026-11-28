@@ -43,6 +43,7 @@ function signIn(){
 
 async function render(){
   if(view==="chats")return renderChats();
+  if(view==="subleases")return renderSubleases();
   const [{data:set},{data:rows,error}]=await Promise.all([sb.from("site_settings").select("*").eq("id",1).maybeSingle(),sb.rpc("lease_queue",{p_done:view==="done"})]);
   if(error){$("#app").innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
   const s=set||{lease_proof_required:false,auto_approve_green:false};
@@ -91,7 +92,29 @@ async function onAction(e){
   }catch(x){toast(x.message||String(x))}finally{b.disabled=false}
 }
 
-function tabs(){return `<div class="tabsw"><button data-v="open" aria-pressed="${view==="open"}">Waiting</button><button data-v="done" aria-pressed="${view==="done"}">Decided</button><button data-v="chats" aria-pressed="${view==="chats"}">Chat reports</button></div>`}
+function tabs(){return `<div class="tabsw"><button data-v="open" aria-pressed="${view==="open"}">Waiting</button><button data-v="done" aria-pressed="${view==="done"}">Decided</button><button data-v="chats" aria-pressed="${view==="chats"}">Chat reports</button><button data-v="subleases" aria-pressed="${view==="subleases"}">Subleases</button></div>`}
+
+/* subleases signed on Rhedr (supabase/subleases.sql). Rhedr's copy of each signed PDF is kept in the private
+   "subleases" storage folder; "Open PDF" shows it through a link that works for 5 minutes. */
+const SUBST={draft:"Being signed",signed:"Waiting for landlord",approved:"Landlord approved",declined:"Landlord declined",void:"Cancelled"};
+const SUBCLS={draft:"res-waiting",signed:"res-yellow",approved:"res-green",declined:"res-red",void:"res-red"};
+async function renderSubleases(){
+  const [{data:st},{data:rows,error}]=await Promise.all([sb.rpc("sublease_stats"),sb.rpc("sublease_admin_list")]);
+  if(error){$("#app").innerHTML=`${tabs()}<p class="err">${esc(/function|does not exist|column/i.test(error.message)?"Run supabase/subleases.sql in the SQL Editor (see SUBLETS-SETUP.md section 10), then reload.":error.message)}</p>`;wireTabs();return}
+  const x=st?.[0]||{};
+  $("#app").innerHTML=`${tabs()}<p class="meta">${x.drafts??0} being signed · ${x.waiting_landlord??0} waiting for the landlord · ${x.approved??0} approved · ${x.declined??0} declined</p>
+  <div id="list">${(rows||[]).length?rows.map(r=>`<div class="chk" data-sid="${r.id}"><div class="top"><div><h3>R-${r.id} · ${esc(r.sublet_title||r.address||"Sublease")}</h3>
+    <div class="meta">${esc(r.address||"")} · ${dt(r.start_date)} to ${dt(r.end_date)} · ${fmt(r.rent)}/mo${r.deposit!=null?` · deposit ${fmt(r.deposit)}`:""}</div></div><span class="res ${SUBCLS[r.status]||""}">${esc(SUBST[r.status]||r.status)}</span></div>
+    <div class="cols"><dl><dt>Poster</dt><dd>${esc(r.poster_name||"–")} · ${esc(r.poster_email||"")}</dd><dt>Subtenant</dt><dd>${esc(r.student_name||"–")} · ${esc(r.student_email||"")}</dd></dl>
+    <dl><dt>Landlord</dt><dd>${esc(r.landlord_name||"–")}${r.landlord_email?` · ${esc(r.landlord_email)}`:""}</dd><dt>Signed</dt><dd>${r.signed_at?dt(r.signed_at):"not yet"}${r.signed_at&&!r.signed_emailed_at?" · emails not sent yet":""}</dd>
+    ${r.landlord_decided_at?`<dt>Landlord</dt><dd>${esc(r.landlord_status)} ${dt(r.landlord_decided_at)}${r.landlord_note?` · "${esc(r.landlord_note)}"`:""}</dd>`:""}</dl></div>
+    ${r.signed_at||r.poster_signed_at||r.student_signed_at?`<details class="meta" style="margin-top:8px"><summary>Signature records (not on the parties\' PDF)</summary>${r.poster_signed_at?`Poster signed ${new Date(r.poster_signed_at).toLocaleString()} · IP ${esc(r.poster_sig_ip||"–")} · ${esc(r.poster_sig_agent||"")}<br>`:""}${r.student_signed_at?`Subtenant signed ${new Date(r.student_signed_at).toLocaleString()} · IP ${esc(r.student_sig_ip||"–")} · ${esc(r.student_sig_agent||"")}<br>`:""}${r.landlord_ip?`Landlord answered from IP ${esc(r.landlord_ip)}`:""}</details>`:""}
+    ${r.pdf_path||r.record_path?`<div class="acts">${r.pdf_path?`<button class="btn" data-pdf="${esc(r.pdf_path)}">Parties' PDF</button>`:""}${r.record_path?`<button class="btn" data-pdf="${esc(r.record_path)}" title="With emails, IP addresses, devices and the full log. For your records only.">Record copy (confidential)</button>`:""}</div>`:""}</div>`).join(""):`<p class="empty">No subleases yet. One appears here when two students tap "We agreed on Rhedr".</p>`}</div>`;
+  wireTabs();
+  $("#list").onclick=async e=>{const b=e.target.closest("button[data-pdf]");if(!b)return;b.disabled=true;
+    const {data,error}=await sb.storage.from("subleases").createSignedUrl(b.dataset.pdf,300);b.disabled=false;
+    if(error){toast(error.message);return}window.open(data.signedUrl,"_blank","noopener")};
+}
 
 /* reported and flagged chats (supabase/messaging.sql). You only see a chat when a student reports it or Rhedr flags
    someone for trying to share contact info. "Limit" stops that student sending messages (they can still read). */

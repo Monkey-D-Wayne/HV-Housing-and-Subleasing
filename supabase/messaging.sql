@@ -7,8 +7,8 @@
 --   * Until BOTH students tap "We agreed on Rhedr", the database hides phone numbers, emails, links and
 --     Venmo / Cash App / Instagram style handles in every message before it is saved, also when they're
 --     disguised or split over several messages (section B and C), with a quick AI check on suspicious ones.
---   * Once both agreed, each sees the other's psu.edu email in the chat. (Signing the sublease on Rhedr,
---     step 4, will replace this simple "both agreed" switch.)
+--   * Once both agreed, Rhedr makes a sublease for them to sign (supabase/subleases.sql). Each sees the other's
+--     psu.edu email only after BOTH signed it (conversations.contact_shared_at). Until then messages stay masked.
 --   * Only the two students in a chat can read it (row level security). Admins see a chat only when one
 --     of the two reports it.
 --   * The chat-emails Edge Function emails "You have a new message" through Resend (section F).
@@ -24,7 +24,7 @@ create table if not exists public.conversations (
   student_name       text check (char_length(student_name) between 1 and 40),
   poster_agreed_at   timestamptz,
   student_agreed_at  timestamptz,
-  agreed_at          timestamptz,              -- both agreed: contact details are shared and messages aren't masked
+  agreed_at          timestamptz,              -- both tapped "We agreed on Rhedr": the sublease to sign is made
   closed_at          timestamptz,
   closed_by          uuid,
   last_message_at    timestamptz not null default now(),
@@ -37,6 +37,17 @@ create table if not exists public.conversations (
 );
 create index if not exists conversations_poster on public.conversations (poster_id, last_message_at desc);
 create index if not exists conversations_student on public.conversations (student_id, last_message_at desc);
+
+-- contact_shared_at: both signed the sublease on Rhedr (subleases.sql), so emails are shown and messages aren't masked.
+-- deal_status: where the sublease is (draft, signed, approved, declined), for the inbox. Set by subleases.sql.
+-- The first time this runs, chats that were already agreed keep their emails shown (they already saw them).
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'conversations' and column_name = 'contact_shared_at') then
+    alter table public.conversations add column contact_shared_at timestamptz;
+    update public.conversations set contact_shared_at = agreed_at where agreed_at is not null;
+  end if;
+end $$;
+alter table public.conversations add column if not exists deal_status text;
 
 create table if not exists public.messages (
   id              bigint generated always as identity primary key,
@@ -447,7 +458,7 @@ begin
     raise exception 'You''re sending messages very fast. Wait a minute and try again.'; end if;
   if (select count(*) from public.messages x where x.sender_id = new.sender_id and x.created_at > now() - interval '1 day') >= 400 then
     raise exception 'That''s the message limit for today. Try again tomorrow.'; end if;
-  if c.agreed_at is null then
+  if c.contact_shared_at is null then
     -- a few letters at a time, over and over, is how people spell out a number or email past the filter:
     -- a 4th very short message (5 characters or less) in a row, with no reply from the other student in between
     if char_length(new.body) <= 5 and (
@@ -520,14 +531,14 @@ create trigger message_after after insert on public.messages for each row execut
 -- C2. The AI check -----------------------------------------------------------------------------------------
 -- The chat-emails Edge Function gets {"check_message": id}, asks Claude (a small, cheap model) whether the message,
 -- read with the chat around it, is a way of sharing contact info, and if so calls this to hide it. Only the
--- sender's own messages in a chat that isn't agreed yet can be hidden this way.
+-- sender's own messages in a chat whose sublease isn't signed yet can be hidden this way.
 create or replace function public.chat_ai_hide(p_msg bigint, p_ids bigint[]) returns int
 language plpgsql security definer set search_path = public as $$
 declare m public.messages; n int;
 begin
   select * into m from public.messages where id = p_msg;
   if not found or m.sender_id is null then return 0; end if;
-  if (select agreed_at from public.conversations where id = m.conversation_id) is not null then return 0; end if;
+  if (select contact_shared_at from public.conversations where id = m.conversation_id) is not null then return 0; end if;
   insert into public.message_originals (message_id, conversation_id, sender_id, original, caught_by)
     select id, conversation_id, sender_id, body, 'ai' from public.messages
      where conversation_id = m.conversation_id and sender_id = m.sender_id and not masked
@@ -607,10 +618,12 @@ begin
 end $$;
 
 -- Your chats, newest first, with what the inbox needs
+drop function if exists public.my_chats();
 create or replace function public.my_chats()
 returns table (id bigint, sublet_id bigint, sublet_title text, photo text, price int, building_name text, address text,
                i_am text, other_name text, last_body text, last_from_me boolean, last_at timestamptz, unread int,
-               i_agreed boolean, they_agreed boolean, agreed_at timestamptz, closed_at timestamptz, listed boolean)
+               i_agreed boolean, they_agreed boolean, agreed_at timestamptz, closed_at timestamptz, listed boolean,
+               contact_shared_at timestamptz, deal_status text)
 language sql stable security definer set search_path = public as $$
   select c.id, c.sublet_id, coalesce(s.title, c.sublet_title), s.photos[1], s.price, s.building_name, s.address,
          case when c.poster_id = auth.uid() then 'poster' else 'student' end,
@@ -623,7 +636,8 @@ language sql stable security definer set search_path = public as $$
          case when c.poster_id = auth.uid() then c.poster_agreed_at else c.student_agreed_at end is not null,
          case when c.poster_id = auth.uid() then c.student_agreed_at else c.poster_agreed_at end is not null,
          c.agreed_at, c.closed_at,
-         coalesce(s.status = 'live' and s.end_date >= public.local_today(), false)
+         coalesce(s.status = 'live' and s.end_date >= public.local_today(), false),
+         c.contact_shared_at, c.deal_status
     from public.conversations c
     left join public.sublets s on s.id = c.sublet_id
     left join lateral (select m.body, m.sender_id from public.messages m where m.conversation_id = c.id order by m.id desc limit 1) lm on true
@@ -640,8 +654,8 @@ language sql security definer set search_path = public as $$
    where c.id = p_conv and auth.uid() in (c.poster_id, c.student_id) $$;
 revoke all on function public.chat_read(bigint) from public, anon;
 
--- "We agreed on Rhedr". When both have tapped it, contact details are shared. Either side can take it back
--- until the other one also taps it; after that it stays (step 4, signing, builds on it).
+-- "We agreed on Rhedr". When both have tapped it, Rhedr makes the sublease for them to sign (subleases.sql).
+-- Either side can take it back until the other one also taps it; after that it stays.
 create or replace function public.agree_deal(p_conv bigint, p_agree boolean default true)
 returns timestamptz language plpgsql security definer set search_path = public as $$
 declare c public.conversations; me uuid := auth.uid(); poster boolean; nm text;
@@ -662,11 +676,15 @@ begin
   end if;
   if c.poster_agreed_at is not null and c.student_agreed_at is not null then
     update public.conversations set agreed_at = now() where id = p_conv returning * into c;
-    insert into public.messages (conversation_id, sender_id, body) values (p_conv, null,
-      'You both agreed on Rhedr. Your psu.edu emails are now shown at the top of this chat. Next: ask the landlord for their sublease form, and see the place before you pay.');
+    if to_regprocedure('public.sublease_create(bigint)') is not null then
+      execute 'select public.sublease_create($1)' using p_conv;   -- the sublease to sign, with its own note in the chat
+    else
+      insert into public.messages (conversation_id, sender_id, body) values (p_conv, null,
+        'You both agreed on Rhedr. Next: sign the sublease on Rhedr. You''ll see each other''s psu.edu email once you both sign.');
+    end if;
   elsif p_agree then
     insert into public.messages (conversation_id, sender_id, body) values (p_conv, null,
-      nm || ' tapped "We agreed on Rhedr". Once you tap it too, you''ll both see each other''s email.');
+      nm || ' tapped "We agreed on Rhedr". Once you tap it too, Rhedr makes your sublease to sign.');
   else
     insert into public.messages (conversation_id, sender_id, body) values (p_conv, null, nm || ' took back "We agreed on Rhedr".');
   end if;
@@ -674,7 +692,7 @@ begin
   return c.agreed_at;
 end $$;
 
--- The other student's details, only after you both agreed
+-- The other student's details, only after you both signed the sublease
 create or replace function public.chat_contact(p_conv bigint)
 returns table (name text, email text, unit text, address text)
 language plpgsql stable security definer set search_path = public as $$
@@ -682,7 +700,7 @@ declare c public.conversations;
 begin
   select * into c from public.conversations where id = p_conv;
   if not found or auth.uid() not in (c.poster_id, c.student_id) then raise exception 'That chat no longer exists'; end if;
-  if c.agreed_at is null then raise exception 'Contact details are shared once you both agree on Rhedr'; end if;
+  if c.contact_shared_at is null then raise exception 'Contact details are shared once you both sign the sublease on Rhedr'; end if;
   return query
     select case when c.poster_id = auth.uid() then coalesce(c.student_name, 'The student') else coalesce(nullif(trim(s.contact_name), ''), 'The poster') end,
            u.email::text, s.unit, s.address
@@ -817,10 +835,10 @@ drop trigger if exists zy_sublet_mask on public.sublets;
 create trigger zy_sublet_mask before insert or update of description, roommates on public.sublets
   for each row when (current_user in ('authenticated','anon')) execute function public.sublet_mask();
 
--- When the hiding rules get stricter, apply them to what's already saved too (chats not yet agreed, and listings)
+-- When the hiding rules get stricter, apply them to what's already saved too (chats not yet signed, and listings)
 update public.messages m set body = public.mask_message(m.body), masked = true
   from public.conversations c
- where c.id = m.conversation_id and c.agreed_at is null and m.sender_id is not null and not m.masked
+ where c.id = m.conversation_id and c.contact_shared_at is null and m.sender_id is not null and not m.masked
    and public.mask_message(m.body) is distinct from m.body;
 update public.sublets s set description = public.mask_text(s.description), roommates = public.mask_text(s.roommates)
  where public.mask_text(s.description) is distinct from s.description
@@ -830,7 +848,7 @@ update public.sublets s set description = public.mask_text(s.description), roomm
 select public.chat_autoflag(x.conversation_id, x.sender_id)
   from (select m.conversation_id, m.sender_id from public.messages m
           join public.conversations c on c.id = m.conversation_id
-         where m.masked and m.sender_id is not null and c.agreed_at is null and c.closed_at is null
+         where m.masked and m.sender_id is not null and c.contact_shared_at is null and c.closed_at is null
          group by 1, 2 having count(*) >= 3) x
  where not exists (select 1 from public.chat_reports r where r.conversation_id = x.conversation_id and r.user_id = x.sender_id and r.auto);
 
@@ -861,7 +879,7 @@ language sql stable security definer set search_path = public as $$
   select x.id, x.side, u.email::text,
          case when x.side = 'poster' then coalesce(nullif(trim(s.contact_name), ''), 'there') else coalesce(x.student_name, 'there') end,
          case when x.side = 'poster' then coalesce(x.student_name, 'A Penn State student') else coalesce(nullif(trim(s.contact_name), ''), 'The poster') end,
-         coalesce(s.title, x.sublet_title), n.unread, n.last_body, x.agreed_at is not null
+         coalesce(s.title, x.sublet_title), n.unread, n.last_body, x.contact_shared_at is not null
     from sides x
     join auth.users u on u.id = x.to_id and u.email_confirmed_at is not null
     left join public.sublets s on s.id = x.sublet_id
