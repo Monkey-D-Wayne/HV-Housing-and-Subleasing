@@ -192,13 +192,13 @@ function demoChat(who){
   const rd=()=>{try{return JSON.parse(localStorage.getItem(CK)||"null")||{n:0,c:[],m:[]}}catch(e){return {n:0,c:[],m:[]}}};
   const wr=x=>{try{localStorage.setItem(CK,JSON.stringify(x))}catch(e){}};
   const L=[];const fire=ev=>setTimeout(()=>L.forEach(f=>f(ev)),0);
-  const add=(db,cid,sender,body)=>{const c=db.c.find(x=>x.id===cid);const t=String(body).trim();const mk=!!sender&&!c.agreed_at?maskMessage(t):t;
+  const add=(db,cid,sender,body)=>{const c=db.c.find(x=>x.id===cid);const t=String(body).trim();const mk=!!sender&&!c.contact_shared_at?maskMessage(t):t;
     const m={id:++db.n,created_at:new Date().toISOString(),conversation_id:cid,sender_id:sender,body:mk||HID,masked:mk!==t};db.m.push(m);c.last_at=m.created_at;if(sender===who()?.id)c.read=m.created_at;return m};
   const later=(f,ms=1400)=>setTimeout(()=>{const db=rd();const ev=f(db);wr(db);if(ev)fire(ev)},ms);
   const shape=c=>{const db=rd(),ms=db.m.filter(m=>m.conversation_id===c.id),last=ms[ms.length-1]||{};const s=byId[c.sublet_id];
     return {id:c.id,sublet_id:c.sublet_id,sublet_title:c.title,photo:s?.photos?.[0]||null,price:s?.price,building_name:s?.building_name,address:s?.address,i_am:"student",other_name:c.poster_name,
       last_body:last.body||"",last_from_me:last.sender_id===who()?.id,last_at:c.last_at,unread:ms.filter(m=>m.sender_id!==who()?.id&&m.created_at>(c.read||"")).length,
-      i_agreed:!!c.me_ok,they_agreed:!!c.them_ok,agreed_at:c.agreed_at||null,closed_at:c.closed_at||null,listed:!!s}};
+      i_agreed:!!c.me_ok,they_agreed:!!c.them_ok,agreed_at:c.agreed_at||null,closed_at:c.closed_at||null,listed:!!s,contact_shared_at:c.contact_shared_at||null,deal_status:c.deal||null}};
   const mine=c=>c.student===who()?.id;
   return {
     async chats(){const u=who();if(!u)return [];return rd().c.filter(mine).map(shape).sort((a,b)=>String(b.last_at).localeCompare(String(a.last_at)))},
@@ -212,16 +212,48 @@ function demoChat(who){
     async send(cid,body){const u=who();const db=rd();const c=db.c.find(x=>x.id===cid&&mine(x));if(!c)throw new Error("That chat no longer exists");if(c.closed_at)throw new Error("This chat is closed");
       const m=add(db,cid,u.id,body);wr(db);return m},
     async agree(cid,yes){const db=rd();const c=db.c.find(x=>x.id===cid&&mine(x));if(!c||c.agreed_at)return;c.me_ok=!!yes;
-      add(db,cid,null,yes?`${c.name||"You"} tapped "We agreed on Rhedr". Once you tap it too, you'll both see each other's email.`:`${c.name||"You"} took back "We agreed on Rhedr".`);c.read=new Date().toISOString();wr(db);
+      add(db,cid,null,yes?`${c.name||"You"} tapped "We agreed on Rhedr". Once you tap it too, Rhedr makes your sublease to sign.`:`${c.name||"You"} took back "We agreed on Rhedr".`);c.read=new Date().toISOString();wr(db);
       if(yes)later(db=>{const x=db.c.find(y=>y.id===cid);if(!x||!x.me_ok||x.agreed_at)return null;x.them_ok=true;x.agreed_at=new Date().toISOString();
-        add(db,cid,null,"You both agreed on Rhedr. Your psu.edu emails are now shown at the top of this chat. Next: ask the landlord for their sublease form, and see the place before you pay.");return {type:"chat",row:{id:cid}}})},
-    async chatContact(cid){const c=rd().c.find(x=>x.id===cid&&mine(x));if(!c?.agreed_at)throw new Error("Contact details are shared once you both agree on Rhedr");const s=byId[c.sublet_id];
+        makeSub(db,x);return {type:"chat",row:{id:cid}}})},
+    async chatContact(cid){const c=rd().c.find(x=>x.id===cid&&mine(x));if(!c?.contact_shared_at)throw new Error("Contact details are shared once you both sign the sublease on Rhedr");const s=byId[c.sublet_id];
       return {name:c.poster_name,email:"example.poster@psu.edu",unit:s?.unit||"",address:s?.address||""}},
     async readChat(cid){const db=rd();const c=db.c.find(x=>x.id===cid&&mine(x));if(c){c.read=new Date().toISOString();wr(db)}},
     async closeChat(cid){const db=rd();const c=db.c.find(x=>x.id===cid&&mine(x));if(!c||c.closed_at)return;c.closed_at=new Date().toISOString();add(db,cid,null,"This chat was closed. Neither of you can send more messages here.");c.read=new Date().toISOString();wr(db)},
     async reportChat(cid,reason){return true},
+    // the sublease, in demo mode: "the poster" fills it in, signs after you and the landlord approves, by themselves
+    async sublease(cid){const db=rd();const c=db.c.find(x=>x.id===cid&&mine(x));return c?.sub?subView(c):null},
+    async startSublease(cid){const db=rd();const c=db.c.find(x=>x.id===cid&&mine(x));if(c&&c.agreed_at&&!c.sub){makeSub(db,c);wr(db)}},
+    async saveSublease(){throw new Error("Only the student who posted the sublet can change these details")},
+    async subleaseName(id,name){const db=rd();const c=db.c.find(x=>x.sub?.id===id&&mine(x));const nm=String(name||"").trim().replace(/\s+/g," ");
+      if(!/\S+\s+\S+/.test(nm))throw new Error("Type your full legal name (first and last), as on your ID");subEdit(db,c,()=>{c.sub.student_legal_name=nm});wr(db);return subView(c)},
+    async signSublease(id,name,hash){const db=rd();const c=db.c.find(x=>x.sub?.id===id&&mine(x));const v=subView(c);
+      if(v.missing.length)throw new Error("Before signing, the sublease needs "+v.missing.join(", "));if(hash!==v.hash)throw new Error("The sublease changed while you were reading it. Read the new version and sign again.");
+      if(String(name).trim().toLowerCase().replace(/\s+/g," ")!==c.sub.student_legal_name.toLowerCase())throw new Error("Type your name exactly as it appears in the sublease: "+c.sub.student_legal_name);
+      c.sub.student_signed_at=new Date().toISOString();c.sub.student_sig_name=String(name).trim();add(db,cid0(c),null,c.sub.student_legal_name+" signed the sublease. Waiting for the poster to sign.");wr(db);
+      later(db=>{const x=db.c.find(y=>y.id===c.id);if(!x?.sub||x.sub.status!=="draft")return null;const t=new Date().toISOString();Object.assign(x.sub,{poster_signed_at:t,poster_sig_name:x.sub.poster_legal_name,status:"signed",signed_at:t,landlord_status:"pending",landlord_sent_at:t,pdf_path:"demo.pdf"});
+        x.contact_shared_at=t;x.deal="signed";add(db,x.id,null,`You both signed the sublease. Your psu.edu emails are now shown at the top of this chat. Rhedr is emailing you each the signed PDF and asking ${x.sub.landlord_name} to approve it. Don't move in or hand over keys until the landlord approves.`);
+        later(db=>{const z=db.c.find(y=>y.id===c.id);if(!z?.sub||z.sub.landlord_status!=="pending")return null;Object.assign(z.sub,{status:"approved",landlord_status:"approved",landlord_decided_at:new Date().toISOString(),landlord_decider:"Pat Rivera"});z.deal="approved";
+          add(db,z.id,null,`The landlord approved your sublease (Pat Rivera, for ${z.sub.landlord_name}). It's in effect. Rhedr is emailing you both the final PDF.`);return {type:"chat",row:{id:z.id}}},5000);
+        return {type:"chat",row:{id:x.id}}},2200);
+      return subView(c)},
+    async resendLandlord(){throw new Error("Only the student who posted the sublet can do this")},
+    async subleasePdf(){throw new Error("In demo mode there's no PDF. On the live site you get the signed PDF here and by email.")},
     onChat(f){L.push(f);return ()=>{const i=L.indexOf(f);if(i>=0)L.splice(i,1)}}
   };
+  function cid0(c){return c.id}
+  function makeSub(db,c){const s=byId[c.sublet_id]||{};
+    c.sub={id:c.id,status:"draft",template:"R1 (Nov 2026)",template_reviewed:false,poster_legal_name:null,student_legal_name:null,space:s.space||"room",address:s.address?s.address+", State College, PA":null,unit:s.unit||null,
+      start_date:s.start_date||null,end_date:s.end_date||null,rent:s.price||null,rent_due_day:1,deposit:null,utilities_included:!!s.utilities,utilities_note:null,furnished:!!s.furnished,landlord_name:null,landlord_email:null,extra_terms:null,
+      filled_from_chat:[],details_saved_at:null,landlord_status:"not_sent",payment_status:"off_rhedr"};c.deal="draft";
+    add(db,c.id,null,`You both agreed on Rhedr, so Rhedr made your sublease from the listing. Next: ${c.poster_name} checks the details and adds the landlord, you both type your full name, and you both sign. Tap "Sublease" at the top of this chat. You'll see each other's psu.edu email once you both sign.`);
+    later(db=>{const x=db.c.find(y=>y.id===c.id);if(!x?.sub||x.sub.details_saved_at)return null;
+      Object.assign(x.sub,{poster_legal_name:"Jordan Example",deposit:Math.round((x.sub.rent||600)/2),landlord_name:"Example Property Management",landlord_email:"l•••@example-pm.com",details_saved_at:new Date().toISOString()});
+      add(db,x.id,null,"Jordan Example checked the sublease details. Open \"Sublease\" to read it, type your full name and sign.");return {type:"chat",row:{id:x.id}}},2500)}
+  function subEdit(db,c,f){const before=subView(c).hash;f();if(subView(c).hash!==before&&(c.sub.poster_signed_at||c.sub.student_signed_at)){c.sub.poster_signed_at=c.sub.student_signed_at=null;add(db,c.id,null,"The sublease changed, so the signatures were cleared. Please read it again and sign.")}}
+  function subView(c){const s=c.sub;const text=window.RhedrSublease.demoText(s);let h=0;for(const ch of text)h=(h*31+ch.charCodeAt(0))|0;
+    const missing=[!s.poster_legal_name&&"the poster's full legal name",!s.student_legal_name&&"the subtenant's full legal name",!s.address&&"the address",(!s.start_date||!s.end_date)&&"the dates",s.rent==null&&"the monthly rent",
+      s.deposit==null&&"the deposit (0 if none)",!s.landlord_name&&"the landlord's name",!s.landlord_email&&"the landlord's email",!s.details_saved_at&&"the poster checking the details"].filter(Boolean);
+    return {...s,i_am:"student",missing,text,hash:"demo"+h}}
 }
 function liveApi(){
   let sb=null,user=null;const listeners=[];
@@ -285,6 +317,14 @@ function liveApi(){
     async readChat(cid){await ready;if(user)await sb.rpc("chat_read",{p_conv:cid})},
     async closeChat(cid){await ready;need();const {error}=await sb.rpc("chat_close",{p_conv:cid});err(error)},
     async reportChat(cid,reason){await ready;need();const {error}=await sb.rpc("chat_report",{p_conv:cid,p_reason:reason});err(error);return true},
+    // the sublease to sign (supabase/subleases.sql)
+    async sublease(cid){await ready;need();const {data,error}=await sb.rpc("my_sublease",{p_conv:cid});if(error&&/Could not find the function/i.test(error.message))return null;err(error);return data||null},
+    async startSublease(cid){await ready;need();const {error}=await sb.rpc("sublease_start",{p_conv:cid});if(error&&/Could not find the function/i.test(error.message))throw new Error("Signing on Rhedr isn't switched on yet. Try again soon.");err(error)},
+    async saveSublease(id,p){await ready;need();const {data,error}=await sb.rpc("sublease_save",{p_id:id,p});err(error);return data},
+    async subleaseName(id,name){await ready;need();const {data,error}=await sb.rpc("sublease_set_name",{p_id:id,p_name:name});err(error);return data},
+    async signSublease(id,name,hash){await ready;need();const {data,error}=await sb.rpc("sublease_sign",{p_id:id,p_name:name,p_hash:hash,p_consent:true});err(error);return data},
+    async resendLandlord(id,email){await ready;need();const {data,error}=await sb.rpc("sublease_landlord_resend",{p_id:id,p_email:email});err(error);return data},
+    async subleasePdf(path){await ready;need();const {data,error}=await sb.storage.from("subleases").createSignedUrl(path,300,{download:true});err(error);return data.signedUrl},
     // live updates (Supabase Realtime); the page also checks every few seconds in case they're off
     onChat(f){let ch=null,off=false;ready.then(()=>{if(off)return;ch=sb.channel("rhedr-chat-"+Math.random().toString(36).slice(2))
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>f({type:"message",row:p.new}))
@@ -455,22 +495,22 @@ async function openMine(){const d=$("#mine");$("#minebody").innerHTML=`<button c
   draw()}
 
 /* ---------- messages between students ---------- */
-// Emails and phone numbers stay hidden (the database masks them) until both students tap "We agreed on Rhedr".
+// Emails and phone numbers stay hidden (the database masks them) until both students sign the sublease on Rhedr.
 let CHATS=[],CHAT=null,MSGS=[],MYIDS=new Set(),chatT=null,threadPoll=null,chatOff=null;
 const ago=t=>{const d=(Date.now()-new Date(t))/1000;return d<60?"now":d<3600?Math.floor(d/60)+" min":d<86400?Math.floor(d/3600)+" h":new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric"})};
 const clock=t=>new Date(t).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-const chatKey=c=>c?[c.agreed_at,c.i_agreed,c.they_agreed,c.closed_at].join("|"):"";
+const chatKey=c=>c?[c.agreed_at,c.i_agreed,c.they_agreed,c.closed_at,c.contact_shared_at,c.deal_status].join("|"):"";
 function setUnread(){const b=$("#msgbtn");b.hidden=!USER;const n=CHATS.reduce((a,c)=>a+(c.unread||0),0);const el=$("#msgn");el.textContent=n>9?"9+":String(n);el.hidden=!n;b.setAttribute("aria-label",n?`Messages, ${n} unread`:"Messages")}
 async function refreshChats(){if(!USER){CHATS=[];setUnread();return}
   try{CHATS=await API.chats()}catch(e){console.error(e);return}setUnread();
   if(!$("#chat").open)return;
   if(!CHAT)drawInbox();
-  else{const c=CHATS.find(x=>x.id===CHAT.id);if(c){const changed=chatKey(c)!==chatKey(CHAT);CHAT=c;if(changed){drawDeal();drawComposer();loadMsgs()}}}}
+  else{const c=CHATS.find(x=>x.id===CHAT.id);if(c){const changed=chatKey(c)!==chatKey(CHAT);CHAT=c;if(changed){if(SUBVIEW)openSublease(c.id,true);else{drawDeal();drawComposer();loadMsgs()}}}}}
 const refreshSoon=()=>{clearTimeout(chatT);chatT=setTimeout(refreshChats,500)};
 function onChatEvent(ev){
   // a message Rhedr hid after it was sent (the AI check, or the next piece of a split number): swap the text in place
   if(ev.type==="message_hidden"&&CHAT&&ev.row.conversation_id===CHAT.id){const m=MSGS.find(x=>x.id===ev.row.id);if(m&&m.body!==ev.row.body){m.body=ev.row.body;m.masked=ev.row.masked;drawMsgs()}}
-  if(ev.type==="message"&&CHAT&&ev.row.conversation_id===CHAT.id&&$("#chat").open){if(!MSGS.some(m=>m.id===ev.row.id)){MSGS.push(ev.row);drawMsgs();if(document.visibilityState==="visible")API.readChat(CHAT.id).then(refreshSoon)}}
+  if(ev.type==="message"&&CHAT&&ev.row.conversation_id===CHAT.id&&$("#chat").open){if(!MSGS.some(m=>m.id===ev.row.id)){MSGS.push(ev.row);drawMsgs();if(!ev.row.sender_id){if(SUBVIEW)openSublease(CHAT.id,true);else drawDeal()}if(document.visibilityState==="visible")API.readChat(CHAT.id).then(refreshSoon)}}
   refreshSoon()}
 function stopPoll(){clearInterval(threadPoll);threadPoll=null}
 function chatShell(html){stopPoll();$("#chatbody").innerHTML=html;const d=$("#chat");if(!d.open)d.showModal();d.querySelectorAll(".close").forEach(b=>b.onclick=()=>d.close())}
@@ -481,27 +521,27 @@ function chatRules(next){if(chatRulesSeen())return false;
   chatShell(`<button class="close" aria-label="Close">×</button><div class="body chatrules"><h2>Before you chat</h2>
     <p class="lead">Rhedr chats keep both students safe until you've agreed on a deal.</p>
     <ul><li><b>Contact info stays hidden for now.</b> Phone numbers, emails, social and payment handles, and links are hidden automatically, even when they're spelled out or sent in pieces.</li>
-    <li><b>Agree first, then connect.</b> When you both tap <b>We agreed on Rhedr</b>, you'll see each other's psu.edu email.</li>
+    <li><b>Agree, sign, then connect.</b> When you both tap <b>We agreed on Rhedr</b>, Rhedr makes your sublease. Once you both sign it, you'll see each other's psu.edu email.</li>
     <li><b>Please don't try to get around it.</b> It's against our <a href="terms#chat-rules" target="_blank" rel="noopener">Terms of Use</a>, and accounts that keep trying can be limited.</li></ul>
     <button class="btn primary" id="rulesok">I understand</button></div>`);
   $("#rulesok").onclick=async e=>{e.target.disabled=true;try{await API.chatRulesOk()}catch(x){console.error(x)}
     try{localStorage.setItem("rhedr-chat-rules-"+USER.id,"1")}catch(x){}next()};
   return true}
 
-async function openChats(){if(!USER){openAuth(openChats);return}if(chatRules(openChats))return;CHAT=null;
-  chatShell(`<button class="close" aria-label="Close">×</button><div class="body"><h2>Messages</h2><p class="lead">Your chats with other Penn State students. Emails and phone numbers stay hidden until you both agree on Rhedr.</p><div id="inbox" class="inbox"><p class="fine">Loading…</p></div></div>`);
+async function openChats(){if(!USER){openAuth(openChats);return}if(chatRules(openChats))return;CHAT=null;SUBVIEW=false;
+  chatShell(`<button class="close" aria-label="Close">×</button><div class="body"><h2>Messages</h2><p class="lead">Your chats with other Penn State students. Emails and phone numbers stay hidden until you both sign the sublease on Rhedr.</p><div id="inbox" class="inbox"><p class="fine">Loading…</p></div></div>`);
   await refreshChats();drawInbox()}
 function drawInbox(){const el=$("#inbox");if(!el)return;
   el.innerHTML=CHATS.length?CHATS.map(c=>`<button class="crow${c.unread?" new":""}" data-c="${c.id}"><span class="myimg">${c.photo?`<img src="${esc(c.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="nophoto"></span>`}</span>
     <span class="ct"><span class="ct1"><b>${esc(c.other_name)}</b><small>${ago(c.last_at)}</small></span><span class="ct2">${c.i_am==="poster"?"Your sublet: ":""}${esc(c.sublet_title)}</span><span class="ct3">${c.last_from_me?"You: ":""}${esc(c.last_body||"")}</span></span>
-    ${c.unread?`<span class="un" aria-label="${c.unread} unread">${c.unread}</span>`:c.agreed_at?`<span class="cchip ok">Agreed</span>`:c.closed_at?`<span class="cchip">Closed</span>`:""}</button>`).join("")
+    ${c.unread?`<span class="un" aria-label="${c.unread} unread">${c.unread}</span>`:c.deal_status&&DEALCHIP[c.deal_status]?`<span class="cchip${c.deal_status==="declined"?"":" ok"}">${DEALCHIP[c.deal_status]}</span>`:c.agreed_at?`<span class="cchip ok">Agreed</span>`:c.closed_at?`<span class="cchip">Closed</span>`:""}</button>`).join("")
    :`<p class="empty">No messages yet. Open a sublet and tap <b>Message</b> to ask the poster about it.</p>`;
   el.onclick=e=>{const b=e.target.closest("[data-c]");if(b)openChat(+b.dataset.c)}}
 
 async function openChat(id){if(!USER){openAuth(()=>openChat(id));return}if(chatRules(()=>openChat(id)))return;
   let c=CHATS.find(x=>x.id===id);if(!c){await refreshChats();c=CHATS.find(x=>x.id===id)}
   if(!c){toast("That chat isn't in your messages. Sign in with the email it was sent to.");return openChats()}
-  CHAT=c;MSGS=[];
+  CHAT=c;MSGS=[];SUBVIEW=false;
   const sub=c.listed&&c.sublet_id&&byId[c.sublet_id]?`<button class="linkbtn" data-open="${c.sublet_id}">${esc(c.sublet_title)}</button>`:esc(c.sublet_title);
   chatShell(`<div class="chat"><div class="chead"><button class="back" aria-label="Back to messages">‹</button><div class="chw"><b>${esc(c.other_name)}</b><span>${c.i_am==="poster"?"Your sublet · ":""}${sub}</span></div><button class="close" aria-label="Close">×</button></div>
     <div class="deal" id="deal" hidden></div><div class="msgs" id="msgs"><p class="fine">Loading…</p></div><div id="comp"></div></div>`);
@@ -513,28 +553,123 @@ async function loadMsgs(quiet){if(!CHAT)return;const id=CHAT.id;let list;try{lis
   if(!CHAT||CHAT.id!==id)return;const grew=list.length!==MSGS.length,edited=!grew&&list.some((m,i)=>MSGS[i]?.body!==m.body);MSGS=list;if(grew||edited||!quiet)drawMsgs();
   if(grew||!quiet)API.readChat(id).then(refreshSoon).catch(()=>{})}
 function msgHtml(m){if(!m.sender_id)return `<div class="m sys">${esc(m.body)}</div>`;const me=m.sender_id===USER?.id;
-  return `<div class="m ${me?"me":"them"}"><div class="bub">${esc(m.body)}</div><span class="mt">${clock(m.created_at)}${m.masked?" · some of it is hidden until you both agree":""}</span></div>`}
+  return `<div class="m ${me?"me":"them"}"><div class="bub">${esc(m.body)}</div><span class="mt">${clock(m.created_at)}${m.masked?" · some of it is hidden until you both sign":""}</span></div>`}
 function drawMsgs(){const el=$("#msgs");if(!el)return;
-  el.innerHTML=(CHAT?.agreed_at?"":`<div class="m sys">Chats stay on Rhedr. Emails, phone numbers and payment handles are hidden until you both tap "We agreed on Rhedr". Scammers often ask to move to text or Venmo, and deals made off Rhedr aren't covered.</div>`)+MSGS.map(msgHtml).join("");
+  el.innerHTML=(CHAT?.contact_shared_at?"":`<div class="m sys">Chats stay on Rhedr. Emails, phone numbers and payment handles are hidden until you both sign the sublease on Rhedr. Scammers often ask to move to text or Venmo, and deals made off Rhedr aren't covered.</div>`)+MSGS.map(msgHtml).join("");
   el.scrollTop=el.scrollHeight}
 async function drawDeal(){const c=CHAT,el=$("#deal");if(!c||!el)return;let h="";
-  if(c.agreed_at){let k=null;try{k=await API.chatContact(c.id)}catch(e){console.error(e)}
+  if(c.agreed_at){let k=null,x=null;
+    try{[k,x]=await Promise.all([c.contact_shared_at?API.chatContact(c.id):null,API.sublease(c.id)])}catch(e){console.error(e)}
     if(CHAT!==c)return;
-    h=`<div class="dealok"><b>${CHECK} You both agreed on Rhedr</b>${k?`<div class="kgrid"><div><span>${esc(k.name)}'s email</span><a href="mailto:${esc(k.email)}">${esc(k.email)}</a></div>${k.unit?`<div><span>Unit</span><b>${esc(k.unit)}</b></div>`:""}</div>`:""}<small>Next: ask the landlord for their sublease form, and see the place before you pay. Signing the sublease on Rhedr is coming soon.</small></div>`}
+    const kg=k?`<div class="kgrid"><div><span>${esc(k.name)}'s email</span><a href="mailto:${esc(k.email)}">${esc(k.email)}</a></div>${k.unit?`<div><span>Unit</span><b>${esc(k.unit)}</b></div>`:""}</div>`:"";
+    if(!x)h=c.closed_at?(kg?`<div class="dealok">${kg}</div>`:""):`<div class="dealq hot"><div><b>${CHECK} You both agreed on Rhedr</b><span>Next: make your sublease on Rhedr, fill it in together and sign it. Rhedr then asks the landlord to approve it.</span>${kg}</div><button class="btn primary" data-sub="start">Make the sublease</button></div>`;
+    else{const st=subStep(x);
+      h=`<div class="${st.done?"dealok":"dealq"+(st.hot?" hot":"")}"><div><b>${st.done?CHECK+" ":""}${esc(st.title)}</b><span>${esc(st.text)}</span>${kg}</div><span class="dealbtns">${x.pdf_path&&x.status!=="draft"?`<button class="btn" data-sub="pdf">PDF</button>`:""}<button class="btn${st.hot?" primary":""}" data-sub="open">${esc(st.btn)}</button></span></div>`}}
   else if(c.closed_at)h="";
-  else if(c.i_agreed)h=`<div class="dealq"><div><b>You tapped "We agreed on Rhedr"</b><span>Waiting for ${esc(c.other_name)}. Once they tap it too, you'll both see each other's psu.edu email.</span></div><button class="btn ghost" data-deal="0">Take it back</button></div>`;
-  else if(c.they_agreed)h=`<div class="dealq hot"><div><b>${esc(c.other_name)} says you agreed</b><span>Tap to confirm. Then you'll both see each other's psu.edu email.</span></div><button class="btn primary" data-deal="1">We agreed on Rhedr</button></div>`;
-  else h=`<div class="dealq"><div><b>Agreed on the place, dates and price?</b><span>When you both tap this, Rhedr shows you each other's psu.edu email.</span></div><button class="btn" data-deal="1">We agreed on Rhedr</button></div>`;
+  else if(c.i_agreed)h=`<div class="dealq"><div><b>You tapped "We agreed on Rhedr"</b><span>Waiting for ${esc(c.other_name)}. Once they tap it too, Rhedr makes your sublease to sign.</span></div><button class="btn ghost" data-deal="0">Take it back</button></div>`;
+  else if(c.they_agreed)h=`<div class="dealq hot"><div><b>${esc(c.other_name)} says you agreed</b><span>Tap to confirm. Rhedr then makes your sublease to sign. You'll see each other's psu.edu email once you both sign.</span></div><button class="btn primary" data-deal="1">We agreed on Rhedr</button></div>`;
+  else h=`<div class="dealq"><div><b>Agreed on the place, dates and price?</b><span>When you both tap this, Rhedr makes your sublease to sign. Once you both sign, you'll see each other's psu.edu email.</span></div><button class="btn" data-deal="1">We agreed on Rhedr</button></div>`;
   el.innerHTML=h;el.hidden=!h;
-  el.onclick=async e=>{const b=e.target.closest("[data-deal]");if(!b)return;b.disabled=true;try{await API.agree(c.id,b.dataset.deal==="1");await refreshChats();await loadMsgs()}catch(x){toast(x.message)}finally{b.disabled=false}}}
+  el.onclick=async e=>{const b=e.target.closest("[data-deal],[data-sub]");if(!b)return;
+    if(b.dataset.sub==="open")return openSublease(c.id);
+    b.disabled=true;
+    try{if(b.dataset.sub==="start"){await API.startSublease(c.id);await refreshChats();await loadMsgs();await drawDeal();return openSublease(c.id)}
+      if(b.dataset.sub==="pdf"){const x=await API.sublease(c.id);return openPdf(x.pdf_path)}
+      await API.agree(c.id,b.dataset.deal==="1");await refreshChats();await loadMsgs();drawDeal()}catch(x){toast(x.message)}finally{b.disabled=false}}}
+
+/* ---------- the sublease (supabase/subleases.sql) ---------- */
+// After both tap "We agreed on Rhedr": the poster checks the details and adds the landlord, both type their full name
+// and sign, then Rhedr emails the signed PDF and asks the landlord to approve it. The text always comes from the database.
+const DEALCHIP={draft:"Signing",signed:"Signed",approved:"Approved",declined:"Declined"};
+let SUBVIEW=false;
+async function openPdf(path){const w=window.open("","_blank");try{const u=await API.subleasePdf(path);if(w)w.location=u;else location.href=u}catch(e){if(w)w.close();toast(e.message)}}
+function subStep(x){const me=x.i_am,other=me==="poster"?"the other student":"the poster",myName=me==="poster"?x.poster_legal_name:x.student_legal_name,iSigned=!!(me==="poster"?x.poster_signed_at:x.student_signed_at);
+  const ll=x.landlord_name||"the landlord";
+  if(x.status==="approved")return {done:true,title:"Sublease signed and approved",text:`${ll} approved it. It's in effect. Your copy is in your email and here.`,btn:"View"};
+  if(x.status==="declined")return {title:"The landlord declined the sublease",text:"Under section 3 it's cancelled. Don't move in, and any money paid under it is returned within 10 days.",btn:"View"};
+  if(x.status==="signed")return {done:true,title:"You both signed",text:`Waiting for ${ll} to approve it. Don't move in or pay until they do.`,btn:"View"};
+  if(x.status!=="draft")return {title:"Sublease cancelled",text:"Write to support@rhedr.com if you have questions.",btn:"View"};
+  if(me==="poster"&&!x.details_saved_at)return {hot:true,title:"Next: check the sublease details",text:"Rhedr filled in the sublease from your listing. Check it, add the landlord, then you both sign.",btn:"Fill in"};
+  if(!myName)return {hot:true,title:"Next: add your full name to the sublease",text:"Then read it and sign. You'll see each other's psu.edu email once you both sign.",btn:"Open"};
+  if(!x.details_saved_at)return {title:"Sublease: waiting for the poster",text:"The poster checks the details and adds the landlord. Then you both sign.",btn:"Read it"};
+  if(x.missing?.length)return {title:"Sublease: almost ready",text:`Still needed: ${x.missing.join(", ")}.`,btn:"Open"};
+  if(iSigned)return {title:"You signed",text:`Waiting for ${other} to sign. Then Rhedr emails you both the PDF and asks ${ll} to approve it.`,btn:"View"};
+  return {hot:true,title:"Next: read and sign the sublease",text:`${(me==="poster"?x.student_signed_at:x.poster_signed_at)?"The other student already signed. ":""}Once you both sign, you'll see each other's psu.edu email.`,btn:"Read and sign"}}
+
+async function openSublease(cid,quiet){const c=CHATS.find(x=>x.id===cid)||CHAT;if(!c)return;CHAT=c;
+  let x;try{x=await API.sublease(cid)}catch(e){toast(e.message);return}
+  if(!x){if(!quiet)toast("This chat has no sublease yet.");return}
+  if(quiet&&!SUBVIEW)return;
+  const keep=quiet?$("#subbody")?.scrollTop:0;
+  SUBVIEW=true;stopPoll();
+  const me=x.i_am,poster=me==="poster",draft=x.status==="draft";
+  const myName=poster?x.poster_legal_name:x.student_legal_name,iSigned=!!(poster?x.poster_signed_at:x.student_signed_at);
+  const steps=[["Details",!!x.details_saved_at],["Names",!!(x.poster_legal_name&&x.student_legal_name)],["Both sign",!!x.signed_at],["Landlord",x.landlord_status==="approved"]];
+  const sig=(who,n,at)=>`<div class="sig${at?" ok":""}"><span>${who}</span><b>${esc(n||"Name not added yet")}</b><small>${at?"Signed "+clock(at):"Not signed yet"}</small></div>`;
+  const LL={not_sent:"Rhedr emails the landlord once you both sign.",pending:`Rhedr emailed ${esc(x.landlord_name)} on ${x.landlord_sent_at?clock(x.landlord_sent_at):""} to approve or decline. They get a reminder after 3 days.`,
+    approved:`Approved by ${esc(x.landlord_decider||"")} on ${x.landlord_decided_at?clock(x.landlord_decided_at):""}.`,declined:`Declined by ${esc(x.landlord_decider||"")} on ${x.landlord_decided_at?clock(x.landlord_decided_at):""}.`};
+  let form="";
+  if(draft&&poster)form=subForm(x);
+  else if(draft)form=`<div class="subsum">${subFacts(x)}${x.details_saved_at?"":`<p class="fine">The poster hasn't checked these details yet. To change something, ask them in the chat.</p>`}</div>
+    <form class="stack" id="sname"><label><span>Your full legal name <small>(as on your ID; shown to the poster and the landlord)</small></span><input name="n" maxlength="80" autocomplete="name" required value="${esc(myName||"")}"></label>${myName?"":`<button class="btn">Add my name</button>`}</form>`;
+  const signBox=draft&&!iSigned?(x.missing?.length?`<p class="mtip">Before anyone can sign, the sublease needs ${esc(x.missing.join(", "))}.</p>`
+    :`<form class="stack signbox" id="sign"><h3>Sign the sublease</h3><label><span>Type your full name to sign <small>(${esc(myName)})</small></span><input name="n" maxlength="80" autocomplete="off" required class="signame"></label>
+      <label class="chkline"><input type="checkbox" name="ok" required><span>I've read the whole sublease above. I agree to its terms and to sign it electronically, and I understand this is the same as signing by hand.</span></label>
+      <button class="btn primary big">Sign</button><p class="fine">Rhedr records the time, your internet address and device with your signature. Any change to the sublease clears both signatures.</p></form>`):"";
+  chatShell(`<div class="chat"><div class="chead"><button class="back" aria-label="Back to the chat">‹</button><div class="chw"><b>Sublease R-${x.id}</b><span>${esc(c.other_name)} · ${esc(c.sublet_title)}</span></div><button class="close" aria-label="Close">×</button></div>
+    <div class="subbody" id="subbody">
+      <ol class="steps">${steps.map(([t,ok],i)=>`<li class="${ok?"ok":steps.findIndex(z=>!z[1])===i?"now":""}">${ok?CHECK:`<i>${i+1}</i>`}${t}</li>`).join("")}</ol>
+      ${x.template_reviewed?"":`<p class="lawnote"><b>Pending lawyer review.</b> Rhedr's sublease template hasn't been reviewed by a lawyer yet. It's not legal advice; read it carefully, and ask a lawyer if you're unsure.</p>`}
+      ${x.status==="draft"?"":`<div class="subdone ${x.status}"><b>${x.status==="approved"?CHECK+" Signed by both and approved by the landlord":x.status==="declined"?"The landlord declined this sublease":CHECK+" Signed by both. Waiting for the landlord"}</b>
+        <span>${LL[x.landlord_status]||""}${x.landlord_note?` Their note: "${esc(x.landlord_note)}"`:""}</span>
+        ${x.pdf_path?`<button class="btn" data-x="pdf">Download the signed PDF</button>`:`<span class="fine">The signed PDF is being made. You'll get it by email too.</span>`}
+        ${poster&&x.status==="signed"&&x.landlord_status==="pending"?`<details class="resend"><summary>Wrong landlord email, or they didn't get it?</summary><form id="resend" class="stack"><label>Landlord or property manager email<input name="e" type="email" required value="${esc(x.landlord_email||"")}"></label><button class="btn">Send the approval request again</button></form></details>`:""}</div>`}
+      ${form}
+      <div class="sigs">${sig("Sublessor (poster)",x.poster_legal_name,x.poster_signed_at)}${sig("Subtenant",x.student_legal_name,x.student_signed_at)}</div>
+      <p class="fine">Landlord: ${esc(x.landlord_name||"not added yet")}${x.landlord_email?` · ${esc(x.landlord_email)}`:""}. ${LL[x.landlord_status]&&x.status==="draft"?LL[x.landlord_status]:""}</p>
+      <h3 class="agh">The sublease</h3>
+      <div class="agreement" id="agtext">${window.RhedrSublease.render(x.text)}</div>
+      ${signBox}
+      <p class="fine subfoot">Rhedr isn't a party to the sublease and doesn't hold money. Pay each other directly, see the place before you pay, and get a receipt. Questions: <a href="mailto:support@rhedr.com">support@rhedr.com</a>.</p>
+    </div></div>`);
+  if(quiet&&keep)$("#subbody").scrollTop=keep;
+  $("#chatbody .back").onclick=()=>{SUBVIEW=false;openChat(c.id)};
+  const body=$("#subbody");
+  body.onclick=e=>{const b=e.target.closest("[data-x]");if(b?.dataset.x==="pdf")openPdf(x.pdf_path)};
+  const busy=async(f,btn,then)=>{btn.disabled=true;try{await f();await refreshChats();await openSublease(c.id,true);if(then)toast(then)}catch(e){toast(e.message)}finally{btn.disabled=false}};
+  const sf=$("#subform");if(sf)sf.onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(sf));p.utilities_included=sf.utilities_included.checked;p.furnished=sf.furnished.checked;
+    busy(()=>API.saveSublease(x.id,p),sf.querySelector("button.primary"),"Saved. The other student can read it now.")};
+  const nf=$("#sname");if(nf){nf.onsubmit=e=>{e.preventDefault();busy(()=>API.subleaseName(x.id,nf.n.value),nf.querySelector("button")||nf.n,"Name added")};
+    if(myName)nf.n.onchange=()=>{if(nf.n.value.trim()&&nf.n.value.trim()!==myName)busy(()=>API.subleaseName(x.id,nf.n.value),nf.n,"Name changed")}}
+  const sg=$("#sign");if(sg)sg.onsubmit=e=>{e.preventDefault();if(!sg.ok.checked){toast("Check the box to agree to sign electronically");return}
+    busy(()=>API.signSublease(x.id,sg.n.value,x.hash),sg.querySelector("button"),"Signed")};
+  const rs=$("#resend");if(rs)rs.onsubmit=e=>{e.preventDefault();busy(()=>API.resendLandlord(x.id,rs.e.value),rs.querySelector("button"),"Sent to the landlord again")};
+  threadPoll=setInterval(()=>{if(document.visibilityState==="visible"&&$("#chat").open&&SUBVIEW)refreshChats()},15000)}
+function subFacts(x){const r=(k,v)=>v?`<div><span>${k}</span><b>${v}</b></div>`:"";
+  return `<div class="kgrid subk">${r("Place",esc(x.address||"")+(x.unit?", Unit "+esc(x.unit):""))}${r("Dates",x.start_date&&x.end_date?`${dTxt(x.start_date)} – ${dTxt(x.end_date)}`:"")}${r("Rent",x.rent?fmt(x.rent)+" / mo":"")}${r("Deposit",x.deposit!=null?fmt(x.deposit):"")}${r("Landlord",esc(x.landlord_name||""))}</div>`}
+function subForm(x){const v=k=>esc(x[k]??"");const from=x.filled_from_chat||[];
+  return `<form class="stack subform" id="subform"><h3>${x.details_saved_at?"The details":"Check the details"}</h3>
+    ${from.length&&!x.details_saved_at?`<p class="mtip">Rhedr filled in the ${esc(from.join(", "))} from your chat. Check that ${from.length>1?"they're":"it's"} right.</p>`:""}
+    <label><span>Your full legal name <small>(as on your ID)</small></span><input name="poster_legal_name" maxlength="80" autocomplete="name" required value="${v("poster_legal_name")}"></label>
+    <div class="two"><label>Full address<input name="address" maxlength="160" required value="${v("address")}"></label><label><span>Unit <small>(optional)</small></span><input name="unit" maxlength="40" value="${v("unit")}"></label></div>
+    <label>What's sublet<select name="space"><option value="room"${x.space!=="unit"?" selected":""}>A private bedroom (shared common areas)</option><option value="unit"${x.space==="unit"?" selected":""}>The whole unit</option></select></label>
+    <div class="two"><label>Start date<input name="start_date" type="date" required value="${v("start_date")}"></label><label>End date<input name="end_date" type="date" required value="${v("end_date")}"></label></div>
+    <div class="three"><label>Rent per month<span class="money"><input name="rent" type="number" min="50" max="6000" required inputmode="numeric" value="${v("rent")}"></span></label><label>Due on day<input name="rent_due_day" type="number" min="1" max="28" required inputmode="numeric" value="${v("rent_due_day")||1}"></label><label><span>Security deposit <small>(0 if none)</small></span><span class="money"><input name="deposit" type="number" min="0" max="12000" required inputmode="numeric" value="${v("deposit")}"></span></label></div>
+    <label class="chkline"><input type="checkbox" name="utilities_included"${x.utilities_included?" checked":""}><span>Rent includes utilities</span></label>
+    <label><span>Utilities details <small>(optional, e.g. "Subtenant pays half of electric")</small></span><input name="utilities_note" maxlength="300" value="${v("utilities_note")}"></label>
+    <label class="chkline"><input type="checkbox" name="furnished"${x.furnished?" checked":""}><span>Furnished</span></label>
+    <div class="two"><label><span>Landlord or property manager</span><input name="landlord_name" maxlength="100" required placeholder="e.g. Allen Street Properties" value="${v("landlord_name")}"></label><label><span>Their email <small>(for the approval request)</small></span><input name="landlord_email" type="email" required placeholder="leasing@example.com" value="${v("landlord_email")}"></label></div>
+    <label><span>Additional terms <small>(optional: parking, pets, cleaning, who keeps what)</small></span><textarea name="extra_terms" rows="3" maxlength="1500">${v("extra_terms")}</textarea></label>
+    <p class="fine">Changing anything after someone signed clears both signatures. Rhedr emails the landlord only after you both sign.</p>
+    <button class="btn primary">${x.details_saved_at?"Save changes":"Save the details"}</button></form>`}
 function drawComposer(){const c=CHAT,el=$("#comp");if(!c||!el)return;
   if(c.closed_at){el.innerHTML=`<p class="cclosed">This chat is closed.</p>`;return}
   if(LIMITED){el.innerHTML=`<p class="cclosed">Messaging is paused on your account for now, because of repeated tries to share contact info before agreeing. You can still read your chats. If you think that's a mistake, write to <a href="mailto:support@rhedr.com">support@rhedr.com</a>.</p>`;return}
   el.innerHTML=`<form class="composer" id="cf"><p class="mtip" id="mtip" hidden></p><div class="cin"><textarea name="m" rows="1" maxlength="2000" placeholder="Write a message" aria-label="Message" required></textarea><button class="btn primary">Send</button></div>
-    <div class="cfoot"><span>${c.agreed_at?"You both agreed, so nothing is hidden now.":"Contact info is hidden until you both agree."}</span><span><button type="button" class="linkbtn" data-x="report">Report</button> · <button type="button" class="linkbtn" data-x="close">Close chat</button></span></div></form>`;
+    <div class="cfoot"><span>${c.contact_shared_at?"You both signed, so nothing is hidden now.":"Contact info is hidden until you both sign the sublease."}</span><span><button type="button" class="linkbtn" data-x="report">Report</button> · <button type="button" class="linkbtn" data-x="close">Close chat</button></span></div></form>`;
   const f=$("#cf"),ta=f.m,btn=f.querySelector(".cin .btn");
   const grow=()=>{ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,140)+"px"};
-  ta.oninput=()=>{grow();tipFor(ta.value,!c.agreed_at)};
+  ta.oninput=()=>{grow();tipFor(ta.value,!c.contact_shared_at)};
   ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();f.requestSubmit()}};
   f.onsubmit=async e=>{e.preventDefault();const t=ta.value.trim();if(!t)return;btn.disabled=true;
     try{const m=await API.send(c.id,t);ta.value="";grow();tipFor("");if(m&&!MSGS.some(x=>x.id===m.id))MSGS.push(m);drawMsgs();refreshSoon()}catch(x){toast(x.message)}finally{btn.disabled=false;ta.focus()}};
@@ -545,7 +680,7 @@ function drawComposer(){const c=CHAT,el=$("#comp");if(!c||!el)return;
       el.insertAdjacentHTML("afterbegin",`<form class="reportbox"><label>What's wrong?<select name="r"><option>Looks like a scam</option><option>Asking to pay outside Rhedr</option><option>Harassment or rude</option><option>Not a real student</option><option>Something else</option></select></label><input name="x" placeholder="Details (optional)" maxlength="300"><button class="btn">Send report</button></form>`);
       el.querySelector(".reportbox").onsubmit=async ev=>{ev.preventDefault();const r=ev.target;try{await API.reportChat(c.id,(r.r.value+" "+r.x.value).trim());r.outerHTML=`<p class="cclosed">Thanks. Rhedr will read this chat and follow up. You can also close it.</p>`}catch(x){toast(x.message)}}}}}
 function tipFor(v,on=true){const t=$("#mtip");if(!t)return;const hit=on&&v.trim()&&maskMessage(v.trim())!==v.trim();t.hidden=!hit;
-  if(hit)t.textContent="Heads up: phone numbers, emails, links and payment handles will be hidden until you both agree on Rhedr."}
+  if(hit)t.textContent="Heads up: phone numbers, emails, links and payment handles will be hidden until you both sign the sublease on Rhedr."}
 
 function newChat(s){if(!USER){openAuth(()=>newChat(s));return}if(chatRules(()=>newChat(s)))return;CHAT=null;MSGS=[];
   const name=s.contact_name||"the poster";let me="";try{me=localStorage.getItem("rhedr-first-name")||""}catch(e){}
@@ -556,7 +691,7 @@ function newChat(s){if(!USER){openAuth(()=>newChat(s));return}if(chatRules(()=>n
     <label><span>Your first name <small>(shown to ${esc(name)})</small></span><input name="n" maxlength="40" autocomplete="given-name" required value="${esc(me)}"></label>
     <label>Message<textarea name="m" rows="4" maxlength="2000" required>${esc(draft)}</textarea></label>
     <p class="mtip" id="mtip" hidden></p>
-    <p class="fine">${esc(name)} won't see your email or phone number. You'll see each other's psu.edu email once you both tap "We agreed on Rhedr" in the chat.</p>
+    <p class="fine">${esc(name)} won't see your email or phone number. You'll see each other's psu.edu email once you both sign the sublease on Rhedr.</p>
     <button class="btn primary big">Send message</button></form></div>`);
   $("#chatbody .back").onclick=()=>{$("#chat").close();open(s.id)};
   const f=$("#nc");f.m.oninput=()=>tipFor(f.m.value);
@@ -704,7 +839,7 @@ async function start(){wire();lbInit();$("#demonote").hidden=!API.demo;
     if((was?.id||null)!==(u?.id||null)){chatOff?.();chatOff=u?API.onChat(onChatEvent):null;CHATS=[];MYIDS=new Set();if(u){refreshChats();loadMine()}else if($("#chat").open)$("#chat").close()}
     if(!!was!==!!u&&ALL.length)renderList()});
   setInterval(()=>{if(USER&&document.visibilityState==="visible"&&!threadPoll)refreshChats()},60000);
-  $("#chat").addEventListener("close",()=>{stopPoll();CHAT=null});
+  $("#chat").addEventListener("close",()=>{stopPoll();CHAT=null;SUBVIEW=false});
   API.settings().then(x=>{LEASE_REQ=!!x?.lease_proof_required}).catch(()=>{});
   await load();
   try{if(CFG.googleMapsApiKey)await initGoogle();else await initLeaflet()}catch(e){console.error("Map failed, using OpenStreetMap",e);try{if(!MAP.ready)await initLeaflet()}catch(_){}}

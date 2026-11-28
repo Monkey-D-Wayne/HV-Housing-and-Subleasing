@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sublease approval · Rhedr</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="sublets.css?v=30">
+<style>
+  body{min-height:100%;background:var(--bg)}
+  .ll{max-width:760px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:16px}
+  .llhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .llhead a{color:var(--ink);font-family:var(--display);font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.02em}
+  .llhead span{color:var(--muted);font-size:13px}
+  .ll h1{font-family:var(--display);font-size:26px;letter-spacing:-.02em;margin:0}
+  .ll .lead{margin:6px 0 0;font-size:15px;line-height:1.5}
+  .card2{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 20px}
+  .facts span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  .facts b{font-size:15px;overflow-wrap:anywhere}
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice label{border:2px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
+  .choice label small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+  .choice input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+  .choice label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .ans{border-radius:14px;padding:16px;font-size:15px}
+  .ans.approved{background:var(--ok-bg);color:var(--ok)}.ans.declined{background:var(--stop-bg);color:var(--stop-ink)}
+  .ans b{display:block;font-size:17px;margin-bottom:4px}
+  .agreement{max-height:60vh}
+  @media (max-width:600px){.choice{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ll">
+  <div class="llhead"><a href="/">Rhedr</a><span>Sublease approval</span></div>
+  <div id="app"><p class="fine">Loading…</p></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="sublease-view.js?v=1"></script>
+<script src="landlord.js?v=1"></script>
+</body>
+</html>

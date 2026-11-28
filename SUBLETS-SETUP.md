@@ -124,7 +124,7 @@ Run the latest `supabase/setup.sql` in the [SQL Editor](https://supabase.com/das
 
 ## 9. Messages between students
 
-Students tap **Message** on a sublet and chat on Rhedr. Nobody sees the other's email at first. Until both students tap **We agreed on Rhedr**, the database hides phone numbers, emails, links and Venmo / Cash App / Instagram style handles in every message before it's saved (and in listing descriptions). Once both tapped it, each sees the other's psu.edu email at the top of the chat. Signing the sublease on Rhedr (moat plan step 4) will replace that simple switch later.
+Students tap **Message** on a sublet and chat on Rhedr. Nobody sees the other's email at first. Until both students have **signed the sublease on Rhedr** (section 10), the database hides phone numbers, emails, links and Venmo / Cash App / Instagram style handles in every message before it's saved (and in listing descriptions). Once both signed, each sees the other's psu.edu email at the top of the chat. Tapping **We agreed on Rhedr** together is what makes the sublease to sign.
 
 Only the two students in a chat can read it. You see a chat only when one of them reports it, under **Chat reports** on https://rhedr.com/admin. When someone gets a message and doesn't read it within about 2 minutes, the `chat-emails` Edge Function emails them "you have a new message" through Resend (at most once every 30 minutes per chat).
 
@@ -141,7 +141,7 @@ Only the two students in a chat can read it. You see a chat only when one of the
 1. Sign in on https://rhedr.com/sublets with one psu.edu email and post a test sublet (or use one that's live).
 2. In a private window (or another browser), sign in with a second psu.edu email, open that sublet and tap **Message**.
 3. Type a phone number in a message: it should show as "[contact info hidden]".
-4. Tap **We agreed on Rhedr** on both sides. The other student's email shows at the top of the chat.
+4. Tap **We agreed on Rhedr** on both sides. Rhedr makes the sublease; the emails show only after you both sign it (section 10).
 5. To see who'd get a new-message email right now without sending anything, run in the SQL Editor:
    ```sql
    select net.http_post(
@@ -152,7 +152,7 @@ Only the two students in a chat can read it. You see a chat only when one of the
    then `select status_code, content from net._http_response order by id desc limit 1;`
 
 ### 9d. How the contact filter works
-Before a chat is agreed, every message goes through these, in the database (`supabase/messaging.sql`, sections B and C):
+Before a sublease is signed, every message goes through these, in the database (`supabase/messaging.sql`, sections B and C):
 1. **Lookalike letters undone**: Cyrillic or Greek letters, fancy fonts, fullwidth letters, emoji letters and digits (🅶, 8️⃣), accents and invisible characters.
 2. **The rules**: emails (also "at" / "dot" / "(at)" / "[dot]" written out), Penn State access IDs, phone numbers, links, Venmo / Cash App / Zelle / PayPal / Instagram / Snapchat / WhatsApp / Telegram / Discord / GroupMe / Facebook / LinkedIn / TikTok handles, "my username is ...", "@handle", "$cashtag".
 3. **A second reading** with the tricks undone: numbers spelled out or mixed ("eight 1 four", "double five"), leetspeak ("gm4il", "v3nmo"), spaced or split words ("g m a i l", "insta gram", "p s u . e d u", "gee mail"). If this finds something, the whole message is hidden.
@@ -172,3 +172,42 @@ The test list is `tests/contact-filter-cases.json` (tricks that must be hidden a
 - **Lease checks**: open https://rhedr.com/admin (see section 7). Each proof shows the listing next to what the AI read, with green, yellow or red. Press **Approve** or pick a reason and press **Reject**. The file is deleted right after.
 - **Reports**: listings: **Table Editor**, `sublet_reports`. Chats: **Chat reports** on rhedr.com/admin.
 - The free plan pauses a project after a week with no visits. If that happens, open the Supabase dashboard and click **Restore**. Once students use the site regularly it stays awake.
+
+## 10. Signing the sublease on Rhedr, and the landlord's approval
+
+When both students tap **We agreed on Rhedr**, Rhedr makes a sublease from the listing, and the `subleases` Edge Function reads the chat (with Claude Haiku) to fill in a different rent, deposit or dates they settled on. The poster checks the details and adds the landlord's name and email. Each student types their full legal name, then both sign (typed name + "I agree" box). Rhedr records the time, IP address and device, and the SHA-256 fingerprint of the exact text signed. Any change after someone signed clears both signatures.
+
+Once both signed:
+- Each sees the other's psu.edu email (this used to happen right after both tapped agree), and messages are no longer masked.
+- The `subleases` function makes the signed PDF (with a signature page and an audit trail), keeps it in the private `subleases` storage folder (Rhedr's copy), emails it to both students, and emails the landlord a private link to **rhedr.com/landlord** to approve or decline, with the PDF attached. The landlord doesn't need an account.
+- The landlord's answer shows in the chat, and both students get the final PDF. Landlords who don't answer get a reminder after 3 days and after 7 days. The poster can fix the landlord's email and send again.
+
+The template says **"Draft template, pending lawyer review"** on the page, in the PDF and in the emails until you turn it off (step 10d). Signed subleases are listed under **Subleases** on https://rhedr.com/admin, with an **Open PDF** button. Payments and deposit holding (moat step 5) are not built; `subleases.payment_status` is the hook for them.
+
+### 10a. Update the database (do this before the new site goes live)
+1. Open the [SQL Editor](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/sql/new), click **+ New query**.
+2. Paste the whole file [supabase/messaging.sql](https://github.com/Monkey-D-Wayne/hv-housing-and-subleasing/blob/main/supabase/messaging.sql) and click **Run** (it changed too).
+3. **+ New query** again. Paste the whole file [supabase/subleases.sql](https://github.com/Monkey-D-Wayne/hv-housing-and-subleasing/blob/main/supabase/subleases.sql) and click **Run**. Both are safe to run again. Chats that already showed emails keep showing them.
+
+### 10b. Deploy the new function
+1. [Edge Functions](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/functions), **Deploy a new function**, **Via Editor**.
+2. Name it exactly `subleases`. Delete the example code, paste the whole file [supabase/functions/subleases/index.ts](https://github.com/Monkey-D-Wayne/hv-housing-and-subleasing/blob/main/supabase/functions/subleases/index.ts), click **Deploy function**.
+3. In its **Details** (or **Settings**) tab, turn **off** "Verify JWT" and save, like the other two. It uses the `RESEND_API_KEY` and `ANTHROPIC_API_KEY` secrets you already have.
+4. Redeploy `chat-emails` too (open it, **Code** tab, paste the new [index.ts](https://github.com/Monkey-D-Wayne/hv-housing-and-subleasing/blob/main/supabase/functions/chat-emails/index.ts), **Deploy**): its AI check now stops only once a sublease is signed.
+
+### 10c. Look at a PDF without sending anything
+With a sublease's number (R-12 is `12`), run in the SQL Editor:
+```sql
+select net.http_post(
+  url := 'https://jszujotoetfhywyshxjq.supabase.co/functions/v1/subleases',
+  headers := jsonb_build_object('Content-Type','application/json','x-rhedr-job',(select secret from public.alert_job)),
+  body := '{"test_pdf": 12}'::jsonb);
+```
+then `select status_code, content from net._http_response order by id desc limit 1;` and open the `url` in the answer (it works for 10 minutes).
+
+### 10d. After a lawyer has reviewed the template
+The words live in one place: the `sublease_text` function in `supabase/subleases.sql`. Once they're reviewed (and changed if needed), run:
+```sql
+update public.site_settings set sublease_template_reviewed = true where id = 1;
+```
+New subleases then drop the "pending lawyer review" notices. Subleases already made keep theirs, because signed text never changes.

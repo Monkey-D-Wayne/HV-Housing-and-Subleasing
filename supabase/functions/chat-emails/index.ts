@@ -4,7 +4,7 @@
 // The database calls this every 5 minutes (messaging.sql, section F). Each run it asks the database who has unread
 // messages that are at least 2 minutes old (public.chat_emails_due), sends one email per student through Resend,
 // and records the time so the same chat emails them at most once every 30 minutes.
-// The email shows the latest message as it was saved, so phone numbers and emails stay hidden until both agreed.
+// The email shows the latest message as it was saved, so phone numbers and emails stay hidden until both signed.
 //
 // It also does the AI check on chat messages. When a message passes the database's contact filter but looks like
 // it might be sneaking contact info out (numbers, "add me", odd spacing...), the database calls this function right
@@ -101,7 +101,7 @@ const AI_SCHEMA = {
   required: ["shares_contact", "hide_ids", "reason"],
   additionalProperties: false,
 };
-const AI_RULES = `You check messages in a chat on Rhedr, a sublet site for Penn State students. The two students have not agreed on a deal yet, and until they do, Rhedr hides any way to reach each other outside Rhedr.
+const AI_RULES = `You check messages in a chat on Rhedr, a sublet site for Penn State students. The two students have not signed their sublease on Rhedr yet, and until they do, Rhedr hides any way to reach each other outside Rhedr.
 
 Not allowed (hide it): phone numbers; email addresses (including Penn State access IDs like abc1234, which are emails); usernames or handles for Instagram, Snapchat, WhatsApp, Telegram, Discord, GroupMe, Facebook, LinkedIn, TikTok, X or any other app; Venmo, Cash App, Zelle or PayPal handles; links to outside sites; and instructions for finding each other elsewhere ("search my full name on insta", "my number is the rent backwards", "same as my username here at gmail"). This includes info disguised with spelling tricks, spacing, symbols, other alphabets, number words, math or riddles, or split across several messages. Always read the sender's recent messages together as one text, ignoring spaces, dashes and line breaks between them: "my fa" + "ce" + "bo-ok" + "is" + "boaz" means "my facebook is boaz". A lone fragment that looks like a username or email name (like "bo-az-wc" or "s.lee_22") counts as sharing contact info when nothing in the chat explains it.
 
@@ -114,8 +114,8 @@ async function checkMessage(admin: SupabaseClient, id: number) {
   if (!key) return { checked: false, why: "no ANTHROPIC_API_KEY" };
   const { data: msg } = await admin.from("messages").select("id, conversation_id, sender_id, body, masked").eq("id", id).maybeSingle();
   if (!msg || !msg.sender_id || msg.masked) return { checked: false, why: "nothing to check" };
-  const { data: conv } = await admin.from("conversations").select("agreed_at").eq("id", msg.conversation_id).maybeSingle();
-  if (!conv || conv.agreed_at) return { checked: false, why: "chat already agreed" };
+  const { data: conv } = await admin.from("conversations").select("contact_shared_at").eq("id", msg.conversation_id).maybeSingle();
+  if (!conv || conv.contact_shared_at) return { checked: false, why: "sublease already signed" };
   const { data: recent } = await admin.from("messages").select("id, sender_id, body, masked")
     .eq("conversation_id", msg.conversation_id).lte("id", id).order("id", { ascending: false }).limit(12);
   const lines = (recent ?? []).reverse().map((m) =>
