@@ -222,3 +222,7 @@
 .signame{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:22px!important}
 .subfoot{padding-bottom:6px}
 @media (max-width:600px){.sigs{grid-template-columns:1fr}.steps li{font-size:11.5px}.agreement{max-height:none}}
+
+/* listing with a signed sublease waiting for the landlord */
+.pendtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--warn-bg);color:var(--warn-ink);vertical-align:middle}
+.pendnote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn-ink);font-size:14px;line-height:1.45}

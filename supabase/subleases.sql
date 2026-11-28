@@ -520,6 +520,23 @@ begin
   return public.my_sublease(s.conversation_id);
 end $$;
 
+-- "Jane Doe, for Oak Properties", or just "Jane Doe" when the landlord typed the same name the poster gave
+create or replace function public.sublease_decider(p_name text, p_landlord text) returns text
+language sql immutable as $$
+  select case when p_landlord is null or lower(regexp_replace(trim(p_name), '\s+', ' ', 'g')) = lower(regexp_replace(trim(p_landlord), '\s+', ' ', 'g'))
+              then p_name else p_name || ', for ' || p_landlord end
+$$;
+
+-- Listings with a signed sublease waiting for the landlord: the sublets page shows them as "Pending".
+-- Only listing ids (already public); once the Start Date passes without consent the sublease is cancelled (section 3).
+create or replace function public.pending_sublets() returns setof bigint
+language sql stable security definer set search_path = public as $$
+  select distinct s.sublet_id from public.subleases s
+   where s.status = 'signed' and s.sublet_id is not null and s.start_date >= public.local_today()
+$$;
+revoke all on function public.pending_sublets() from public;
+grant execute on function public.pending_sublets() to anon, authenticated;
+
 -- E. The landlord's page (rhedr.com/landlord?t=...) -------------------------------------------------------
 -- The landlord doesn't sign in: the private link in their email is the key. It works only for that sublease.
 create or replace function public.landlord_view(p_token uuid) returns jsonb
@@ -553,10 +570,16 @@ begin
          decision_emailed_at = null, updated_at = now()
    where id = s.id;
   update public.conversations set deal_status = case when p_approve then 'approved' else 'declined' end where id = s.conversation_id;
+  -- approved: the place is taken, so the listing comes off the sublets page (the poster can tap Relist in My sublets)
+  if p_approve and s.sublet_id is not null then
+    update public.sublets set status = 'taken' where id = s.sublet_id and status = 'live';
+    if found then perform public.sublease_log(s.id, 'rhedr', 'Listing marked taken', 'Hidden from the sublets page after the landlord approved'); end if;
+  end if;
   perform public.sublease_log(s.id, 'landlord', case when p_approve then 'Landlord approved' else 'Landlord declined' end, nm || coalesce(': ' || note, ''));
   perform public.sublease_note(s.id, case when p_approve
-    then 'The landlord approved your sublease (' || nm || ', for ' || coalesce(s.landlord_name, 'the landlord') || '). It''s in effect. Rhedr is emailing you both the final PDF.'
-    else 'The landlord declined your sublease (' || nm || ', for ' || coalesce(s.landlord_name, 'the landlord') || ')' || coalesce('. Their note: "' || left(note, 300) || '"', '')
+    then 'The landlord approved your sublease (' || public.sublease_decider(nm, s.landlord_name) || '). It''s in effect. Rhedr is emailing you both the final PDF.'
+         || case when s.sublet_id is not null then ' Rhedr took the listing off the sublets page. If the deal falls through, the poster can tap Relist in My sublets.' else '' end
+    else 'The landlord declined your sublease (' || public.sublease_decider(nm, s.landlord_name) || ')' || coalesce('. Their note: "' || left(note, 300) || '"', '')
          || '. Under section 3 it is cancelled: don''t move in, and any money paid under it is returned within 10 days.' end);
   begin
     perform net.http_post(
