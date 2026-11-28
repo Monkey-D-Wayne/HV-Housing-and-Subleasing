@@ -121,15 +121,22 @@ async function checkMessage(admin: SupabaseClient, id: number) {
   const lines = (recent ?? []).reverse().map((m) =>
     `[id ${m.id}, ${m.sender_id === null ? "Rhedr" : m.sender_id === msg.sender_id ? "sender" : "other student"}${m.id === id ? ", NEW" : ""}] ${m.body}`);
   const client = new Anthropic({ apiKey: key });
-  const res = await client.beta.messages.create({
-    model: AI_MODEL,
-    max_tokens: 600,
-    output_config: { effort: "low", format: { type: "json_schema", schema: AI_SCHEMA } },
-    messages: [{ role: "user", content: `${AI_RULES}\n\n[\n${lines.join("\n")}\n]` }],
-  });
-  if (res.stop_reason === "refusal") return { checked: true, shares_contact: false, why: "model declined" };
-  const text = res.content.flatMap((c) => (c.type === "text" ? [c.text] : [])).join("");
-  const out = JSON.parse(text) as { shares_contact: boolean; hide_ids: number[]; reason: string };
+  // The answer is short, but the model may think first, and thinking counts toward max_tokens. If it still runs
+  // out of room (the JSON comes back cut off), try once more with much more room instead of letting the message through.
+  let out: { shares_contact: boolean; hide_ids: number[]; reason: string } | null = null;
+  for (const room of [2000, 8000]) {
+    const res = await client.beta.messages.create({
+      model: AI_MODEL,
+      max_tokens: room,
+      output_config: { effort: "low", format: { type: "json_schema", schema: AI_SCHEMA } },
+      messages: [{ role: "user", content: `${AI_RULES}\n\n[\n${lines.join("\n")}\n]` }],
+    });
+    if (res.stop_reason === "refusal") return { checked: true, shares_contact: false, why: "model declined" };
+    if (res.stop_reason === "max_tokens") continue;
+    const text = res.content.flatMap((c) => (c.type === "text" ? [c.text] : [])).join("");
+    try { out = JSON.parse(text); break; } catch { /* try once more */ }
+  }
+  if (!out) throw new Error("AI check gave no usable answer");
   if (!out.shares_contact) return { checked: true, shares_contact: false, reason: out.reason };
   const mine = new Set((recent ?? []).filter((m) => m.sender_id === msg.sender_id).map((m) => m.id));
   const ids = (out.hide_ids ?? []).filter((x) => mine.has(x));
