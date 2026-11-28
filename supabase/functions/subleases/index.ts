@@ -33,7 +33,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
 type S = Record<string, any>;
-type Pack = { s: S; text: string; hash: string; poster_email: string; student_email: string; token: string | null; sublet_title: string; events: { at: string; actor: string; event: string; detail: string | null; ip: string | null; agent: string | null }[] };
+type Pack = { s: S; text: string; hash: string; poster_email: string; student_email: string; token: string | null; sublet_title: string; events: { at: string; actor: string; event: string; detail: string | null }[] };
 
 const money = (n: number | null) => (n == null ? "" : "$" + Number(n).toLocaleString("en-US"));
 const day = (d: string | null) => (d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "");
@@ -135,7 +135,8 @@ async function makePdf(p: Pack, final: boolean) {
   newPage();
   write("Signatures and landlord consent", bold, 16, ink, 4);
   write(`Signed electronically on Rhedr (rhedr.com). Document fingerprint (SHA-256) of the agreement text both parties signed: ${s.signed_hash ?? p.hash}`, reg, 8.5, grey, 12);
-  const sig = (role: string, legal: string, typed: string | null, at: string | null, ip: string | null, agent: string | null, email: string) => {
+  // IP addresses and devices are NOT printed: Rhedr keeps them in its own records (subleases, sublease_events) as evidence.
+  const sig = (role: string, legal: string, typed: string | null, at: string | null, email: string) => {
     if (y < M + 120) newPage();
     write(role, bold, 10, grey, 2);
     if (at) {
@@ -144,13 +145,13 @@ async function makePdf(p: Pack, final: boolean) {
       page.drawLine({ start: { x: M, y }, end: { x: M + 280, y }, thickness: 0.8, color: grey });
       y -= 6;
       write(`${legal} · ${email}`, reg, 9.5, ink, 1);
-      write(`Signed ${when(at)} · IP ${ip ?? "not recorded"} · ${agent ? agent.slice(0, 110) : "device not recorded"}`, reg, 8, grey, 14);
+      write(`Signed electronically on Rhedr, ${when(at)}`, reg, 8.5, grey, 14);
     } else {
       write("Not signed yet", ital, 10, grey, 14);
     }
   };
-  sig("SUBLESSOR", s.poster_legal_name, s.poster_sig_name, s.poster_signed_at, s.poster_sig_ip, s.poster_sig_agent, p.poster_email);
-  sig("SUBTENANT", s.student_legal_name, s.student_sig_name, s.student_signed_at, s.student_sig_ip, s.student_sig_agent, p.student_email);
+  sig("SUBLESSOR", s.poster_legal_name, s.poster_sig_name, s.poster_signed_at, p.poster_email);
+  sig("SUBTENANT", s.student_legal_name, s.student_sig_name, s.student_signed_at, p.student_email);
 
   if (y < M + 110) newPage();
   write("LANDLORD CONSENT (SECTION 3)", bold, 10, grey, 3);
@@ -165,11 +166,12 @@ async function makePdf(p: Pack, final: boolean) {
   }
 
   if (y < M + 100) newPage();
-  write("AUDIT TRAIL (times in Eastern Time)", bold, 10, grey, 4);
+  write("AUDIT TRAIL (times in Eastern Time)", bold, 10, grey, 1);
+  write("Rhedr keeps each signature's internet address and device in its records and can provide them if the signatures are ever questioned.", reg, 8, grey, 4);
   const who: Record<string, string> = { poster: "Sublessor", student: "Subtenant", landlord: "Landlord", rhedr: "Rhedr", admin: "Rhedr admin" };
   for (const e of p.events) {
     const detail = e.detail && !/SHA-256/.test(e.detail) ? ` (${e.detail})` : e.detail ? ` (${e.detail.replace(/^.*SHA-256 /, "SHA-256 ")})` : "";
-    write(`${when(e.at)} · ${who[e.actor] ?? e.actor} · ${e.event}${detail}${e.ip ? ` · IP ${e.ip}` : ""}`, reg, 8, ink, 1);
+    write(`${when(e.at)} · ${who[e.actor] ?? e.actor} · ${e.event}${detail}`, reg, 8, ink, 1);
   }
   y -= 10;
   write(final ? "This is the final copy, made after the Landlord answered." : "This copy was made when both parties had signed, before the Landlord answered.", ital, 8.5, grey, 2);

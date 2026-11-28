@@ -569,15 +569,16 @@ begin
 end $$;
 
 -- F. For the subleases Edge Function (service role only) ------------------------------------------------
--- Everything the PDF and the emails need, including both students' emails and the audit trail
+-- Everything the PDF and the emails need, including both students' emails and the audit trail.
+-- IP addresses and devices are left out on purpose: they stay in Rhedr's records only (admin page, Subleases tab).
 create or replace function public.sublease_pack(p_id bigint) returns jsonb
 language sql stable security definer set search_path = public as $$
-  select jsonb_build_object('s', to_jsonb(s) - 'landlord_ip', 'text', public.sublease_text(s), 'hash', public.sublease_hash(s),
+  select jsonb_build_object('s', to_jsonb(s) - 'landlord_ip' - 'poster_sig_ip' - 'poster_sig_agent' - 'student_sig_ip' - 'student_sig_agent', 'text', public.sublease_text(s), 'hash', public.sublease_hash(s),
            'poster_email', (select email from auth.users where id = s.poster_id),
            'student_email', (select email from auth.users where id = s.student_id),
            'token', (select token from public.sublease_tokens where sublease_id = s.id),
            'sublet_title', (select coalesce(l.title, c.sublet_title) from public.conversations c left join public.sublets l on l.id = c.sublet_id where c.id = s.conversation_id),
-           'events', coalesce((select jsonb_agg(jsonb_build_object('at', e.at, 'actor', e.actor, 'event', e.event, 'detail', e.detail, 'ip', e.ip, 'agent', e.agent) order by e.id)
+           'events', coalesce((select jsonb_agg(jsonb_build_object('at', e.at, 'actor', e.actor, 'event', e.event, 'detail', e.detail) order by e.id)
                                  from public.sublease_events e where e.sublease_id = s.id), '[]'::jsonb))
     from public.subleases s where s.id = p_id $$;
 
@@ -625,18 +626,22 @@ begin
 end $$;
 
 -- G. Admin (rhedr.com/admin) ----------------------------------------------------------------------------
+drop function if exists public.sublease_admin_list();
 create or replace function public.sublease_admin_list()
 returns table (id bigint, created_at timestamptz, status text, landlord_status text, sublet_title text, address text,
                start_date date, end_date date, rent int, deposit int, poster_email text, student_email text,
                poster_name text, student_name text, landlord_name text, landlord_email text, signed_at timestamptz,
-               landlord_decided_at timestamptz, landlord_note text, pdf_path text, signed_emailed_at timestamptz, conversation_id bigint)
+               landlord_decided_at timestamptz, landlord_note text, pdf_path text, signed_emailed_at timestamptz, conversation_id bigint,
+               poster_signed_at timestamptz, poster_sig_ip text, poster_sig_agent text, student_signed_at timestamptz, student_sig_ip text,
+               student_sig_agent text, landlord_ip text)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'Admins only'; end if;
   return query
     select s.id, s.created_at, s.status, s.landlord_status, coalesce(l.title, c.sublet_title), s.address, s.start_date, s.end_date, s.rent, s.deposit,
            pu.email::text, su.email::text, s.poster_legal_name, s.student_legal_name, s.landlord_name, s.landlord_email, s.signed_at,
-           s.landlord_decided_at, s.landlord_note, s.pdf_path, s.signed_emailed_at, s.conversation_id
+           s.landlord_decided_at, s.landlord_note, s.pdf_path, s.signed_emailed_at, s.conversation_id,
+           s.poster_signed_at, s.poster_sig_ip, s.poster_sig_agent, s.student_signed_at, s.student_sig_ip, s.student_sig_agent, s.landlord_ip
       from public.subleases s
       left join public.conversations c on c.id = s.conversation_id
       left join public.sublets l on l.id = s.sublet_id
