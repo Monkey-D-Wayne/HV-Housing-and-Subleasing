@@ -20,7 +20,8 @@ const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/New_Yor
 const dTxt=s=>D(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:D(s).getFullYear()!==new Date().getFullYear()?"numeric":undefined});
 const months=(a,b)=>Math.max(1,Math.round((D(b)-D(a))/2629800000));
 const bedsTxt=b=>b===0?"Studio":b+" bd";
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),4200)}
+// an open <dialog> sits in the browser's top layer, above any z-index, so the toast moves into the newest open dialog to be seen
+function toast(msg){const t=$("#toast"),home=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(t.parentNode!==home)home.appendChild(t);t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),4200)}
 
 /* ---------- seasons for the tabs ---------- */
 function season(name){const y=new Date().getFullYear();const S={spring:["01-08","05-10"],summer:["05-12","08-15"],fall:["08-18","12-20"]}[name];
