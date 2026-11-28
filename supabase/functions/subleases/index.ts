@@ -27,6 +27,10 @@ const FROM = Deno.env.get("SUBLEASE_FROM") ?? "Rhedr <noreply@send.rhedr.com>";
 const REPLY_TO = Deno.env.get("ALERTS_REPLY_TO") ?? "support@rhedr.com";
 const AI_MODEL = Deno.env.get("CHAT_AI_MODEL") ?? "claude-haiku-5-5";
 const BUCKET = "subleases";
+const ADMIN_EMAIL = Deno.env.get("ADMIN_EMAIL") ?? "boaz@rhedr.com";
+// a landlord email at a free email service (or a student email) gets a warning on the admin check (sublease_free_mail in subleases.sql)
+const FREE_MAIL = /^(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|gmx|mail|yandex|zoho|tutanota|fastmail|hey|duck|inbox|comcast|verizon|att|sbcglobal|psu)\./i;
+const freeMail = (e: string | null) => FREE_MAIL.test(String(e ?? "").split("@")[1] ?? "");
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...CORS } });
@@ -170,7 +174,9 @@ async function makePdf(p: Pack, final: boolean, record = false) {
     if (record) write(`Answered from IP ${s.landlord_ip ?? "not recorded"}`, reg, 8, grey, 2);
     y -= 10;
   } else {
-    write(`Waiting for ${s.landlord_name}${lle}. Rhedr asked them to approve or decline on ${when(s.landlord_sent_at)}. This Agreement takes effect only once the Landlord consents.`, reg, 10, ink, 12);
+    write(s.landlord_sent_at
+      ? `Waiting for ${s.landlord_name}${lle}. Rhedr asked them to approve or decline on ${when(s.landlord_sent_at)}. This Agreement takes effect only once the Landlord consents.`
+      : `Waiting for ${s.landlord_name}${lle}. Rhedr checks the Landlord's email and then asks them to approve or decline. This Agreement takes effect only once the Landlord consents.`, reg, 10, ink, 12);
   }
 
   if (record) {
@@ -267,11 +273,11 @@ async function emailStudentsSigned(p: Pack, file: { bytes: Uint8Array; filename:
   const html = shell("You both signed the sublease", `
 <p style="font-size:15px;line-height:1.5;margin:10px 0 0">${esc(s.poster_legal_name)} and ${esc(s.student_legal_name)} signed the sublease on Rhedr. Your signed copy is attached, and Rhedr keeps a copy too.</p>
 ${facts(s)}
-<p style="font-size:15px;line-height:1.5;margin:8px 0 0"><b>Next:</b> Rhedr emailed ${esc(s.landlord_name)} to approve it. The sublease takes effect only once they approve. Don't move in, hand over keys or pay a deposit until then. You'll both get an email when they answer.</p>
+<p style="font-size:15px;line-height:1.5;margin:8px 0 0"><b>Next:</b> Rhedr checks the landlord's email (usually within a day), then asks ${esc(s.landlord_name)} to approve it. The sublease takes effect only once they approve. Don't move in, hand over keys or pay a deposit until then. You'll both get an email when they answer.</p>
 <p style="font-size:15px;line-height:1.5;margin:8px 0 0">You can now see each other's psu.edu email in your Rhedr chat.</p>
 <p style="margin:14px 0 4px">${btn(chatUrl(s.conversation_id), "Open the chat")}</p>
 ${draftNote(s)}`);
-  const text = `${s.poster_legal_name} and ${s.student_legal_name} signed the sublease for ${place(s)} on Rhedr. Your signed copy is attached.\n\nNext: Rhedr emailed ${s.landlord_name} to approve it. It takes effect only once they approve. Don't move in, hand over keys or pay a deposit until then.\n\nOpen the chat: ${chatUrl(s.conversation_id)}`;
+  const text = `${s.poster_legal_name} and ${s.student_legal_name} signed the sublease for ${place(s)} on Rhedr. Your signed copy is attached.\n\nNext: Rhedr checks the landlord's email (usually within a day), then asks ${s.landlord_name} to approve it. It takes effect only once they approve. Don't move in, hand over keys or pay a deposit until then.\n\nOpen the chat: ${chatUrl(s.conversation_id)}`;
   await send([p.poster_email, p.student_email].filter(Boolean), subject, html, text, `signed:${s.id}:${s.signed_hash}`, "sublease_signed", file);
 }
 
@@ -298,6 +304,18 @@ ${draftNote(s)}`);
   await send([p.poster_email, p.student_email].filter(Boolean), subject, html, text, `decided:${s.id}:${s.landlord_status}`, "sublease_decided", file);
 }
 
+// Rhedr's admin checks the landlord's email before the landlord gets the link (rhedr.com/admin, Subleases)
+async function emailAdminCheck(p: Pack) {
+  const s = p.s, link = `${SITE}/admin?sublease=${s.id}`, warn = freeMail(s.landlord_email);
+  const subject = `${warn ? "[Personal email] " : ""}Check the landlord email for sublease R-${s.id}`;
+  const html = shell(`Check the landlord email for R-${s.id}`, `
+<p style="font-size:15px;line-height:1.5;margin:10px 0 0">Both students signed. Before Rhedr sends the approval link, check that this email really belongs to the landlord or property manager of ${esc(place(s))}.</p>
+<p style="font-size:15px;line-height:1.6;margin:10px 0 0"><b>Landlord:</b> ${esc(s.landlord_name)}<br><b>Email:</b> ${esc(s.landlord_email)}${warn ? `<br><b style="color:#8a2f08">Personal email service: look closer (for example, compare it with the building's website).</b>` : ""}</p>
+<p style="margin:14px 0 4px">${btn(link, "Open it in admin")}</p>`);
+  const text = `Both students signed sublease R-${s.id} for ${place(s)}. Check the landlord email before Rhedr sends the link.\n\nLandlord: ${s.landlord_name}\nEmail: ${s.landlord_email}${warn ? "\nPersonal email service: look closer." : ""}\n\nOpen it in admin: ${link}`;
+  await send([ADMIN_EMAIL], subject, html, text, `check:${s.id}:${s.landlord_email}:${p.token}`, "sublease_admin_check");
+}
+
 /* ---------- jobs ---------- */
 async function jobSigned(admin: SupabaseClient, id: number) {
   const p = await pack(admin, id);
@@ -305,15 +323,18 @@ async function jobSigned(admin: SupabaseClient, id: number) {
   if (p.s.signed_emailed_at) return { skipped: "already emailed" };
   const file = await storePdf(admin, p, false);
   await emailStudentsSigned(p, file);
-  if (p.s.landlord_status === "pending") await emailLandlord(p, file);
+  const toLandlord = p.s.landlord_status === "pending" && !!p.s.landlord_ok_at;
+  if (toLandlord) await emailLandlord(p, file);
+  else if (p.s.landlord_status === "pending") await emailAdminCheck(p).catch((e) => console.error(e));
   await admin.from("subleases").update({ signed_emailed_at: new Date().toISOString() }).eq("id", id);
-  await admin.from("sublease_events").insert({ sublease_id: id, actor: "rhedr", event: "Signed PDF emailed to both students" + (p.s.landlord_status === "pending" ? " and the landlord" : "") });
+  await admin.from("sublease_events").insert({ sublease_id: id, actor: "rhedr", event: "Signed PDF emailed to both students" + (toLandlord ? " and the landlord" : "") });
   return { sent: true };
 }
 
 async function jobLandlord(admin: SupabaseClient, id: number, reminder: boolean) {
   const p = await pack(admin, id);
   if (p.s.status !== "signed" || p.s.landlord_status !== "pending") return { skipped: "landlord already answered" };
+  if (!p.s.landlord_ok_at) return { skipped: "Rhedr hasn't checked the landlord's email yet" };
   const file = { bytes: await makePdf(p, false), filename: `Rhedr-sublease-R-${id}-signed.pdf` };
   await emailLandlord(p, file, reminder);
   if (reminder) await admin.from("subleases").update({ landlord_reminded_at: new Date().toISOString() }).eq("id", id);
@@ -421,6 +442,12 @@ Deno.serve(async (req) => {
     if (body?.prefill) return json(await jobPrefill(admin, Number(body.prefill)));
     if (body?.signed) return json(await jobSigned(admin, Number(body.signed)));
     if (body?.send_landlord) return json(await jobLandlord(admin, Number(body.send_landlord), false));
+    if (body?.review) {   // the poster changed the landlord's email: ask the admin to check it
+      const p = await pack(admin, Number(body.review));
+      if (p.s.status !== "signed" || p.s.landlord_status !== "pending" || p.s.landlord_ok_at) return json({ skipped: "nothing to check" });
+      await emailAdminCheck(p);
+      return json({ sent: true });
+    }
     if (body?.decided) return json(await jobDecided(admin, Number(body.decided)));
     if (body?.test_pdf) {   // a look at the PDF without sending anything: returns a 10-minute link
       const p = await pack(admin, Number(body.test_pdf));
