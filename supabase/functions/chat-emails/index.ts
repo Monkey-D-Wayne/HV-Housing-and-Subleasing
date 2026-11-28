@@ -192,8 +192,11 @@ Deno.serve(async (req) => {
     catch (e) { return json({ error: String((e as Error)?.message ?? e) }, 500); }
   }
   if (body?.check_message) {
-    try { return json(await checkMessage(admin, Number(body.check_message))); }
+    const id = Number(body.check_message);
+    try { return json(await checkMessage(admin, id)); }
     catch (e) { return json({ error: String((e as Error)?.message ?? e) }, 500); }
+    // whatever the answer (or an error), the other student can now see the message (hidden or not)
+    finally { await admin.from("messages").update({ ai_pending: false }).eq("id", id).eq("ai_pending", true); }
   }
   const dryRun = !!body?.dry_run;
   const key = Deno.env.get("RESEND_API_KEY");

@@ -85,6 +85,29 @@ language sql stable security definer set search_path = public as $$
   select coalesce((select lease_proof_required from public.site_settings where id = 1), false) $$;
 
 -- 4. Scam checks, run by the database on every new or edited listing -------
+-- The street address is public, but the unit, apartment and floor are private (only the two students who agree on
+-- Rhedr see them, and the sublease). If someone types them into the address ("123 W Beaver Ave Apt 4B",
+-- "..., 3rd floor"), they're moved to the private unit field. Returns {street, unit} (unit null if none).
+-- Names that try to look official ("Rhedr Support", "Penn State Housing", "Admin"). Anyone signed in with an
+-- @rhedr.com email may use them. Look-alike spellings (Rh3dr, P.e.n.n S-t-a-t-e) are caught too.
+create or replace function public.name_looks_official(p_name text) returns boolean
+language sql stable set search_path = public as $$
+  with n as (select translate(lower(coalesce(p_name, '')), '0134578@$!|', 'oieastbasii') as t)
+  select coalesce(lower(auth.jwt() ->> 'email') !~ '@rhedr\.com$', true) and (
+           regexp_replace(t, '[^a-z]', '', 'g') ~ '(rhedr|rheder|pennstate|psuhousing|universitypark|offcampusliving|moderator|customerservice|helpdesk|verification|trustandsafety)'
+        or t ~ '(^|[^a-z])(admin|administrator|support|staff|team|official|security|verify|verified|psu|mod|help ?desk|housing office)([^a-z]|$)')
+    from n $$;
+
+create or replace function public.split_unit(p_addr text) returns text[]
+language plpgsql immutable set search_path = public as $$
+declare m text[];
+begin
+  m := regexp_match(coalesce(p_addr, ''),
+    '^(.*?)[\s,]+((?:apt|apartment|unit|suite|ste|rm|room|fl|flr|floor|bldg|building)\.?\s*#?\s*[a-z0-9-]{1,8}|#\s*[a-z0-9-]{1,8}|\d{1,2}(?:st|nd|rd|th)\s+(?:fl|flr|floor)\.?)\s*$', 'i');
+  if m is null or char_length(trim(m[1])) < 3 or m[1] !~ '\d' then return array[p_addr, null]; end if;   -- the street part needs its house number
+  return array[trim(both ' ,' from m[1]), m[2]];
+end $$;
+
 create or replace function public.sublet_checks() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
@@ -96,6 +119,13 @@ begin
   -- people outside Penn State can't post
   if not public.is_psu() then raise exception 'Sign in with a confirmed @psu.edu email to post'; end if;
   new.user_id := auth.uid();
+  -- unit or floor typed into the public address goes to the private unit field
+  if (public.split_unit(new.address))[2] is not null then
+    new.unit := left(concat_ws(', ', nullif(trim(new.unit), ''), (public.split_unit(new.address))[2]), 40);
+    new.address := (public.split_unit(new.address))[1];
+  end if;
+  if (tg_op = 'INSERT' or new.contact_name is distinct from old.contact_name) and public.name_looks_official(new.contact_name) then
+    raise exception 'Pick a different name: names can''t include Rhedr, Penn State, PSU, admin, support or staff'; end if;
   -- only an admin (in the dashboard) can set these
   if tg_op = 'INSERT' then new.lease_verified := false; new.created_at := now();
   else new.lease_verified := old.lease_verified; new.created_at := old.created_at; end if;
@@ -123,6 +153,13 @@ begin
       and exists (select 1 from storage.objects o where o.bucket_id = 'lease-proofs' and o.name = new.lease_path);
     if not new.has_lease_doc then new.lease_path := null; end if;
   else new.has_lease_doc := old.has_lease_doc; new.lease_path := old.lease_path; end if;
+  -- the lease proof was for one place: moving the listing (address, unit, building or pin) takes the
+  -- "Lease checked" badge off, and the poster can send proof for the new place
+  if tg_op = 'UPDATE' and old.lease_verified
+     and (new.address is distinct from old.address or new.unit is distinct from old.unit
+          or new.building_id is distinct from old.building_id or new.lat is distinct from old.lat or new.lng is distinct from old.lng) then
+    new.lease_verified := false; new.has_lease_doc := false; new.lease_path := null;
+  end if;
   -- when lease proof is required (site_settings), a post needs one and stays hidden until it's checked
   if tg_op = 'INSERT' and public.lease_required() then
     if not new.has_lease_doc then raise exception 'Add proof that you live there (a lease page or a bill) to post a sublet'; end if;
@@ -154,6 +191,10 @@ end $$;
 drop trigger if exists sublet_checks on public.sublets;
 create trigger sublet_checks before insert or update on public.sublets
   for each row when (current_user in ('authenticated','anon')) execute function public.sublet_checks();
+-- listings posted before the unit rule: move a unit or floor out of the public address (safe to run again)
+update public.sublets set unit = left(concat_ws(', ', nullif(trim(unit), ''), (public.split_unit(address))[2]), 40),
+       address = (public.split_unit(address))[1]
+ where (public.split_unit(address))[2] is not null;
 
 -- 5. Three reports from different students hide a listing until an admin looks
 create or replace function public.sublet_reported() returns trigger
@@ -170,14 +211,18 @@ create trigger sublet_reported after insert on public.sublet_reports
   for each row execute function public.sublet_reported();
 
 -- 6. Contact details: only signed-in Penn State students can see them --------
+-- The poster's name and unit only. Emails are never shown here: they're shared in the chat once both students sign
+-- the sublease (messaging.sql has the same definition, so running the files in any order is safe).
+drop function if exists public.sublet_contact(bigint);
 create or replace function public.sublet_contact(sid bigint)
-returns table (email text, contact_name text, unit text)
+returns table (contact_name text, unit text)
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.is_psu() then raise exception 'Sign in with your Penn State email to contact the poster'; end if;
-  return query select u.email::text, s.contact_name, s.unit
-    from public.sublets s join auth.users u on u.id = s.user_id
-   where s.id = sid and s.status = 'live';
+  if not public.is_psu() and not public.is_admin() then raise exception 'Sign in with your Penn State email to see this'; end if;
+  -- the unit and floor stay private: only the poster sees them here. The other student sees them once both sign
+  -- (chat_contact in messaging.sql), and in the sublease they sign.
+  return query select s.contact_name, case when s.user_id = auth.uid() then s.unit end
+                 from public.sublets s where s.id = sid and s.status = 'live';
 end $$;
 revoke all on function public.sublet_contact(bigint) from public, anon;
 grant execute on function public.sublet_contact(bigint) to authenticated;
@@ -639,3 +684,18 @@ select cron.schedule('send-alerts', '*/15 * * * *', $job$
     body := '{}'::jsonb,
     timeout_milliseconds := 60000)
 $job$);
+
+-- Z. Tidy-up the Supabase security advisor asks for (safe to run again; at the end of setup.sql, messaging.sql
+-- and subleases.sql, so it's redone whichever file you run last).
+--   * Website visitors never need TRUNCATE, TRIGGER or REFERENCES on any table (the API can't use them anyway).
+--   * Every Rhedr function gets a fixed search_path, so nothing can slip in a look-alike function or table.
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+do $$
+declare f record;
+begin
+  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prokind = 'f' and p.proconfig is null
+              and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') loop
+    execute format('alter function %s set search_path = public, pg_temp', f.sig);
+  end loop;
+end $$;

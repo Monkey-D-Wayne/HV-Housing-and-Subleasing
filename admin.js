@@ -102,16 +102,23 @@ async function renderSubleases(){
   const [{data:st},{data:rows,error}]=await Promise.all([sb.rpc("sublease_stats"),sb.rpc("sublease_admin_list")]);
   if(error){$("#app").innerHTML=`${tabs()}<p class="err">${esc(/function|does not exist|column/i.test(error.message)?"Run supabase/subleases.sql in the SQL Editor (see SUBLETS-SETUP.md section 10), then reload.":error.message)}</p>`;wireTabs();return}
   const x=st?.[0]||{};
-  $("#app").innerHTML=`${tabs()}<p class="meta">${x.drafts??0} being signed · ${x.waiting_landlord??0} waiting for the landlord · ${x.approved??0} approved · ${x.declined??0} declined</p>
+  $("#app").innerHTML=`${tabs()}<p class="meta">${x.to_check?`<b>${x.to_check} landlord email${x.to_check===1?"":"s"} to check</b> · `:""}${x.drafts??0} being signed · ${x.waiting_landlord??0} waiting for the landlord · ${x.approved??0} approved · ${x.declined??0} declined</p>
   <div id="list">${(rows||[]).length?rows.map(r=>`<div class="chk" data-sid="${r.id}"><div class="top"><div><h3>R-${r.id} · ${esc(r.sublet_title||r.address||"Sublease")}</h3>
     <div class="meta">${esc(r.address||"")} · ${dt(r.start_date)} to ${dt(r.end_date)} · ${fmt(r.rent)}/mo${r.deposit!=null?` · deposit ${fmt(r.deposit)}`:""}</div></div><span class="res ${SUBCLS[r.status]||""}">${esc(SUBST[r.status]||r.status)}</span></div>
     <div class="cols"><dl><dt>Poster</dt><dd>${esc(r.poster_name||"–")} · ${esc(r.poster_email||"")}</dd><dt>Subtenant</dt><dd>${esc(r.student_name||"–")} · ${esc(r.student_email||"")}</dd></dl>
-    <dl><dt>Landlord</dt><dd>${esc(r.landlord_name||"–")}${r.landlord_email?` · ${esc(r.landlord_email)}`:""}</dd><dt>Signed</dt><dd>${r.signed_at?dt(r.signed_at):"not yet"}${r.signed_at&&!r.signed_emailed_at?" · emails not sent yet":""}</dd>
+    <dl><dt>Landlord</dt><dd>${esc(r.landlord_name||"–")}${r.landlord_email?` · ${esc(r.landlord_email)}`:""}${r.landlord_free_mail?` <b class="res res-yellow" title="Gmail, Yahoo, Outlook, a psu.edu address or similar. Landlords and property managers usually use a company email.">Personal email</b>`:""}</dd><dt>Signed</dt><dd>${r.signed_at?dt(r.signed_at):"not yet"}${r.signed_at&&!r.signed_emailed_at?" · emails not sent yet":""}</dd>
     ${r.landlord_decided_at?`<dt>Landlord</dt><dd>${esc(r.landlord_status)} ${dt(r.landlord_decided_at)}${r.landlord_note?` · "${esc(r.landlord_note)}"`:""}</dd>`:""}</dl></div>
     ${r.signed_at||r.poster_signed_at||r.student_signed_at?`<details class="meta" style="margin-top:8px"><summary>Signature records (not on the parties\' PDF)</summary>${r.poster_signed_at?`Poster signed ${new Date(r.poster_signed_at).toLocaleString()} · IP ${esc(r.poster_sig_ip||"–")} · ${esc(r.poster_sig_agent||"")}<br>`:""}${r.student_signed_at?`Subtenant signed ${new Date(r.student_signed_at).toLocaleString()} · IP ${esc(r.student_sig_ip||"–")} · ${esc(r.student_sig_agent||"")}<br>`:""}${r.landlord_ip?`Landlord answered from IP ${esc(r.landlord_ip)}`:""}</details>`:""}
+    ${r.status==="signed"&&r.landlord_status==="pending"&&!r.landlord_ok_at?`<div class="box" style="margin-top:10px"><b>Check the landlord's email before Rhedr sends the approval link.</b>
+      <p class="fine">Does ${esc(r.landlord_email||"")} really belong to ${esc(r.landlord_name||"the landlord")} at ${esc(r.address||"this address")}? Compare it with the building's or property manager's website.${r.landlord_free_mail?" It's a personal email service, so look closer: a student could have typed their own second email to approve their own sublease.":""}</p>
+      <div class="acts"><button class="btn primary" data-ok="${r.id}">Looks right: send the link</button><button class="btn" data-no="${r.id}">Can't confirm: ask the poster to fix it</button></div></div>`:""}
     ${r.pdf_path||r.record_path?`<div class="acts">${r.pdf_path?`<button class="btn" data-pdf="${esc(r.pdf_path)}">Parties' PDF</button>`:""}${r.record_path?`<button class="btn" data-pdf="${esc(r.record_path)}" title="With emails, IP addresses, devices and the full log. For your records only.">Record copy (confidential)</button>`:""}</div>`:""}</div>`).join(""):`<p class="empty">No subleases yet. One appears here when two students tap "We agreed on Rhedr".</p>`}</div>`;
   wireTabs();
-  $("#list").onclick=async e=>{const b=e.target.closest("button[data-pdf]");if(!b)return;b.disabled=true;
+  $("#list").onclick=async e=>{const c=e.target.closest("button[data-ok],button[data-no]");
+    if(c){const ok=!!c.dataset.ok,id=+(c.dataset.ok||c.dataset.no);const note=ok?null:(prompt("Why? (the students see this; optional)")||null);
+      c.disabled=true;const {data,error}=await sb.rpc("sublease_landlord_check",{p_id:id,p_ok:ok,p_note:note});
+      toast(error?error.message:data==="sent"?"Sent the approval link to the landlord.":data==="asked to fix"?"Told the students. The poster can fix the email.":data);return renderSubleases()}
+    const b=e.target.closest("button[data-pdf]");if(!b)return;b.disabled=true;
     const {data,error}=await sb.storage.from("subleases").createSignedUrl(b.dataset.pdf,300);b.disabled=false;
     if(error){toast(error.message);return}window.open(data.signedUrl,"_blank","noopener")};
 }

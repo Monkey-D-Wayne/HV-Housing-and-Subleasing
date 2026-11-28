@@ -513,7 +513,7 @@ async function refreshChats(){if(!USER){CHATS=[];setUnread();return}
 const refreshSoon=()=>{clearTimeout(chatT);chatT=setTimeout(refreshChats,500)};
 function onChatEvent(ev){
   // a message Rhedr hid after it was sent (the AI check, or the next piece of a split number): swap the text in place
-  if(ev.type==="message_hidden"&&CHAT&&ev.row.conversation_id===CHAT.id){const m=MSGS.find(x=>x.id===ev.row.id);if(m&&m.body!==ev.row.body){m.body=ev.row.body;m.masked=ev.row.masked;drawMsgs()}}
+  if(ev.type==="message_hidden"&&CHAT&&ev.row.conversation_id===CHAT.id){const m=MSGS.find(x=>x.id===ev.row.id);if(!m)loadMsgs(true);else if(m.body!==ev.row.body){m.body=ev.row.body;m.masked=ev.row.masked;drawMsgs()}}
   if(ev.type==="message"&&CHAT&&ev.row.conversation_id===CHAT.id&&$("#chat").open){if(!MSGS.some(m=>m.id===ev.row.id)){MSGS.push(ev.row);drawMsgs();if(!ev.row.sender_id){if(SUBVIEW)openSublease(CHAT.id,true);else drawDeal()}if(document.visibilityState==="visible")API.readChat(CHAT.id).then(refreshSoon)}}
   refreshSoon()}
 function stopPoll(){clearInterval(threadPoll);threadPoll=null}
@@ -610,7 +610,7 @@ async function openSublease(cid,quiet){const c=CHATS.find(x=>x.id===cid)||CHAT;i
   const myName=poster?x.poster_legal_name:x.student_legal_name,iSigned=!!(poster?x.poster_signed_at:x.student_signed_at);
   const steps=[["Details",!!x.details_saved_at],["Names",!!(x.poster_legal_name&&x.student_legal_name)],["Both sign",!!x.signed_at],["Landlord",x.landlord_status==="approved"]];
   const sig=(who,n,at)=>`<div class="sig${at?" ok":""}"><span>${who}</span><b>${esc(n||"Name not added yet")}</b><small>${at?"Signed "+clock(at):"Not signed yet"}</small></div>`;
-  const LL={not_sent:"Rhedr emails the landlord once you both sign.",pending:`Rhedr emailed ${esc(x.landlord_name)} on ${x.landlord_sent_at?clock(x.landlord_sent_at):""} to approve or decline. They get a reminder after 3 days.`,
+  const LL={not_sent:"Rhedr emails the landlord once you both sign.",pending:x.landlord_sent_at?`Rhedr emailed ${esc(x.landlord_name)} on ${clock(x.landlord_sent_at)} to approve or decline. They get a reminder after 3 days.`:`Rhedr is checking the landlord's email (usually within a day), then asks ${esc(x.landlord_name)} to approve or decline.${x.landlord_free_mail?" It's a personal email address (like Gmail), so Rhedr looks closer before sending. Landlords usually use a company email.":""}`,
     approved:`Approved by ${esc(x.landlord_decider||"")} on ${x.landlord_decided_at?clock(x.landlord_decided_at):""}.`,declined:`Declined by ${esc(x.landlord_decider||"")} on ${x.landlord_decided_at?clock(x.landlord_decided_at):""}.`};
   let form="";
   if(draft&&poster)form=subForm(x);
@@ -627,7 +627,7 @@ async function openSublease(cid,quiet){const c=CHATS.find(x=>x.id===cid)||CHAT;i
       ${x.status==="draft"?"":`<div class="subdone ${x.status}"><b>${x.status==="approved"?CHECK+" Signed by both and approved by the landlord":x.status==="declined"?"The landlord declined this sublease":CHECK+" Signed by both. Waiting for the landlord"}</b>
         <span>${LL[x.landlord_status]||""}${x.landlord_note?` Their note: "${esc(x.landlord_note)}"`:""}</span>
         ${x.pdf_path?`<button class="btn" data-x="pdf">Download the signed PDF</button>`:`<span class="fine">The signed PDF is being made. You'll get it by email too.</span>`}
-        ${poster&&x.status==="signed"&&x.landlord_status==="pending"?`<details class="resend"><summary>Wrong landlord email, or they didn't get it?</summary><form id="resend" class="stack"><label>Landlord or property manager email<input name="e" type="email" required value="${esc(x.landlord_email||"")}"></label><button class="btn">Send the approval request again</button></form></details>`:""}</div>`}
+        ${poster&&x.status==="signed"&&x.landlord_status==="pending"?`<details class="resend"><summary>Wrong landlord email, or they didn't get it?</summary><form id="resend" class="stack"><label>Landlord or property manager email<input name="e" type="email" required value="${esc(x.landlord_email||"")}"></label><button class="btn">${x.landlord_sent_at?"Send the approval request again":"Use this email"}</button></form></details>`:""}</div>`}
       ${form}
       <div class="sigs">${sig("Sublessor (poster)",x.poster_legal_name,x.poster_signed_at)}${sig("Subtenant",x.student_legal_name,x.student_signed_at)}</div>
       <p class="fine">Landlord: ${esc(x.landlord_name||"not added yet")}${x.landlord_email?` · ${esc(x.landlord_email)}`:""}. ${LL[x.landlord_status]&&x.status==="draft"?LL[x.landlord_status]:""}</p>

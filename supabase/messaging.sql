@@ -356,6 +356,8 @@ language plpgsql security definer set search_path = public as $$
 declare r record; ids bigint[] := '{}'; joined text := n.body; glued text := ''; run boolean := char_length(n.body) <= 6;
         hit boolean := false; j text; g text;
 begin
+  -- only for the message being sent right now (from message_checks): nobody can ask it about someone else's chat
+  if n.sender_id is null or n.sender_id is distinct from auth.uid() or not public.in_chat(n.conversation_id) then return false; end if;
   if run then glued := n.body; end if;
   for r in select m.id, m.body from public.messages m
             where m.conversation_id = n.conversation_id and m.sender_id = n.sender_id and not m.masked
@@ -430,6 +432,12 @@ revoke all on function public.chat_autoflag(bigint, uuid) from public, anon, aut
 grant execute on function public.chat_autoflag(bigint, uuid) to service_role;
 
 alter table public.messages add column if not exists ai_check boolean not null default false;   -- sent for an AI look
+-- While the AI look runs (a few seconds), the other student doesn't see the message yet. If the check never
+-- answers, the message shows anyway after 30 seconds, so a chat can't get stuck.
+alter table public.messages add column if not exists ai_pending boolean not null default false;
+create or replace function public.message_shown(p_pending boolean, p_sender uuid, p_at timestamptz) returns boolean
+language sql stable set search_path = public as $$
+  select not coalesce(p_pending, false) or p_sender = auth.uid() or p_at < now() - interval '30 seconds' $$;
 
 -- Not "security definer" on purpose: current_user has to be the student (or the database, for notes from Rhedr).
 create or replace function public.message_checks() returns trigger
@@ -444,6 +452,7 @@ begin
   new.created_at := now();
   new.masked := false;
   new.ai_check := false;
+  new.ai_pending := false;
   new.body := trim(coalesce(new.body, ''));
   if new.body = '' then raise exception 'Type a message first'; end if;
   select * into c from public.conversations where id = new.conversation_id;
@@ -488,6 +497,7 @@ begin
             and x.created_at > now() - interval '5 minutes' and char_length(x.body) <= 6)))
        and (select count(*) from public.messages x where x.sender_id = new.sender_id and x.ai_check and x.created_at > now() - interval '1 day') < 60 then
       new.ai_check := true;
+      new.ai_pending := true;   -- hidden from the other student until the check answers
     end if;
   end if;
   return new;
@@ -544,7 +554,7 @@ begin
      where conversation_id = m.conversation_id and sender_id = m.sender_id and not masked
        and id = any(array_append(p_ids, p_msg)) and created_at > now() - interval '1 hour'
   on conflict (message_id) do nothing;
-  update public.messages set body = '[contact info hidden]', masked = true
+  update public.messages set body = '[contact info hidden]', masked = true, ai_pending = false
    where conversation_id = m.conversation_id and sender_id = m.sender_id and not masked
      and id = any(array_append(p_ids, p_msg)) and created_at > now() - interval '1 hour';
   get diagnostics n = row_count;
@@ -568,7 +578,7 @@ create policy "chats: the two students" on public.conversations for select to au
   using (auth.uid() in (poster_id, student_id));
 drop policy if exists "messages: the two students read" on public.messages;
 create policy "messages: the two students read" on public.messages for select to authenticated
-  using (public.in_chat(conversation_id));
+  using (public.in_chat(conversation_id) and public.message_shown(ai_pending, sender_id, created_at));
 drop policy if exists "messages: the two students write" on public.messages;
 create policy "messages: the two students write" on public.messages for insert to authenticated
   with check (sender_id = auth.uid() and public.in_chat(conversation_id));
@@ -587,7 +597,10 @@ returns table (contact_name text, unit text)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_psu() and not public.is_admin() then raise exception 'Sign in with your Penn State email to see this'; end if;
-  return query select s.contact_name, s.unit from public.sublets s where s.id = sid and s.status = 'live';
+  -- the unit and floor stay private: only the poster sees them here. The other student sees them once both sign
+  -- (chat_contact in messaging.sql), and in the sublease they sign. (same as setup.sql)
+  return query select s.contact_name, case when s.user_id = auth.uid() then s.unit end
+                 from public.sublets s where s.id = sid and s.status = 'live';
 end $$;
 revoke all on function public.sublet_contact(bigint) from public, anon;
 grant execute on function public.sublet_contact(bigint) to authenticated;
@@ -599,6 +612,8 @@ declare s public.sublets; cid bigint; me uuid := auth.uid(); nm text := nullif(t
 begin
   if me is null or (not public.is_psu() and not public.is_admin()) then
     raise exception 'Sign in with your Penn State email to message the poster'; end if;
+  if public.name_looks_official(nm) then
+    raise exception 'Pick a different name: names can''t include Rhedr, Penn State, PSU, admin, support or staff'; end if;
   select id into cid from public.conversations where sublet_id = p_sublet and student_id = me;
   if cid is null then
     select * into s from public.sublets where id = p_sublet and status = 'live' and end_date >= public.local_today();
@@ -632,6 +647,7 @@ language sql stable security definer set search_path = public as $$
          lm.body, lm.sender_id = auth.uid(), c.last_message_at,
          (select count(*)::int from public.messages x
            where x.conversation_id = c.id and x.sender_id is distinct from auth.uid()
+             and public.message_shown(x.ai_pending, x.sender_id, x.created_at)
              and x.created_at > coalesce(case when c.poster_id = auth.uid() then c.poster_read_at else c.student_read_at end, '-infinity')),
          case when c.poster_id = auth.uid() then c.poster_agreed_at else c.student_agreed_at end is not null,
          case when c.poster_id = auth.uid() then c.student_agreed_at else c.poster_agreed_at end is not null,
@@ -640,7 +656,8 @@ language sql stable security definer set search_path = public as $$
          c.contact_shared_at, c.deal_status
     from public.conversations c
     left join public.sublets s on s.id = c.sublet_id
-    left join lateral (select m.body, m.sender_id from public.messages m where m.conversation_id = c.id order by m.id desc limit 1) lm on true
+    left join lateral (select m.body, m.sender_id from public.messages m where m.conversation_id = c.id
+                                   and public.message_shown(m.ai_pending, m.sender_id, m.created_at) order by m.id desc limit 1) lm on true
    where auth.uid() in (c.poster_id, c.student_id)
    order by c.last_message_at desc
    limit 200 $$;
@@ -928,3 +945,18 @@ select cron.schedule('chat-emails', '*/5 * * * *', $job$
     body := '{}'::jsonb,
     timeout_milliseconds := 60000)
 $job$);
+
+-- Z. Tidy-up the Supabase security advisor asks for (safe to run again; at the end of setup.sql, messaging.sql
+-- and subleases.sql, so it's redone whichever file you run last).
+--   * Website visitors never need TRUNCATE, TRIGGER or REFERENCES on any table (the API can't use them anyway).
+--   * Every Rhedr function gets a fixed search_path, so nothing can slip in a look-alike function or table.
+revoke truncate, trigger, references on all tables in schema public from anon, authenticated;
+do $$
+declare f record;
+begin
+  for f in select p.oid::regprocedure as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'public' and p.prokind = 'f' and p.proconfig is null
+              and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') loop
+    execute format('alter function %s set search_path = public, pg_temp', f.sig);
+  end loop;
+end $$;

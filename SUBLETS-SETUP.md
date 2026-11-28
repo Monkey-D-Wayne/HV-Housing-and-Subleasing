@@ -171,6 +171,7 @@ The test list is `tests/contact-filter-cases.json` (tricks that must be hidden a
 - **Listings waiting for review** (they mentioned wire transfers, WhatsApp, "I'm out of the country", or got 3 reports): **Table Editor**, `sublets`, click **Filter**, `status` equals `review`. Double-click the status cell and change it to `live` (looks fine) or `removed` (scam).
 - **Lease checks**: open https://rhedr.com/admin (see section 7). Each proof shows the listing next to what the AI read, with green, yellow or red. Press **Approve** or pick a reason and press **Reject**. The file is deleted right after.
 - **Reports**: listings: **Table Editor**, `sublet_reports`. Chats: **Chat reports** on rhedr.com/admin.
+- **Landlord emails to check** (every signed sublease, emailed to boaz@rhedr.com): rhedr.com/admin, **Subleases**. Check the email really belongs to the landlord or property manager (compare it with the building's or manager's website; a **Personal email** badge means Gmail, Yahoo, psu.edu or similar, so look closer). Press **Looks right: send the link**, or **Can't confirm** to ask the poster to fix it. The landlord gets nothing until you press it.
 - The free plan pauses a project after a week with no visits. If that happens, open the Supabase dashboard and click **Restore**. Once students use the site regularly it stays awake.
 
 ## 10. Signing the sublease on Rhedr, and the landlord's approval
