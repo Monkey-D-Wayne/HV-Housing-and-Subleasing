@@ -33,7 +33,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
 type S = Record<string, any>;
-type Pack = { s: S; text: string; hash: string; poster_email: string; student_email: string; token: string | null; sublet_title: string; events: { at: string; actor: string; event: string; detail: string | null }[] };
+type Pack = { s: S; text: string; hash: string; poster_email: string; student_email: string; token: string | null; sublet_title: string; events: { at: string; actor: string; event: string; detail: string | null; ip: string | null; agent: string | null }[] };
 
 const money = (n: number | null) => (n == null ? "" : "$" + Number(n).toLocaleString("en-US"));
 const day = (d: string | null) => (d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "");
@@ -69,7 +69,7 @@ function safeFor(font: PDFFont) {
   }).join("");
 }
 
-async function makePdf(p: Pack, final: boolean) {
+async function makePdf(p: Pack, final: boolean, record = false) {
   const s = p.s;
   const doc = await PDFDocument.create();
   doc.setTitle(`Sublease agreement R-${s.id}`);
@@ -131,12 +131,17 @@ async function makePdf(p: Pack, final: boolean) {
     else write(line, reg, 10, ink, 5);
   }
 
-  // signature certificate
+  // signature page. Two kinds of copy:
+  //   party copy  (record = false): what both students and the landlord get. Only what the contract needs: legal names,
+  //               the place, dates, rent and deposit (in the text), signatures with date and time, the landlord's answer.
+  //               No emails, IP addresses, devices or step-by-step log.
+  //   record copy (record = true): Rhedr's own evidence, opened only from rhedr.com/admin. Everything: emails, IPs,
+  //               devices, the landlord's email and IP, and the full audit trail.
   newPage();
+  if (record) notice(`RHEDR RECORD COPY. CONFIDENTIAL. For Rhedr's records only: it holds personal information (emails, IP addresses, devices) that the copies sent to the parties leave out. The agreement text above is identical to theirs (same SHA-256).`);
   write("Signatures and landlord consent", bold, 16, ink, 4);
   write(`Signed electronically on Rhedr (rhedr.com). Document fingerprint (SHA-256) of the agreement text both parties signed: ${s.signed_hash ?? p.hash}`, reg, 8.5, grey, 12);
-  // IP addresses and devices are NOT printed: Rhedr keeps them in its own records (subleases, sublease_events) as evidence.
-  const sig = (role: string, legal: string, typed: string | null, at: string | null, email: string) => {
+  const sig = (role: string, legal: string, typed: string | null, at: string | null, email: string, ip: string | null, agent: string | null) => {
     if (y < M + 120) newPage();
     write(role, bold, 10, grey, 2);
     if (at) {
@@ -144,36 +149,42 @@ async function makePdf(p: Pack, final: boolean) {
       y -= 30;
       page.drawLine({ start: { x: M, y }, end: { x: M + 280, y }, thickness: 0.8, color: grey });
       y -= 6;
-      write(`${legal} · ${email}`, reg, 9.5, ink, 1);
-      write(`Signed electronically on Rhedr, ${when(at)}`, reg, 8.5, grey, 14);
+      write(record ? `${legal} · ${email}` : legal, reg, 9.5, ink, 1);
+      write(`Signed electronically on Rhedr, ${when(at)}`, reg, 8.5, grey, record ? 1 : 14);
+      if (record) write(`Typed: "${typed ?? ""}" · IP ${ip ?? "not recorded"} · Device: ${agent ?? "not recorded"}`, reg, 8, grey, 14);
     } else {
       write("Not signed yet", ital, 10, grey, 14);
     }
   };
-  sig("SUBLESSOR", s.poster_legal_name, s.poster_sig_name, s.poster_signed_at, p.poster_email);
-  sig("SUBTENANT", s.student_legal_name, s.student_sig_name, s.student_signed_at, p.student_email);
+  sig("SUBLESSOR", s.poster_legal_name, s.poster_sig_name, s.poster_signed_at, p.poster_email, s.poster_sig_ip, s.poster_sig_agent);
+  sig("SUBTENANT", s.student_legal_name, s.student_sig_name, s.student_signed_at, p.student_email, s.student_sig_ip, s.student_sig_agent);
 
   if (y < M + 110) newPage();
   write("LANDLORD CONSENT (SECTION 3)", bold, 10, grey, 3);
-  if (s.landlord_status === "approved") {
-    write(`Approved by ${s.landlord_decider}, for ${s.landlord_name} (${s.landlord_email}), on ${when(s.landlord_decided_at)} through Rhedr's approval link.`, bold, 10.5, rgb(0.08, 0.4, 0.2), 2);
-    if (s.landlord_note) write(`Note: "${s.landlord_note}"`, reg, 9.5, ink, 12); else y -= 10;
-  } else if (s.landlord_status === "declined") {
-    write(`Declined by ${s.landlord_decider}, for ${s.landlord_name} (${s.landlord_email}), on ${when(s.landlord_decided_at)}. Under section 3, this Agreement is cancelled.`, bold, 10.5, rgb(0.6, 0.1, 0.1), 2);
-    if (s.landlord_note) write(`Note: "${s.landlord_note}"`, reg, 9.5, ink, 12); else y -= 10;
+  const lle = record ? ` (${s.landlord_email})` : "";
+  if (s.landlord_status === "approved" || s.landlord_status === "declined") {
+    const ok = s.landlord_status === "approved";
+    write(`${ok ? "Approved" : "Declined"} by ${s.landlord_decider}, for ${s.landlord_name}${lle}, on ${when(s.landlord_decided_at)} through Rhedr's approval link.${ok ? "" : " Under section 3, this Agreement is cancelled."}`,
+      bold, 10.5, ok ? rgb(0.08, 0.4, 0.2) : rgb(0.6, 0.1, 0.1), 2);
+    if (s.landlord_note) write(`Note: "${s.landlord_note}"`, reg, 9.5, ink, 2);
+    if (record) write(`Answered from IP ${s.landlord_ip ?? "not recorded"}`, reg, 8, grey, 2);
+    y -= 10;
   } else {
-    write(`Waiting for ${s.landlord_name} (${s.landlord_email}). Rhedr emailed them a link to approve or decline on ${when(s.landlord_sent_at)}. This Agreement takes effect only once the Landlord consents.`, reg, 10, ink, 12);
+    write(`Waiting for ${s.landlord_name}${lle}. Rhedr asked them to approve or decline on ${when(s.landlord_sent_at)}. This Agreement takes effect only once the Landlord consents.`, reg, 10, ink, 12);
   }
 
-  if (y < M + 100) newPage();
-  write("AUDIT TRAIL (times in Eastern Time)", bold, 10, grey, 1);
-  write("Rhedr keeps each signature's internet address and device in its records and can provide them if the signatures are ever questioned.", reg, 8, grey, 4);
-  const who: Record<string, string> = { poster: "Sublessor", student: "Subtenant", landlord: "Landlord", rhedr: "Rhedr", admin: "Rhedr admin" };
-  for (const e of p.events) {
-    const detail = e.detail && !/SHA-256/.test(e.detail) ? ` (${e.detail})` : e.detail ? ` (${e.detail.replace(/^.*SHA-256 /, "SHA-256 ")})` : "";
-    write(`${when(e.at)} · ${who[e.actor] ?? e.actor} · ${e.event}${detail}`, reg, 8, ink, 1);
+  if (record) {
+    if (y < M + 100) newPage();
+    write("AUDIT TRAIL (times in Eastern Time)", bold, 10, grey, 4);
+    const who: Record<string, string> = { poster: "Sublessor", student: "Subtenant", landlord: "Landlord", rhedr: "Rhedr", admin: "Rhedr admin" };
+    for (const e of p.events) {
+      write(`${when(e.at)} · ${who[e.actor] ?? e.actor} · ${e.event}${e.detail ? ` (${e.detail})` : ""}${e.ip ? ` · IP ${e.ip}` : ""}${e.agent ? ` · ${e.agent.slice(0, 90)}` : ""}`, reg, 7.5, ink, 1);
+    }
+    y -= 6;
+    write(`Rhedr chat ${s.conversation_id ?? "deleted"} · listing ${s.sublet_id ?? "deleted"} · "${p.sublet_title ?? ""}" · record made ${when(new Date().toISOString())}`, reg, 7.5, grey, 10);
+  } else {
+    write(`Rhedr keeps the full signing record for agreement R-${s.id} (each signature's time, internet address and device) and can provide it if a signature is ever questioned.`, reg, 8.5, grey, 10);
   }
-  y -= 10;
   write(final ? "This is the final copy, made after the Landlord answered." : "This copy was made when both parties had signed, before the Landlord answered.", ital, 8.5, grey, 2);
   write("Rhedr is not a party to this Agreement and does not give legal advice. Questions: support@rhedr.com.", ital, 8.5, grey, 2);
 
@@ -181,7 +192,8 @@ async function makePdf(p: Pack, final: boolean) {
   const pages = doc.getPages();
   pages.forEach((pg, i) => {
     pg.drawText(safe(`Rhedr · Sublease R-${s.id} · ${place(s)}`).slice(0, 110), { x: M, y: H - 34, size: 8, font: reg, color: grey });
-    if (!s.template_reviewed) pg.drawText("DRAFT TEMPLATE, PENDING LAWYER REVIEW", { x: W - M - bold.widthOfTextAtSize("DRAFT TEMPLATE, PENDING LAWYER REVIEW", 8), y: H - 34, size: 8, font: bold, color: brand });
+    const mark = record ? "RHEDR RECORD COPY · CONFIDENTIAL" : !s.template_reviewed ? "DRAFT TEMPLATE, PENDING LAWYER REVIEW" : "";
+    if (mark) pg.drawText(mark, { x: W - M - bold.widthOfTextAtSize(mark, 8), y: H - 34, size: 8, font: bold, color: brand });
     pg.drawText(`Page ${i + 1} of ${pages.length} · SHA-256 ${(s.signed_hash ?? p.hash).slice(0, 16)}…`, { x: M, y: 30, size: 7.5, font: reg, color: grey });
   });
   return await doc.save();
@@ -192,7 +204,11 @@ async function storePdf(admin: SupabaseClient, p: Pack, final: boolean) {
   const path = `${p.s.id}/rhedr-sublease-R-${p.s.id}-${final ? "final" : "signed"}.pdf`;
   const { error } = await admin.storage.from(BUCKET).upload(path, bytes, { contentType: "application/pdf", upsert: true });
   if (error) throw new Error("Storage: " + error.message);
-  await admin.from("subleases").update({ pdf_path: path, pdf_made_at: new Date().toISOString() }).eq("id", p.s.id);
+  // Rhedr's record copy, in a folder only admins can open (see sublease_file_ok in subleases.sql)
+  const recordPath = `records/${p.s.id}/rhedr-sublease-R-${p.s.id}-${final ? "final" : "signed"}-record.pdf`;
+  const rec = await admin.storage.from(BUCKET).upload(recordPath, await makePdf(p, final, true), { contentType: "application/pdf", upsert: true });
+  if (rec.error) throw new Error("Storage: " + rec.error.message);
+  await admin.from("subleases").update({ pdf_path: path, record_path: recordPath, pdf_made_at: new Date().toISOString() }).eq("id", p.s.id);
   return { bytes, filename: `Rhedr-sublease-R-${p.s.id}${final ? "-final" : "-signed"}.pdf` };
 }
 
@@ -401,7 +417,7 @@ Deno.serve(async (req) => {
     if (body?.decided) return json(await jobDecided(admin, Number(body.decided)));
     if (body?.test_pdf) {   // a look at the PDF without sending anything: returns a 10-minute link
       const p = await pack(admin, Number(body.test_pdf));
-      const bytes = await makePdf(p, ["approved", "declined"].includes(p.s.status));
+      const bytes = await makePdf(p, ["approved", "declined"].includes(p.s.status), !!body.record);
       const path = `${p.s.id}/preview-${Date.now()}.pdf`;
       await admin.storage.from(BUCKET).upload(path, bytes, { contentType: "application/pdf", upsert: true });
       const { data: u } = await admin.storage.from(BUCKET).createSignedUrl(path, 600);

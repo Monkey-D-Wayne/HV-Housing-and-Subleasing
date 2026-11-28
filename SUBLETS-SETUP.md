@@ -182,7 +182,7 @@ Once both signed:
 - The `subleases` function makes the signed PDF (with a signature page and an audit trail), keeps it in the private `subleases` storage folder (Rhedr's copy), emails it to both students, and emails the landlord a private link to **rhedr.com/landlord** to approve or decline, with the PDF attached. The landlord doesn't need an account.
 - The landlord's answer shows in the chat, and both students get the final PDF. Landlords who don't answer get a reminder after 3 days and after 7 days. The poster can fix the landlord's email and send again.
 
-The template says **"Draft template, pending lawyer review"** on the page, in the PDF and in the emails until you turn it off (step 10d). Signed subleases are listed under **Subleases** on https://rhedr.com/admin, with an **Open PDF** button. Payments and deposit holding (moat step 5) are not built; `subleases.payment_status` is the hook for them.
+The template says **"Draft template, pending lawyer review"** on the page, in the PDF and in the emails until you turn it off (step 10d). Signed subleases are listed under **Subleases** on https://rhedr.com/admin. Each has two PDFs: **Parties' PDF** is what the students and the landlord got (legal names, the place, dates, rent, deposit, signatures with date and time, the landlord's answer; no emails, IP addresses or devices). **Record copy (confidential)** is Rhedr's evidence: the same agreement plus both emails, each signature's IP address and device, the landlord's email and IP, and the full step-by-step log. Only admins can open record copies. Don't send a record copy to anyone unless a signature is disputed or the law requires it. Payments and deposit holding (moat step 5) are not built; `subleases.payment_status` is the hook for them.
 
 ### 10a. Update the database (do this before the new site goes live)
 1. Open the [SQL Editor](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/sql/new), click **+ New query**.
@@ -201,7 +201,7 @@ With a sublease's number (R-12 is `12`), run in the SQL Editor:
 select net.http_post(
   url := 'https://jszujotoetfhywyshxjq.supabase.co/functions/v1/subleases',
   headers := jsonb_build_object('Content-Type','application/json','x-rhedr-job',(select secret from public.alert_job)),
-  body := '{"test_pdf": 12}'::jsonb);
+  body := '{"test_pdf": 12}'::jsonb);   -- add "record": true to see the record copy instead
 ```
 then `select status_code, content from net._http_response order by id desc limit 1;` and open the `url` in the answer (it works for 10 minutes).
 

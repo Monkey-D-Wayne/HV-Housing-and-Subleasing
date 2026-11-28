@@ -76,7 +76,7 @@ create table if not exists public.subleases (
   landlord_note        text,
   landlord_ip          text,
   -- the copies (PDF in the private storage folder "subleases")
-  pdf_path             text,
+  pdf_path             text,                               -- the parties' copy (<id>/...)
   pdf_made_at          timestamptz,
   signed_emailed_at    timestamptz,                        -- both students got the signed PDF
   decision_emailed_at  timestamptz,                        -- both students got the landlord's answer
@@ -111,6 +111,7 @@ create table if not exists public.sublease_events (
 );
 create index if not exists sublease_events_s on public.sublease_events (sublease_id, id);
 
+alter table public.subleases add column if not exists record_path text;   -- Rhedr's record copy (records/<id>/...), admins only
 alter table public.site_settings add column if not exists sublease_template_reviewed boolean not null default false;
 
 alter table public.subleases enable row level security;        -- no policies: everything goes through the functions below
@@ -569,16 +570,16 @@ begin
 end $$;
 
 -- F. For the subleases Edge Function (service role only) ------------------------------------------------
--- Everything the PDF and the emails need, including both students' emails and the audit trail.
--- IP addresses and devices are left out on purpose: they stay in Rhedr's records only (admin page, Subleases tab).
+-- Everything the PDFs and the emails need, including both students' emails and the audit trail. The copy the
+-- parties get leaves out emails, IPs, devices and the log; Rhedr's record copy (records/ folder, admins only) has them.
 create or replace function public.sublease_pack(p_id bigint) returns jsonb
 language sql stable security definer set search_path = public as $$
-  select jsonb_build_object('s', to_jsonb(s) - 'landlord_ip' - 'poster_sig_ip' - 'poster_sig_agent' - 'student_sig_ip' - 'student_sig_agent', 'text', public.sublease_text(s), 'hash', public.sublease_hash(s),
+  select jsonb_build_object('s', to_jsonb(s), 'text', public.sublease_text(s), 'hash', public.sublease_hash(s),
            'poster_email', (select email from auth.users where id = s.poster_id),
            'student_email', (select email from auth.users where id = s.student_id),
            'token', (select token from public.sublease_tokens where sublease_id = s.id),
            'sublet_title', (select coalesce(l.title, c.sublet_title) from public.conversations c left join public.sublets l on l.id = c.sublet_id where c.id = s.conversation_id),
-           'events', coalesce((select jsonb_agg(jsonb_build_object('at', e.at, 'actor', e.actor, 'event', e.event, 'detail', e.detail) order by e.id)
+           'events', coalesce((select jsonb_agg(jsonb_build_object('at', e.at, 'actor', e.actor, 'event', e.event, 'detail', e.detail, 'ip', e.ip, 'agent', e.agent) order by e.id)
                                  from public.sublease_events e where e.sublease_id = s.id), '[]'::jsonb))
     from public.subleases s where s.id = p_id $$;
 
@@ -633,7 +634,7 @@ returns table (id bigint, created_at timestamptz, status text, landlord_status t
                poster_name text, student_name text, landlord_name text, landlord_email text, signed_at timestamptz,
                landlord_decided_at timestamptz, landlord_note text, pdf_path text, signed_emailed_at timestamptz, conversation_id bigint,
                poster_signed_at timestamptz, poster_sig_ip text, poster_sig_agent text, student_signed_at timestamptz, student_sig_ip text,
-               student_sig_agent text, landlord_ip text)
+               student_sig_agent text, landlord_ip text, record_path text)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'Admins only'; end if;
@@ -641,7 +642,7 @@ begin
     select s.id, s.created_at, s.status, s.landlord_status, coalesce(l.title, c.sublet_title), s.address, s.start_date, s.end_date, s.rent, s.deposit,
            pu.email::text, su.email::text, s.poster_legal_name, s.student_legal_name, s.landlord_name, s.landlord_email, s.signed_at,
            s.landlord_decided_at, s.landlord_note, s.pdf_path, s.signed_emailed_at, s.conversation_id,
-           s.poster_signed_at, s.poster_sig_ip, s.poster_sig_agent, s.student_signed_at, s.student_sig_ip, s.student_sig_agent, s.landlord_ip
+           s.poster_signed_at, s.poster_sig_ip, s.poster_sig_agent, s.student_signed_at, s.student_sig_ip, s.student_sig_agent, s.landlord_ip, s.record_path
       from public.subleases s
       left join public.conversations c on c.id = s.conversation_id
       left join public.sublets l on l.id = s.sublet_id
@@ -682,8 +683,9 @@ grant select, insert, update, delete on public.subleases, public.sublease_tokens
 grant usage, select on all sequences in schema public to service_role;
 
 -- I. The signed PDFs ----------------------------------------------------------------------------------------
--- Private folder. Files are <sublease id>/<name>.pdf. Each student can open their own sublease's PDF, and admins
--- can open all of them. Only the Edge Function writes here. Rhedr keeps these as its copy.
+-- Private folder. <sublease id>/<name>.pdf is the parties' copy: each of the two students can open their own, and
+-- admins can open all. records/<sublease id>/<name>-record.pdf is Rhedr's record copy with emails, IPs, devices and
+-- the full log: only admins can open those ("records" is never a sublease id). Only the Edge Function writes here.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('subleases', 'subleases', false, 10485760, array['application/pdf'])
 on conflict (id) do nothing;
