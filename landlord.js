@@ -32,7 +32,7 @@ async function show(){
   const pending=x.landlord_status==="pending";
   $("#app").innerHTML=`
   <div class="card2"><h1>${pending?"Approve this sublease?":x.landlord_status==="approved"?"You approved this sublease":"You declined this sublease"}</h1>
-    <p class="lead">${esc(x.poster_name)}, who rents this place from ${esc(x.landlord_name)}, and ${esc(x.student_name)} signed a sublease on Rhedr. It only takes effect if the landlord approves it.</p></div>
+    <p class="lead">${esc(x.poster_name)}, who rents this place from ${esc(x.landlord_name)}, and ${esc(x.student_name)} signed a sublease on Rhedr. ${pending?"It only takes effect if the landlord approves it.":x.landlord_status==="approved"?"The landlord approved it, so it's in effect.":"The landlord declined it, so it's cancelled under section 3."}</p></div>
   <div class="card2 facts">
     <div><span>Place</span><b>${esc(x.address)}${x.unit?", Unit "+esc(x.unit):""}</b></div>
     <div><span>What's sublet</span><b>${x.space==="unit"?"The whole unit":"A private bedroom"}</b></div>

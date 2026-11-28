@@ -164,7 +164,7 @@ async function makePdf(p: Pack, final: boolean, record = false) {
   const lle = record ? ` (${s.landlord_email})` : "";
   if (s.landlord_status === "approved" || s.landlord_status === "declined") {
     const ok = s.landlord_status === "approved";
-    write(`${ok ? "Approved" : "Declined"} by ${s.landlord_decider}, for ${s.landlord_name}${lle}, on ${when(s.landlord_decided_at)} through Rhedr's approval link.${ok ? "" : " Under section 3, this Agreement is cancelled."}`,
+    write(`${ok ? "Approved" : "Declined"} by ${decider(s)}${lle}, on ${when(s.landlord_decided_at)} through Rhedr's approval link.${ok ? "" : " Under section 3, this Agreement is cancelled."}`,
       bold, 10.5, ok ? rgb(0.08, 0.4, 0.2) : rgb(0.6, 0.1, 0.1), 2);
     if (s.landlord_note) write(`Note: "${s.landlord_note}"`, reg, 9.5, ink, 2);
     if (record) write(`Answered from IP ${s.landlord_ip ?? "not recorded"}`, reg, 8, grey, 2);
@@ -275,19 +275,26 @@ ${draftNote(s)}`);
   await send([p.poster_email, p.student_email].filter(Boolean), subject, html, text, `signed:${s.id}:${s.signed_hash}`, "sublease_signed", file);
 }
 
+// "Jane Doe, for Oak Properties", or just "Jane Doe" when it's the same name (public.sublease_decider in subleases.sql)
+const squash = (t: unknown) => String(t ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+function decider(s: S): string {
+  return !s.landlord_name || squash(s.landlord_decider) === squash(s.landlord_name) ? String(s.landlord_decider) : `${s.landlord_decider}, for ${s.landlord_name}`;
+}
+const TAKEN = "Rhedr took the listing off the sublets page. If the deal falls through, the poster can tap Relist in My sublets.";
+
 async function emailStudentsDecided(p: Pack, file: { bytes: Uint8Array; filename: string }) {
   const s = p.s, ok = s.landlord_status === "approved";
   const subject = ok ? `Approved: your sublease for ${place(s)}` : `Declined: your sublease for ${place(s)}`;
   const html = shell(ok ? "The landlord approved your sublease" : "The landlord declined your sublease", `
-<p style="font-size:15px;line-height:1.5;margin:10px 0 0">${esc(s.landlord_decider)}, for ${esc(s.landlord_name)}, ${ok ? "approved" : "declined"} the sublease on ${esc(when(s.landlord_decided_at))}.</p>
+<p style="font-size:15px;line-height:1.5;margin:10px 0 0">${esc(decider(s))}, ${ok ? "approved" : "declined"} the sublease on ${esc(when(s.landlord_decided_at))}.</p>
 ${s.landlord_note ? `<p style="font-size:15px;line-height:1.5;margin:8px 0 0;padding:10px 12px;background:#faf8f5;border-radius:10px">"${esc(s.landlord_note)}"</p>` : ""}
 ${facts(s)}
 <p style="font-size:15px;line-height:1.5;margin:8px 0 0">${ok
-    ? "The sublease is now in effect. The final copy, with the landlord's approval, is attached. Before you pay, see the place in person, and get a receipt for every payment."
+    ? `The sublease is now in effect. The final copy, with the landlord's approval, is attached. Before you pay, see the place in person, and get a receipt for every payment.${s.sublet_id ? " " + TAKEN : ""}`
     : "Under section 3 of the sublease, it is cancelled: don't move in, and any money already paid under it must be returned within 10 days. The final copy is attached."}</p>
 <p style="margin:14px 0 4px">${btn(chatUrl(s.conversation_id), "Open the chat")}</p>
 ${draftNote(s)}`);
-  const text = `${s.landlord_decider}, for ${s.landlord_name}, ${ok ? "approved" : "declined"} the sublease for ${place(s)}.${s.landlord_note ? `\nTheir note: "${s.landlord_note}"` : ""}\n\n${ok ? "The sublease is now in effect. The final copy is attached." : "Under section 3 it is cancelled: don't move in, and any money paid under it must be returned within 10 days. The final copy is attached."}\n\nOpen the chat: ${chatUrl(s.conversation_id)}`;
+  const text = `${decider(s)}, ${ok ? "approved" : "declined"} the sublease for ${place(s)}.${s.landlord_note ? `\nTheir note: "${s.landlord_note}"` : ""}\n\n${ok ? `The sublease is now in effect. The final copy is attached.${s.sublet_id ? " " + TAKEN : ""}` : "Under section 3 it is cancelled: don't move in, and any money paid under it must be returned within 10 days. The final copy is attached."}\n\nOpen the chat: ${chatUrl(s.conversation_id)}`;
   await send([p.poster_email, p.student_email].filter(Boolean), subject, html, text, `decided:${s.id}:${s.landlord_status}`, "sublease_decided", file);
 }
 
