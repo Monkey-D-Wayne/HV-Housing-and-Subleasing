@@ -730,7 +730,9 @@ begin
            r.resolved_at, c.id, c.sublet_id, c.sublet_title,
            pu.email::text, su.email::text, c.agreed_at, c.closed_at,
            (select coalesce(jsonb_agg(jsonb_build_object('at', m.created_at, 'masked', m.masked, 'body', m.body,
-                    'from', case when m.sender_id is null then 'Rhedr' when m.sender_id = c.poster_id then 'Poster' else 'Student' end) order by m.id), '[]')
+                    'from', case when m.sender_id is null then 'Rhedr' when m.sender_id = c.poster_id then 'Poster' else 'Student' end,
+                    'email', case when m.sender_id = c.poster_id then pu.email::text when m.sender_id = c.student_id then su.email::text end,
+                    'flagged', m.sender_id is not distinct from f.fid) order by m.id), '[]')
               from public.messages m where m.conversation_id = c.id),
            r.auto, f.fid, fu.email::text, case when f.fid = c.poster_id then 'poster' else 'student' end,
            exists (select 1 from public.limited_users l where l.user_id = f.fid),
@@ -823,6 +825,14 @@ update public.messages m set body = public.mask_message(m.body), masked = true
 update public.sublets s set description = public.mask_text(s.description), roommates = public.mask_text(s.roommates)
  where public.mask_text(s.description) is distinct from s.description
     or public.mask_text(s.roommates) is distinct from s.roommates;
+
+-- Flag anyone who already has 3+ hidden messages in a chat but no flag yet (e.g. hidden before automatic flags existed)
+select public.chat_autoflag(x.conversation_id, x.sender_id)
+  from (select m.conversation_id, m.sender_id from public.messages m
+          join public.conversations c on c.id = m.conversation_id
+         where m.masked and m.sender_id is not null and c.agreed_at is null and c.closed_at is null
+         group by 1, 2 having count(*) >= 3) x
+ where not exists (select 1 from public.chat_reports r where r.conversation_id = x.conversation_id and r.user_id = x.sender_id and r.auto);
 
 -- Live updates in the open chat (Supabase Realtime). Row level security still applies.
 do $$ begin

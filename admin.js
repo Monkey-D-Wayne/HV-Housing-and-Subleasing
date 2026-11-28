@@ -106,9 +106,10 @@ async function renderChats(){
     <div class="flagbar"><span>${r.auto?"Flagged":"Reported"}: <b>${esc(r.flagged_email||"unknown")}</b> · the ${esc(r.flagged_role)}${r.flagged_limited?` <span class="res res-red">Limited</span>`:""}</span>
       <span class="fb"><button class="btn ${r.flagged_limited?"":"danger"}" data-c="${r.flagged_limited?"unlimit":"limit"}">${r.flagged_limited?"Unlimit":"Limit"}</button><button class="btn" data-c="why">Why ${r.auto?"flagged":"reported"}?</button></span></div>
     <p><b>Reason:</b> ${esc(r.reason)}</p>
-    <div class="chatlog">${(r.messages||[]).map(m=>`<div><b>${esc(m.from)}</b> <span class="meta">${dt(m.at)}${m.masked?" · contact hidden":""}</span><br>${esc(m.body)}</div>`).join("")}</div>
+    <div class="chatlog">${(r.messages||[]).map(m=>`<div${m.flagged&&m.masked?' class="fl"':""}><b>${esc(m.from)}</b>${m.email?` <span class="meta">${esc(m.email)}</span>`:""}${m.flagged&&m.masked?` <span class="res res-red">flagged person</span>`:""} <span class="meta">${dt(m.at)}${m.masked?" · contact hidden":""}</span><br>${esc(m.body)}</div>`).join("")}</div>
     <div class="acts"><button class="btn" data-c="ok">Done, nothing to do</button><button class="btn" data-c="close">Close the chat</button></div></div>`).join(""):`<p class="empty">No reported or flagged chats. Nice.</p>`}</div>`;
   wireTabs();
+  document.querySelectorAll(".chatlog").forEach(c=>c.scrollTop=c.scrollHeight);   // newest messages first in view
   $("#list").onclick=async e=>{const b=e.target.closest("button[data-c]");if(!b)return;const id=+b.closest("[data-rid]").dataset.rid;const r=REPORTS.find(x=>x.report_id===id);const c=b.dataset.c;
     if(c==="why")return showWhy(r);
     b.disabled=true;
