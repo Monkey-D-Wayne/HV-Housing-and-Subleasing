@@ -13,6 +13,8 @@ const REJECT=["The name doesn't match your account. Send a lease or bill with yo
 let sb,view="open";
 // a link from the flag email: rhedr.com/admin?report=12 opens that chat report
 const LINKED=+(new URLSearchParams(location.search).get("report")||0);if(LINKED)view="chats";
+// rhedr.com/admin?deposits=1 (from the deposit emails) opens Deposits
+if(new URLSearchParams(location.search).get("deposits"))view="deposits";
 
 function load(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("Couldn't load "+src));document.head.appendChild(s)})}
 
@@ -44,6 +46,7 @@ function signIn(){
 async function render(){
   if(view==="chats")return renderChats();
   if(view==="subleases")return renderSubleases();
+  if(view==="deposits")return renderDeposits();
   const [{data:set},{data:rows,error}]=await Promise.all([sb.from("site_settings").select("*").eq("id",1).maybeSingle(),sb.rpc("lease_queue",{p_done:view==="done"})]);
   if(error){$("#app").innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
   const s=set||{lease_proof_required:false,auto_approve_green:false};
@@ -92,7 +95,7 @@ async function onAction(e){
   }catch(x){toast(x.message||String(x))}finally{b.disabled=false}
 }
 
-function tabs(){return `<div class="tabsw"><button data-v="open" aria-pressed="${view==="open"}">Waiting</button><button data-v="done" aria-pressed="${view==="done"}">Decided</button><button data-v="chats" aria-pressed="${view==="chats"}">Chat reports</button><button data-v="subleases" aria-pressed="${view==="subleases"}">Subleases</button></div>`}
+function tabs(){return `<div class="tabsw"><button data-v="open" aria-pressed="${view==="open"}">Waiting</button><button data-v="done" aria-pressed="${view==="done"}">Decided</button><button data-v="chats" aria-pressed="${view==="chats"}">Chat reports</button><button data-v="subleases" aria-pressed="${view==="subleases"}">Subleases</button><button data-v="deposits" aria-pressed="${view==="deposits"}">Deposits</button></div>`}
 
 /* subleases signed on Rhedr (supabase/subleases.sql). Rhedr's copy of each signed PDF is kept in the private
    "subleases" storage folder; "Open PDF" shows it through a link that works for 5 minutes. */
@@ -121,6 +124,46 @@ async function renderSubleases(){
     const b=e.target.closest("button[data-pdf]");if(!b)return;b.disabled=true;
     const {data,error}=await sb.storage.from("subleases").createSignedUrl(b.dataset.pdf,300);b.disabled=false;
     if(error){toast(error.message);return}window.open(data.signedUrl,"_blank","noopener")};
+}
+
+/* deposits held by Stripe (supabase/deposits.sql, the deposits Edge Function). Rhedr never holds the money: it sits in
+   the poster's own Stripe account. With no problem reported it's paid out 48 hours after move-in by itself. When the
+   subtenant reports a problem, you decide here: pay it all out, refund it all, or refund part. Both students see your note. */
+const DEPST={paying:"On the payment page",processing:"Bank payment confirming",held:"Held by Stripe",claimed:"Problem reported",releasing:"Paying out",refunding:"Refunding",released:"Paid out",refunded:"Refunded",split:"Split",failed:"Payment failed",canceled:"Left the payment page"};
+const DEPCLS={held:"res-green",claimed:"res-red",releasing:"res-yellow",refunding:"res-yellow",released:"res-green",refunded:"res-green",split:"res-green",failed:"res-red",processing:"res-yellow",paying:"res-waiting",canceled:"res-waiting"};
+const when=s=>s?new Date(s).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"–";
+async function renderDeposits(){
+  const [{data:set},{data:rows,error}]=await Promise.all([sb.from("site_settings").select("deposits_mode").eq("id",1).maybeSingle(),sb.rpc("deposit_admin_list")]);
+  if(error){$("#app").innerHTML=`${tabs()}<p class="err">${esc(/function|does not exist|column/i.test(error.message)?"Run supabase/deposits.sql in the SQL Editor (see SUBLETS-SETUP.md section 11), then reload.":error.message)}</p>`;wireTabs();return}
+  const mode=set?.deposits_mode||"off";
+  const stripe=(r,kind,id)=>id?`<a href="https://dashboard.stripe.com/${r.mode==="test"?"test/":""}${kind}/${esc(id)}" target="_blank" rel="noopener">${esc(id)}</a>`:"–";
+  $("#app").innerHTML=`${tabs()}<div class="box sets">
+    ${mode==="live"?`<p><b>Deposits are LIVE.</b> Real money. To stop new deposits, choose Off (deposits already paid still finish).</p>`:""}
+    <label class="set"><input type="radio" name="dm" value="off" ${mode==="off"?"checked":""}><div><b>Off</b><span>Nobody sees deposit protection. Deposits already paid still pay out or refund.</span></div></label>
+    <label class="set"><input type="radio" name="dm" value="test" ${mode==="test"?"checked":""} ${mode==="live"?"disabled":""}><div><b>Test (only subleases with an admin in them)</b><span>Shows only when you (boaz@rhedr.com) are one of the two students. Needs a Stripe TEST key: no real money moves.</span></div></label>
+    <p class="fine">Live (everyone, real money) is turned on in the SQL Editor only after the lawyer okays it. See SUBLETS-SETUP.md section 11.</p>
+  </div>
+  <div id="list">${(rows||[]).length?rows.map(r=>`<div class="chk" data-did="${r.id}"><div class="top"><div><h3>D-${r.id} · ${fmt(r.amount)} · sublease R-${r.sublease_id}${r.mode==="test"?` <span class="res res-waiting">test</span>`:""}</h3>
+    <div class="meta">${esc(r.address||"")} · move-in ${dt(r.start_date)}${r.paid_at?` · paid ${when(r.paid_at)}`:""}${r.window_ends_at?` · problems until ${when(r.window_ends_at)}`:""}</div></div><span class="res ${DEPCLS[r.status]||""}">${esc(DEPST[r.status]||r.status)}</span></div>
+    <div class="cols"><dl><dt>Poster</dt><dd>${esc(r.poster_name||"–")} · ${esc(r.poster_email||"")}</dd><dt>Subtenant</dt><dd>${esc(r.student_name||"–")} · ${esc(r.student_email||"")}</dd></dl>
+    <dl><dt>Payment</dt><dd>${stripe(r,"payments",r.payment_intent)}</dd><dt>Poster's Stripe</dt><dd>${stripe(r,"connect/accounts",r.poster_account)}</dd>${r.refund_id?`<dt>Refund</dt><dd>${esc(r.refund_id)} · ${when(r.refunded_at)}</dd>`:""}${r.payout_id?`<dt>Payout</dt><dd>${esc(r.payout_id)} · ${when(r.paid_out_at)}</dd>`:""}</dl></div>
+    ${r.disputed_at?`<p class="err"><b>Chargeback opened ${when(r.disputed_at)}.</b> Rhedr's Stripe account covers it. Answer it in Stripe (Payments, Disputes) with the signed PDF and the chat.</p>`:""}
+    ${r.claim_at?`<div class="box" style="margin-top:10px"><b>Problem reported ${when(r.claim_at)}: ${esc(r.claim_reason)}</b><p>"${esc(r.claim_text)}"</p><p class="fine">Read the chat (Subleases tab, or ask both students) before you decide.</p></div>`:""}
+    ${r.decision?`<p class="meta" style="margin-top:8px"><b>Decided: ${esc(r.decision)}</b>${r.refund_amount?` · ${fmt(r.refund_amount)} back to the subtenant`:""} · ${esc(r.decided_by==="auto"?"automatically after 48 hours":r.decided_by||"")} ${when(r.decided_at)}${r.decision_note?` · "${esc(r.decision_note)}"`:""}</p>`:""}
+    ${r.last_error&&["releasing","refunding"].includes(r.status)?`<p class="meta" style="margin-top:6px">Stripe hasn't taken it yet (try ${r.tries}, ${when(r.error_at)}): ${esc(r.last_error)} Rhedr tries again every hour.</p>`:""}
+    ${["held","claimed"].includes(r.status)?`<form class="acts dep" data-did="${r.id}"><select name="a" aria-label="Decision"><option value="">Decide…</option><option value="release">Pay it all out to the poster</option><option value="refund">Refund it all to the subtenant</option><option value="split">Refund part, pay out the rest</option></select>
+      <input name="back" type="number" min="1" max="${r.amount-1}" placeholder="$ back to subtenant" aria-label="Dollars back to the subtenant" style="width:170px" hidden>
+      <input name="note" maxlength="600" placeholder="Why (both students see this)" aria-label="Why" style="flex:1;min-width:200px"><button class="btn primary">Decide</button></form>`:""}
+  </div>`).join(""):`<p class="empty">No deposits yet.</p>`}</div>`;
+  wireTabs();
+  document.querySelectorAll('input[name=dm]').forEach(i=>i.onchange=async()=>{const {error}=await sb.rpc("deposit_set_mode",{p_mode:i.value});toast(error?error.message:i.value==="off"?"Deposit protection is off.":"Test mode on. Only subleases with you in them show it.");renderDeposits()});
+  document.querySelectorAll("form.dep").forEach(f=>{f.a.onchange=()=>{f.back.hidden=f.a.value!=="split"};
+    f.onsubmit=async e=>{e.preventDefault();const a=f.a.value;if(!a){toast("Choose a decision");return}
+      const r=rows.find(x=>x.id===+f.dataset.did);const back=a==="split"?+f.back.value:null;
+      const txt=a==="release"?`Pay all ${fmt(r.amount)} out to ${r.poster_name}?`:a==="refund"?`Refund all ${fmt(r.amount)} to ${r.student_name}?`:`Refund ${fmt(back)} to ${r.student_name} and pay ${fmt(r.amount-back)} to ${r.poster_name}?`;
+      if(!confirm(txt+" This can't be undone."))return;
+      const b=f.querySelector("button");b.disabled=true;const {error}=await sb.rpc("deposit_decide",{p_id:r.id,p_action:a,p_refund:back,p_note:f.note.value});b.disabled=false;
+      toast(error?error.message:"Decided. Stripe does it now; both students see it in their chat.");if(!error)renderDeposits()}});
 }
 
 /* reported and flagged chats (supabase/messaging.sql). You only see a chat when a student reports it or Rhedr flags
