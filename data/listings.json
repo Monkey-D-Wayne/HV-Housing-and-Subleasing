@@ -817,8 +817,8 @@
 1,
 2
 ],
-"price": "$1,300–$1,475 per person / mo (2027-2028)",
-"ppm": 1300,
+"price": "$433–$983 per person / mo (2027-2028)",
+"ppm": 433,
 "est": false,
 "lat": 40.80061,
 "lng": -77.85281,
@@ -829,50 +829,71 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,460 / person",
+"price": "$487 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1460,
-"was": null
+"n": 3,
+"pp": 487,
+"was": null,
+"unit": 1460
 }
 ],
 "lease": "2027-2028",
-"note": "$1,460 per unit per month (furnished, max occupancy 3)",
+"note": "$1,460 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-gateway/"
 },
 {
-"name": "2 BR",
+"name": "2 BR (up to 6, $2,720)",
 "beds": 2,
 "baths": "2",
-"price": "$1,475 / person",
+"price": "$453 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1475,
-"was": null
+"n": 6,
+"pp": 453,
+"was": null,
+"unit": 2720
 }
 ],
 "lease": "2027-2028",
-"note": "$2,950 per unit per month (furnished, max occupancy 6)",
+"note": "$2,720 per unit / month · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-gateway/"
 },
 {
-"name": "2 BR (3 max)",
+"name": "2 BR (up to 3)",
 "beds": 2,
 "baths": "2",
-"price": "$1,300 / person",
+"price": "$983 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1300,
-"was": null
+"n": 3,
+"pp": 983,
+"was": null,
+"unit": 2950
 }
 ],
 "lease": "2027-2028",
-"note": "$2,600 - $2,720 per unit per month (furnished, max occupancy 3)",
+"note": "$2,950 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"name": "2 BR (up to 6, $2,600–$2,720)",
+"beds": 2,
+"baths": "2",
+"price": "$433 / person",
+"rates": [
+{
+"n": 6,
+"pp": 433,
+"was": null,
+"unit": 2600
+}
+],
+"lease": "2027-2028",
+"note": "$2,600–$2,720 per unit / month depending on the unit · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-gateway/"
 }
@@ -942,7 +963,11 @@
 "url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-1-205_16x9.jpg",
 "page": "https://www.arpm.com/property/university-gateway/"
 }
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 5,
@@ -1123,8 +1148,8 @@
 1,
 2
 ],
-"price": "$1,530–$1,640 per person / mo (2027-2028)",
-"ppm": 1530,
+"price": "$515–$1,640 per person / mo (2027-2028)",
+"ppm": 515,
 "est": false,
 "lat": 40.79763,
 "lng": -77.85398,
@@ -1135,17 +1160,18 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,545 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/BT1BR.jpg",
+"price": "$515 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1545,
-"was": null
+"n": 3,
+"pp": 515,
+"was": null,
+"unit": 1545
 }
 ],
 "lease": "2027-2028",
-"note": "$1,545 per unit per month (furnished, max occupancy 3)",
+"note": "$1,545 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/BT1BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
@@ -1153,34 +1179,48 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,530 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/BT2BR.jpg",
+"price": "$612 / person",
 "rates": [
 {
 "n": 2,
 "pp": 1530,
-"was": null
+"was": null,
+"unit": 3060
+},
+{
+"n": 5,
+"pp": 612,
+"was": null,
+"unit": 3060
 }
 ],
 "lease": "2027-2028",
-"note": "$3,060 per unit per month (furnished, max occupancy 5)",
+"note": "$3,060 per unit / month · 2 to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/BT2BR.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
 "name": "2 BR Large",
 "beds": 2,
 "baths": "1",
-"price": "$1,640 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/BT2BRLG.jpg",
+"price": "$656 / person",
 "rates": [
 {
 "n": 2,
 "pp": 1640,
-"was": null
+"was": null,
+"unit": 3280
+},
+{
+"n": 5,
+"pp": 656,
+"was": null,
+"unit": 3280
 }
 ],
 "lease": "2027-2028",
-"note": "$3,280 per unit per month (furnished, max occupancy 5)",
+"note": "$3,280 per unit / month · 2 to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/BT2BRLG.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 }
 ],
@@ -1221,7 +1261,10 @@
 "url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-2-BR-KIT-1-proc.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 }
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 7,
@@ -2636,8 +2679,8 @@
 1,
 2
 ],
-"price": "$1,495–$1,565 per person / mo (2027-2028)",
-"ppm": 1495,
+"price": "$515–$1,033 per person / mo (2027-2028)",
+"ppm": 515,
 "est": false,
 "lat": 40.79185,
 "lng": -77.86206,
@@ -2648,53 +2691,74 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,545 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2023/07/Beaver-Plaza-1-bedroom-01-units-floorplan.png",
+"price": "$515 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1545,
-"was": null
+"n": 3,
+"pp": 515,
+"was": null,
+"unit": 1545
 }
 ],
 "lease": "2027-2028",
-"note": "$1,545 per unit per month (furnished, max occupancy 3)",
+"note": "$1,545 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV",
+"img": "https://www.arpm.com/wp-content/uploads/2023/07/Beaver-Plaza-1-bedroom-01-units-floorplan.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/beaver-plaza/"
 },
 {
-"name": "1 BR w/ Den",
+"name": "1 BR Large",
 "beds": 1,
 "baths": "1",
-"price": "$1,565 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2023/07/Beaver-Plaza-1-bedroom-01-units-floorplan.png",
+"price": "$522 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1565,
-"was": null
+"n": 3,
+"pp": 522,
+"was": null,
+"unit": 1565
 }
 ],
 "lease": "2027-2028",
-"note": "$1,565 per unit per month (furnished, max occupancy 3)",
+"note": "$1,565 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/beaver-plaza/"
 },
 {
-"name": "2 BR",
+"name": "2 BR (up to 5)",
 "beds": 2,
 "baths": "1.5",
-"price": "$1,495 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/11/BP2BR.jpg",
+"price": "$598 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1495,
-"was": null
+"n": 5,
+"pp": 598,
+"was": null,
+"unit": 2990
 }
 ],
 "lease": "2027-2028",
-"note": "$2,990 per unit per month (furnished, max occupancy 5)",
+"note": "$2,990 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BP2BR.jpg",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/beaver-plaza/"
+},
+{
+"name": "2 BR (up to 3)",
+"beds": 2,
+"baths": "1.5",
+"price": "$1,033 / person",
+"rates": [
+{
+"n": 3,
+"pp": 1033,
+"was": null,
+"unit": 3100
+}
+],
+"lease": "2027-2028",
+"note": "$3,100 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BP2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/beaver-plaza/"
 }
@@ -2736,7 +2800,11 @@
 "url": "https://www.arpm.com/wp-content/uploads/2022/02/Beaver-Plaza_2-BR-Bedroom_A.jpg",
 "page": "https://www.arpm.com/property/beaver-plaza/"
 }
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 18,
@@ -3135,8 +3203,8 @@
 4,
 4
 ],
-"price": "$1,495 per person / mo (2027-2028)",
-"ppm": 1495,
+"price": "$1,196–$1,495 per person / mo (2027-2028)",
+"ppm": 1196,
 "est": false,
 "lat": 40.79759,
 "lng": -77.85573,
@@ -3185,20 +3253,30 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "2",
-"price": "$1,495 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2026/11/Centre_Court_5_occupant_floorplan-scaled.jpg",
+"price": "$1,196 / person",
 "rates": [
 {
 "n": 4,
 "pp": 1495,
-"was": null
+"was": null,
+"unit": 5980
+},
+{
+"n": 5,
+"pp": 1196,
+"was": null,
+"unit": 5980
 }
 ],
 "lease": "2027-2028",
-"note": "$5,980 per unit per month (furnished, max occupancy 5)",
+"note": "$5,980 per unit / month · 4 to 5 people · Furnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2026/11/Centre_Court_5_occupant_floorplan-scaled.jpg",
 "page": "https://www.arpm.com/property/centre-court/"
 }
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 26,
@@ -3625,8 +3703,8 @@
 4,
 4
 ],
-"price": "$1,800 per person / mo (2027-2028)",
-"ppm": 1800,
+"price": "$1,200 per person / mo (2027-2028)",
+"ppm": 1200,
 "est": false,
 "lat": 40.79527,
 "lng": -77.85753,
@@ -3637,16 +3715,17 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "2",
-"price": "$1,800 / person",
+"price": "$1,200 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1800,
-"was": null
+"n": 6,
+"pp": 1200,
+"was": null,
+"unit": 7200
 }
 ],
 "lease": "2027-2028",
-"note": "$7,200 per unit per month (furnished, max occupancy 6)",
+"note": "$7,200 per unit / month · up to 6 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/the-edge/"
 }
@@ -3684,7 +3763,12 @@
 "url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-STUDY-1-Pro-web.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 }
-]
+],
+"note": "A one time payment of $250 is required for double room occupancy.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 29,
@@ -4000,8 +4084,8 @@
 3,
 4
 ],
-"price": "$1,495–$1,575 per person / mo (2027-2028)",
-"ppm": 1495,
+"price": "$1,240–$1,550 per person / mo (2027-2028)",
+"ppm": 1240,
 "est": false,
 "lat": 40.79711,
 "lng": -77.85571,
@@ -4013,88 +4097,61 @@
 "beds": 3,
 "baths": "2",
 "price": "$1,550 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-3-BR.jpg",
 "rates": [
 {
 "n": 3,
 "pp": 1550,
-"was": null
+"was": null,
+"unit": 4650
 }
 ],
 "lease": "2027-2028",
-"note": "$4,650 per unit per month (furnished, max occupancy 3)",
+"note": "$4,650 per unit / month · up to 3 people · Furnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-3-BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"name": "4 BR (Furnished, max 4)",
+"name": "4 BR",
 "beds": 4,
 "baths": "2",
 "price": "$1,495 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR.jpg",
 "rates": [
 {
 "n": 4,
 "pp": 1495,
-"was": null
+"was": null,
+"unit": 5980
 }
 ],
 "lease": "2027-2028",
-"note": "$5,980 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/campus-tower/"
-},
-{
-"name": "4 BR (Furnished, max 5)",
-"beds": 4,
-"baths": "2",
-"price": "$1,575 / person",
+"note": "$5,980–$6,300 per unit / month depending on the unit · up to 4 people · Furnished · Tenant pays TV",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR.jpg",
-"rates": [
-{
-"n": 4,
-"pp": 1575,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$6,300 per unit per month (furnished, max occupancy 5)",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"name": "4 BR Deluxe (Furnished, max 4)",
+"name": "4 BR Deluxe",
 "beds": 4,
-"baths": "3+",
-"price": "$1,550 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR-DEL.jpg",
+"baths": "3",
+"price": "$1,240 / person",
 "rates": [
 {
 "n": 4,
 "pp": 1550,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$6,200 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/campus-tower/"
+"was": null,
+"unit": 6200
 },
 {
-"name": "4 BR Deluxe (Furnished, max 5)",
-"beds": 4,
-"baths": "3+",
-"price": "$1,550 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR-DEL.jpg",
-"rates": [
-{
-"n": 4,
-"pp": 1550,
-"was": null
+"n": 5,
+"pp": 1240,
+"was": null,
+"unit": 6200
 }
 ],
 "lease": "2027-2028",
-"note": "$6,200 per unit per month (furnished, max occupancy 5)",
+"note": "$6,200 per unit / month · 4 to 5 people · Furnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR-DEL.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/campus-tower/"
 }
@@ -4132,7 +4189,11 @@
 "url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym1.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 }
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 31,
@@ -4143,8 +4204,8 @@
 1,
 2
 ],
-"price": "$1,420–$1,600 per person / mo (2027-2028)",
-"ppm": 1420,
+"price": "$473–$1,600 per person / mo (2027-2028)",
+"ppm": 473,
 "est": false,
 "lat": 40.78956,
 "lng": -77.85856,
@@ -4206,93 +4267,74 @@
 ],
 "plans": [
 {
-"name": "1 BR (Furnished)",
+"name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,420 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
+"price": "$473 / person",
 "rates": [
 {
 "n": 1,
 "pp": 1420,
 "was": null
+},
+{
+"n": 3,
+"pp": 473,
+"was": null,
+"unit": 1420
 }
 ],
 "lease": "2027-2028",
-"note": "$1,420 per unit per month (furnished, max occupancy 3)",
+"note": "$1,420 per unit / month · 1 to 3 people · Furnished or unfurnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
-"name": "1 BR (Unfurnished)",
+"name": "1 BR Deluxe",
 "beds": 1,
 "baths": "1",
-"price": "$1,420 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 1420,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$1,420 per unit per month (unfurnished, max occupancy 3)",
-"page": "https://www.arpm.com/property/fairmount-hills/"
-},
-{
-"name": "1 BR Deluxe (Furnished)",
-"beds": 1,
-"baths": "1",
-"price": "$1,600 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
+"price": "$533 / person",
 "rates": [
 {
 "n": 1,
 "pp": 1600,
 "was": null
-}
-],
-"lease": "2027-2028",
-"note": "$1,600 per unit per month (furnished, max occupancy 3)",
-"page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
-"name": "1 BR Deluxe (Unfurnished)",
-"beds": 1,
-"baths": "1",
-"price": "$1,600 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 1600,
-"was": null
+"n": 3,
+"pp": 533,
+"was": null,
+"unit": 1600
 }
 ],
 "lease": "2027-2028",
-"note": "$1,600 per unit per month (unfurnished, max occupancy 3)",
+"note": "$1,600 per unit / month · 1 to 3 people · Furnished or unfurnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,450 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-2BR-Floor-Plan.jpg",
+"price": "$725 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1450,
-"was": null
+"n": 4,
+"pp": 725,
+"was": null,
+"unit": 2900
 }
 ],
 "lease": "2027-2028",
-"note": "$2,900 per unit per month (furnished, max occupancy 4)",
+"note": "$2,900 per unit / month · up to 4 people · Furnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-2BR-Floor-Plan.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 }
 ],
-"note": "Some units are also available starting January 2027."
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 32,
@@ -6563,8 +6605,8 @@
 4,
 4
 ],
-"price": "$1,750–$1,825 per person / mo (2027-2028)",
-"ppm": 1750,
+"price": "$1,400 per person / mo (2027-2028)",
+"ppm": 1400,
 "est": false,
 "lat": 40.79392,
 "lng": -77.858886,
@@ -6572,121 +6614,20 @@
 "site": "https://www.arpm.com/property/pugh-centre/",
 "plans": [
 {
-"name": "4 BR Plan A1",
+"name": "4 BR",
 "beds": 4,
-"baths": "3+",
-"price": "$1,750 / person",
+"baths": "3",
+"price": "$1,400 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1750,
-"was": null
+"n": 5,
+"pp": 1400,
+"was": null,
+"unit": 7000
 }
 ],
 "lease": "2027-2028",
-"note": "$7,000 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
-},
-{
-"name": "4 BR Plan B1",
-"beds": 4,
-"baths": "3+",
-"price": "$1,750 / person",
-"rates": [
-{
-"n": 4,
-"pp": 1750,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$7,000 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
-},
-{
-"name": "4 BR Plan B1a",
-"beds": 4,
-"baths": "3+",
-"price": "$1,750 / person",
-"rates": [
-{
-"n": 4,
-"pp": 1750,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$7,000 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
-},
-{
-"name": "4 BR Plan B1b",
-"beds": 4,
-"baths": "3+",
-"price": "$1,750 / person",
-"rates": [
-{
-"n": 4,
-"pp": 1750,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$7,000 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
-},
-{
-"name": "4 BR Plan B2",
-"beds": 4,
-"baths": "3+",
-"price": "$1,825 / person",
-"rates": [
-{
-"n": 4,
-"pp": 1825,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$7,300 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
-},
-{
-"name": "4 BR Plan B3",
-"beds": 4,
-"baths": "3+",
-"price": "$1,750 / person",
-"rates": [
-{
-"n": 4,
-"pp": 1750,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$7,000 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
-},
-{
-"name": "4 BR Plan B4",
-"beds": 4,
-"baths": "3+",
-"price": "$1,750 / person",
-"rates": [
-{
-"n": 4,
-"pp": 1750,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$7,000 per unit per month (furnished, max occupancy 5)",
+"note": "$7,000–$7,300 per unit / month depending on the unit · up to 5 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/pugh-centre/"
 }
@@ -6728,7 +6669,12 @@
 "url": "https://www.arpm.com/wp-content/uploads/2022/09/Pugh-Centre_Elevator-Lobby_16x9.jpg",
 "page": "https://www.arpm.com/property/pugh-centre/"
 }
-]
+],
+"note": "A one time payment of $250 is required for double room occupancy.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 55,
@@ -10303,8 +10249,8 @@
 0,
 1
 ],
-"price": "$1,725 per person / mo (2027-2028)",
-"ppm": 1725,
+"price": "$798–$975 per person / mo (2027-2028)",
+"ppm": 798,
 "est": false,
 "lat": 40.79247,
 "lng": -77.854055,
@@ -10315,33 +10261,35 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,725 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2023/02/219_E_Prospect_Ave_Floorplan_1BR_Furn.jpg",
+"price": "$863 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1725,
-"was": null
+"n": 2,
+"pp": 863,
+"was": null,
+"unit": 1725
 }
 ],
 "lease": "2027-2028",
-"note": "$1,725 per unit per month (furnished, max occupancy 2)",
+"note": "$1,725 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2023/02/219_E_Prospect_Ave_Floorplan_1BR_Furn.jpg",
 "page": "https://www.arpm.com/property/219-e-prospect-ave/"
 },
 {
 "name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$1,595 / person",
+"price": "$798 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1595,
-"was": null
+"n": 2,
+"pp": 798,
+"was": null,
+"unit": 1595
 }
 ],
 "lease": "2027-2028",
-"note": "$1,595 per unit per month (furnished, max occupancy 2)",
+"note": "$1,595 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/219-e-prospect-ave/"
 },
@@ -10358,7 +10306,7 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$975 per unit per month (furnished, max occupancy 1)",
+"note": "$975 per unit / month · up to 1 person · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/219-e-prospect-ave/"
 }
@@ -10428,7 +10376,10 @@
 "url": "https://www.arpm.com/wp-content/uploads/2021/11/6-Stairwell-2.png",
 "page": "https://www.arpm.com/property/219-e-prospect-ave/"
 }
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 92,
@@ -11334,8 +11285,8 @@
 1,
 4
 ],
-"price": "$1,480–$1,540 per person / mo (2027-2028)",
-"ppm": 1480,
+"price": "$493–$1,196 per person / mo (2027-2028)",
+"ppm": 493,
 "est": false,
 "lat": 40.798803,
 "lng": -77.855283,
@@ -11346,35 +11297,36 @@
 "name": "1 BR Small",
 "beds": 1,
 "baths": "1",
-"price": "$1,350 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1BRSM.jpg",
+"price": "$675 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1350,
-"was": null
+"n": 2,
+"pp": 675,
+"was": null,
+"unit": 1350
 }
 ],
 "lease": "2027-2028",
-"note": "$1,350 per unit per month (furnished, max occupancy 2)",
+"note": "$1,350 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1BRSM.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"name": "1 BR SM Deluxe",
+"name": "1 BR Small Deluxe",
 "beds": 1,
 "baths": "1",
-"price": "$1,450 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1BRSM.jpg",
+"price": "$725 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1450,
-"was": null
+"n": 2,
+"pp": 725,
+"was": null,
+"unit": 1450
 }
 ],
 "lease": "2027-2028",
-"note": "$1,450 per unit per month (furnished, max occupancy 2)",
+"note": "$1,450 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11382,51 +11334,54 @@
 "name": "1 BR Large",
 "beds": 1,
 "baths": "1",
-"price": "$1,480 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1LG.jpg",
+"price": "$493 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1480,
-"was": null
+"n": 3,
+"pp": 493,
+"was": null,
+"unit": 1480
 }
 ],
 "lease": "2027-2028",
-"note": "$1,480-$1,600 per unit per month (furnished, max occupancy 3)",
+"note": "$1,480–$1,695 per unit / month depending on the unit · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1LG.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
 "name": "1 BR Corner",
 "beds": 1,
 "baths": "1",
-"price": "$1,540 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1BRSM.jpg",
+"price": "$513 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1540,
-"was": null
+"n": 3,
+"pp": 513,
+"was": null,
+"unit": 1540
 }
 ],
 "lease": "2027-2028",
-"note": "$1,540-$,1595 per unit per month (furnished, max occupancy 3)",
+"note": "$1,540–$1,695 per unit / month depending on the unit · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1BRSM.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
 "name": "1 BR Large Deluxe",
 "beds": 1,
 "baths": "1",
-"price": "$1,820 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1LG.jpg",
+"price": "$607 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1820,
-"was": null
+"n": 3,
+"pp": 607,
+"was": null,
+"unit": 1820
 }
 ],
 "lease": "2027-2028",
-"note": "$1,820 per unit per month (furnished, max occupancy 2)",
+"note": "$1,820 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1LG.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11434,17 +11389,18 @@
 "name": "2 BR Small",
 "beds": 2,
 "baths": "1",
-"price": "$1,200 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
+"price": "$600 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1200,
-"was": null
+"n": 4,
+"pp": 600,
+"was": null,
+"unit": 2400
 }
 ],
 "lease": "2027-2028",
-"note": "$2,400 per unit per month (furnished, max occupancy 4)",
+"note": "$2,400 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11452,17 +11408,18 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,200 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
+"price": "$600 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1200,
-"was": null
+"n": 4,
+"pp": 600,
+"was": null,
+"unit": 2400
 }
 ],
 "lease": "2027-2028",
-"note": "$2,400 per unit per month (furnished, max occupancy 4)",
+"note": "$2,400 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11470,35 +11427,37 @@
 "name": "2 BR Deluxe",
 "beds": 2,
 "baths": "1",
-"price": "$1,200 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
+"price": "$800 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1200,
-"was": null
+"n": 3,
+"pp": 800,
+"was": null,
+"unit": 2400
 }
 ],
 "lease": "2027-2028",
-"note": "$2,400 per unit per month (furnished, max occupancy 4)",
+"note": "$2,400 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
 "name": "4 BR",
 "beds": 4,
-"baths": "3+",
-"price": "$1,495 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/University-Towers-floor-Plan-4-BR-Final-Resized.jpg",
+"baths": "3",
+"price": "$1,196 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1495,
-"was": null
+"n": 5,
+"pp": 1196,
+"was": null,
+"unit": 5980
 }
 ],
 "lease": "2027-2028",
-"note": "$5,980 per unit per month (furnished, max occupancy 5)",
+"note": "$5,980 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/University-Towers-floor-Plan-4-BR-Final-Resized.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 }
@@ -11546,7 +11505,8 @@
 }
 ],
 "manager": "ARPM",
-"checked": "Nov 27, 2026"
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 96,
@@ -11557,8 +11517,8 @@
 0,
 2
 ],
-"price": "$1,300 per person / mo (2027-2028)",
-"ppm": 1300,
+"price": "$607–$1,700 per person / mo (2027-2028)",
+"ppm": 607,
 "est": false,
 "lat": 40.795533,
 "lng": -77.85784,
@@ -11569,17 +11529,18 @@
 "name": "Studio",
 "beds": 0,
 "baths": "1",
-"price": "$1,300 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PTEFF.jpg",
+"price": "$650 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1300,
-"was": null
+"n": 2,
+"pp": 650,
+"was": null,
+"unit": 1300
 }
 ],
 "lease": "2027-2028",
-"note": "$1,300 - $1,480 per unit per month (furnished, max occupancy 2)",
+"note": "$1,300–$1,480 per unit / month depending on the unit · up to 2 people · Furnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/PTEFF.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
@@ -11587,7 +11548,6 @@
 "beds": 0,
 "baths": "1",
 "price": "$1,700 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PTEFF.jpg",
 "rates": [
 {
 "n": 1,
@@ -11596,7 +11556,8 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,700 per unit per month (furnished, max occupancy 1)",
+"note": "$1,700 per unit / month · up to 1 person · Furnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/PTEFF.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
@@ -11604,35 +11565,37 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,820 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT1BR.jpg",
+"price": "$607 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1820,
-"was": null
+"n": 3,
+"pp": 607,
+"was": null,
+"unit": 1820
 }
 ],
 "lease": "2027-2028",
-"note": "$1,820-$1,840 per unit per month (furnished, max occupancy 3)",
+"note": "$1,820–$1,840 per unit / month depending on the unit · up to 3 people · Furnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT1BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"name": "2 BR",
+"name": "2 BR Standard",
 "beds": 2,
 "baths": "1",
-"price": "$1,660 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT2BRSTND-e1410444777645.jpg",
+"price": "$830 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1660,
-"was": null
+"n": 4,
+"pp": 830,
+"was": null,
+"unit": 3320
 }
 ],
 "lease": "2027-2028",
-"note": "$3,320 per unit per month (furnished, max occupancy 4)",
+"note": "$3,320 per unit / month · up to 4 people · Furnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT2BRSTND-e1410444777645.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
@@ -11640,35 +11603,36 @@
 "name": "2 BR Large",
 "beds": 2,
 "baths": "1",
-"price": "$1,800 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT2BRLG.jpg",
+"price": "$720 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1800,
-"was": null
+"n": 5,
+"pp": 720,
+"was": null,
+"unit": 3600
 }
 ],
 "lease": "2027-2028",
-"note": "$3,600 per unit per month (furnished, max occupancy 5)",
+"note": "$3,600 per unit / month · up to 5 people · Furnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT2BRLG.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"name": "2 BR LG Deluxe",
+"name": "2 BR Large Deluxe",
 "beds": 2,
 "baths": "1",
-"price": "$1,912 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PT2BRLG.jpg",
+"price": "$765 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1912,
-"was": null
+"n": 5,
+"pp": 765,
+"was": null,
+"unit": 3825
 }
 ],
 "lease": "2027-2028",
-"note": "$3,825 per unit per month (furnished, max occupancy 5)",
+"note": "$3,825 per unit / month · up to 5 people · Furnished · Tenant pays TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/penn-tower/"
 }
@@ -11738,7 +11702,10 @@
 "url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-1-BR-LR-1-proc.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 }
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 97,
@@ -12709,8 +12676,8 @@
 2,
 3
 ],
-"price": "$1,250–$1,675 per person / mo (2027-2028)",
-"ppm": 1250,
+"price": "$625–$838 per person / mo (2027-2028)",
+"ppm": 625,
 "est": false,
 "lat": 40.798673,
 "lng": -77.853707,
@@ -12721,35 +12688,37 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "2",
-"price": "$1,675 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PHOEN2BR.jpg",
+"price": "$838 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1675,
-"was": null
+"n": 4,
+"pp": 838,
+"was": null,
+"unit": 3350
 }
 ],
 "lease": "2027-2028",
-"note": "$3,350 per unit per month (furnished, max occupancy 4)",
+"note": "$3,350 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/PHOEN2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/phoenix/"
 },
 {
 "name": "3 BR",
 "beds": 3,
-"baths": "3+",
-"price": "$1,250 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/Phoenix-3BR-Floor-Plan_v2.jpg",
+"baths": "3",
+"price": "$625 / person",
 "rates": [
 {
-"n": 3,
-"pp": 1250,
-"was": null
+"n": 6,
+"pp": 625,
+"was": null,
+"unit": 3750
 }
 ],
 "lease": "2027-2028",
-"note": "$3,750 per unit per month (furnished, max occupancy 6)",
+"note": "$3,750 per unit / month · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/Phoenix-3BR-Floor-Plan_v2.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/phoenix/"
 }
@@ -12787,7 +12756,11 @@
 "url": "https://www.arpm.com/wp-content/uploads/2021/11/The-Phoenix_Bathroom_1600x900.jpg",
 "page": "https://www.arpm.com/property/phoenix/"
 }
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 203,
@@ -13591,8 +13564,8 @@
 1,
 2
 ],
-"price": "$1,545 per person / mo (2027-2028)",
-"ppm": 1545,
+"price": "$515–$630 per person / mo (2027-2028)",
+"ppm": 515,
 "est": false,
 "lat": 40.799318,
 "lng": -77.854575,
@@ -13629,34 +13602,36 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,545 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP1BR.jpg",
+"price": "$515 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1545,
-"was": null
+"n": 3,
+"pp": 515,
+"was": null,
+"unit": 1545
 }
 ],
 "lease": "2027-2028",
-"note": "$1,545 per unit per month (furnished, max occupancy 3)",
+"note": "$1,545 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP1BR.jpg",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
 {
 "name": "1 BR Large",
 "beds": 1,
 "baths": "1",
-"price": "$1,625 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP1BRLG.jpg",
+"price": "$542 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1625,
-"was": null
+"n": 3,
+"pp": 542,
+"was": null,
+"unit": 1625
 }
 ],
 "lease": "2027-2028",
-"note": "$1,625-$1,630 per unit per month (furnished, max occupancy 3)",
+"note": "$1,625–$1,630 per unit / month depending on the unit · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP1BRLG.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
@@ -13664,17 +13639,18 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1.5",
-"price": "$1,495 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP2BR.jpg",
+"price": "$598 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1495,
-"was": null
+"n": 5,
+"pp": 598,
+"was": null,
+"unit": 2990
 }
 ],
 "lease": "2027-2028",
-"note": "$2,990 per unit per month (furnished, max occupancy 5)",
+"note": "$2,990 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
@@ -13682,23 +13658,24 @@
 "name": "2 BR Garden",
 "beds": 2,
 "baths": "1.5",
-"price": "$1,575 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/HP2BR.jpg",
+"price": "$630 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1575,
-"was": null
+"n": 5,
+"pp": 630,
+"was": null,
+"unit": 3150
 }
 ],
 "lease": "2027-2028",
-"note": "$3,150 per unit per month (furnished, max occupancy 5)",
+"note": "$3,150 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 }
 ],
 "manager": "ARPM",
-"checked": "Nov 27, 2026"
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 211,
@@ -14528,7 +14505,7 @@
 "source": "site",
 "plans": [
 {
-"name": "Studio",
+"name": "Efficiency",
 "beds": 0,
 "baths": "1",
 "price": "$1,700 / person",
@@ -14540,23 +14517,24 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,700 per unit per month (furnished, max occupancy 1)",
+"note": "$1,700 per unit / month · up to 1 person · Furnished · Tenant pays electric (heat), TV",
 "page": "https://www.arpm.com/property/fromm-building/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,900 / person",
+"price": "$950 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1900,
-"was": null
+"n": 2,
+"pp": 950,
+"was": null,
+"unit": 1900
 }
 ],
 "lease": "2027-2028",
-"note": "$1,900 per unit per month (furnished, max occupancy 2)",
+"note": "$1,900 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/fromm-building/"
 },
@@ -14564,16 +14542,17 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,640 / person",
+"price": "$820 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1640,
-"was": null
+"n": 4,
+"pp": 820,
+"was": null,
+"unit": 3280
 }
 ],
 "lease": "2027-2028",
-"note": "$3,280 per unit per month (furnished, max occupancy 3)",
+"note": "$3,280 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/fromm-building/"
 }
@@ -14624,13 +14603,16 @@
 "page": "https://www.arpm.com/property/fromm-building/"
 }
 ],
-"ppm": 1700,
+"ppm": 820,
 "est": false,
-"price": "$1,700 per person / mo (2027-2028)",
+"price": "$820–$1,700 per person / mo (2027-2028)",
 "beds": [
 0,
 2
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 222,
@@ -14655,23 +14637,24 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,050 per unit per month (unfurnished, max occupancy 1)",
+"note": "$1,050 per unit / month · up to 1 person · Unfurnished · Tenant pays electric, TV",
 "page": "https://www.arpm.com/property/coopers-hawk/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,100 / person",
+"price": "$550 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1100,
-"was": null
+"n": 2,
+"pp": 550,
+"was": null,
+"unit": 1100
 }
 ],
 "lease": "2027-2028",
-"note": "$1,100 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,100 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/coopers-hawk/"
 },
@@ -14684,11 +14667,12 @@
 {
 "n": 2,
 "pp": 825,
-"was": null
+"was": null,
+"unit": 1650
 }
 ],
 "lease": "2027-2028",
-"note": "$1,650 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,650 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/coopers-hawk/"
 }
@@ -14751,13 +14735,16 @@
 "page": "https://www.arpm.com/property/coopers-hawk/"
 }
 ],
-"ppm": 1050,
+"ppm": 550,
 "est": false,
-"price": "$1,050 per person / mo (2027-2028)",
+"price": "$550–$1,050 per person / mo (2027-2028)",
 "beds": [
 0,
 2
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 223,
@@ -14773,16 +14760,17 @@
 "name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$975 / person",
+"price": "$488 / person",
 "rates": [
 {
-"n": 1,
-"pp": 975,
-"was": null
+"n": 2,
+"pp": 488,
+"was": null,
+"unit": 975
 }
 ],
 "lease": "2027-2028",
-"note": "$975 per unit per month (unfurnished, max occupancy 2)",
+"note": "$975 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/orlando/"
 },
@@ -14790,16 +14778,17 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,275 / person",
+"price": "$425 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1275,
-"was": null
+"n": 3,
+"pp": 425,
+"was": null,
+"unit": 1275
 }
 ],
 "lease": "2027-2028",
-"note": "$1,275-$1.330 per unit per month (unfurnished, max occupancy 3)",
+"note": "$1,275–$1,330 per unit / month depending on the unit · up to 3 people · Unfurnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/orlando/"
 },
@@ -14807,16 +14796,17 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$740 / person",
+"price": "$370 / person",
 "rates": [
 {
-"n": 2,
-"pp": 740,
-"was": null
+"n": 4,
+"pp": 370,
+"was": null,
+"unit": 1480
 }
 ],
 "lease": "2027-2028",
-"note": "$1,480 per unit per month (unfurnished, max occupancy 3)",
+"note": "$1,480 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/orlando/"
 },
@@ -14824,16 +14814,17 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "1",
-"price": "$620 / person",
+"price": "$496 / person",
 "rates": [
 {
-"n": 4,
-"pp": 620,
-"was": null
+"n": 5,
+"pp": 496,
+"was": null,
+"unit": 2480
 }
 ],
 "lease": "2027-2028",
-"note": "$2,480 per unit per month (unfurnished, max occupancy 5)",
+"note": "$2,480 per unit / month · up to 5 people · Unfurnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/orlando/"
 }
@@ -14904,13 +14895,17 @@
 "page": "https://www.arpm.com/property/orlando/"
 }
 ],
-"ppm": 620,
+"ppm": 370,
 "est": false,
-"price": "$620–$1,275 per person / mo (2027-2028)",
+"price": "$370–$496 per person / mo (2027-2028)",
 "beds": [
 0,
 4
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 224,
@@ -14923,71 +14918,57 @@
 "source": "site",
 "plans": [
 {
-"name": "Efficiency (Unfurnished)",
+"name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$1,260 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMBEFF.jpg",
+"price": "$630 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1260,
-"was": null
+"n": 2,
+"pp": 630,
+"was": null,
+"unit": 1260
 }
 ],
-"lease": "2026-2027",
-"note": "$1,260 per unit per month (unfurnished, max occupancy 2)",
-"page": "https://www.arpm.com/property/ambassador/"
-},
-{
-"name": "Efficiency (Furnished)",
-"beds": 0,
-"baths": "1",
-"price": "$1,260 / person",
+"lease": "2027-2028",
+"note": "$1,260 per unit / month · up to 2 people · Furnished or unfurnished · Tenant pays electric (heat), TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2013/10/AMBEFF.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 1260,
-"was": null
-}
-],
-"lease": "2026-2027",
-"note": "$1,260 per unit per month (furnished, max occupancy 2)",
 "page": "https://www.arpm.com/property/ambassador/"
 },
 {
 "name": "Efficiency Deluxe",
 "beds": 0,
 "baths": "1",
-"price": "$1,700 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMBEFF.jpg",
+"price": "$850 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1700,
-"was": null
+"n": 2,
+"pp": 850,
+"was": null,
+"unit": 1700
 }
 ],
-"lease": "2026-2027",
-"note": "$1,700 per unit per month (furnished, max occupancy 1)",
+"lease": "2027-2028",
+"note": "$1,700 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMBEFF.jpg",
 "page": "https://www.arpm.com/property/ambassador/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,475 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB1BR_scaled.jpg",
+"price": "$492 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1475,
-"was": null
+"n": 3,
+"pp": 492,
+"was": null,
+"unit": 1475
 }
 ],
-"lease": "2026-2027",
-"note": "$1,475 per unit per month (furnished, max occupancy 3)",
+"lease": "2027-2028",
+"note": "$1,475 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB1BR_scaled.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/ambassador/"
 },
@@ -14995,17 +14976,18 @@
 "name": "1 BR Deluxe",
 "beds": 1,
 "baths": "1",
-"price": "$1,995 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB1BR_scaled.jpg",
+"price": "$998 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1995,
-"was": null
+"n": 2,
+"pp": 998,
+"was": null,
+"unit": 1995
 }
 ],
-"lease": "2026-2027",
-"note": "$1,995 per unit per month (furnished, max occupancy 2)",
+"lease": "2027-2028",
+"note": "$1,995 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB1BR_scaled.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/ambassador/"
 },
@@ -15013,17 +14995,18 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,275 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB2BR_scaled.jpg",
+"price": "$638 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1275,
-"was": null
+"n": 4,
+"pp": 638,
+"was": null,
+"unit": 2550
 }
 ],
-"lease": "2026-2027",
-"note": "$2,550 per unit per month (furnished, max occupancy 4)",
+"lease": "2027-2028",
+"note": "$2,550 per unit / month · up to 4 people · Furnished or unfurnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB2BR_scaled.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/ambassador/"
 },
@@ -15031,16 +15014,17 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "2",
-"price": "$1,150 / person",
+"price": "$767 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1150,
-"was": null
+"n": 6,
+"pp": 767,
+"was": null,
+"unit": 4600
 }
 ],
-"lease": "2026-2027",
-"note": "$4,600 per unit per month (furnished, max occupancy 6)",
+"lease": "2027-2028",
+"note": "$4,600 per unit / month · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/ambassador/"
 }
@@ -15091,15 +15075,16 @@
 "page": "https://www.arpm.com/property/ambassador/"
 }
 ],
-"ppm": 1260,
+"ppm": 492,
 "est": false,
-"price": "$1,260–$1,700 per person / mo (2026-2027)",
+"price": "$492–$998 per person / mo (2027-2028)",
 "beds": [
 0,
 4
 ],
-"yr": "2026-27",
-"note": "ARPM is still leasing this building for the 2026–27 year; 2027–28 prices are not posted yet."
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 225,
@@ -15112,37 +15097,38 @@
 "source": "site",
 "plans": [
 {
-"name": "Semi - 1 BR",
-"beds": 0,
+"name": "Semi- 1 BR",
+"beds": 1,
 "baths": "1",
-"price": "$1,285 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Armenara-Plaza_Semi-1BR.jpg",
+"price": "$643 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1285,
-"was": null
+"n": 2,
+"pp": 643,
+"was": null,
+"unit": 1285
 }
 ],
 "lease": "2027-2028",
-"note": "$1,285 per unit per month (furnished, max occupancy 2)",
+"note": "$1,285 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
 "name": "1 BR Small",
 "beds": 1,
 "baths": "1",
-"price": "$1,420 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM1BR.jpg",
+"price": "$710 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1420,
-"was": null
+"n": 2,
+"pp": 710,
+"was": null,
+"unit": 1420
 }
 ],
 "lease": "2027-2028",
-"note": "$1,420 per unit per month (furnished, max occupancy 2)",
+"note": "$1,420 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM1BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
@@ -15150,34 +15136,36 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,440 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM1BR.jpg",
+"price": "$480 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1440,
-"was": null
+"n": 3,
+"pp": 480,
+"was": null,
+"unit": 1440
 }
 ],
 "lease": "2027-2028",
-"note": "$1,440 per unit per month (furnished, max occupancy 3)",
+"note": "$1,440 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM1BR.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,288 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM2BR.jpg",
+"price": "$644 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1288,
-"was": null
+"n": 4,
+"pp": 644,
+"was": null,
+"unit": 2575
 }
 ],
 "lease": "2027-2028",
-"note": "$2,575 per unit per month (furnished, max occupancy 4)",
+"note": "$2,575 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 }
@@ -15236,13 +15224,16 @@
 "page": "https://www.arpm.com/property/armenara-plaza/"
 }
 ],
-"ppm": 1285,
+"ppm": 480,
 "est": false,
-"price": "$1,285–$1,440 per person / mo (2027-2028)",
+"price": "$480–$710 per person / mo (2027-2028)",
 "beds": [
-0,
+1,
 2
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 226,
@@ -15258,34 +15249,36 @@
 "name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$1,025 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/01/BCEFF.jpg",
+"price": "$513 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1025,
-"was": null
+"n": 2,
+"pp": 513,
+"was": null,
+"unit": 1025
 }
 ],
 "lease": "2027-2028",
-"note": "$1,025-$1,220 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,025–$1,220 per unit / month depending on the unit · up to 2 people · Furnished or unfurnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/01/BCEFF.jpg",
 "page": "https://www.arpm.com/property/barcroft/"
 },
 {
 "name": "Efficiency Large",
 "beds": 0,
 "baths": "1",
-"price": "$1,250 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/BCEFFLG.jpg",
+"price": "$625 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1250,
-"was": null
+"n": 2,
+"pp": 625,
+"was": null,
+"unit": 1250
 }
 ],
 "lease": "2027-2028",
-"note": "$1,250 per unit per month (furnished, max occupancy 2)",
+"note": "$1,250 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/BCEFFLG.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/barcroft/"
 },
@@ -15293,17 +15286,18 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,400 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/BC1BR.jpg",
+"price": "$467 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1400,
-"was": null
+"n": 3,
+"pp": 467,
+"was": null,
+"unit": 1400
 }
 ],
 "lease": "2027-2028",
-"note": "$1,400 per unit per month (furnished, max occupancy 3)",
+"note": "$1,400 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/BC1BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/barcroft/"
 },
@@ -15311,17 +15305,18 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,250 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/11/BC2BR.jpg",
+"price": "$625 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1250,
-"was": null
+"n": 4,
+"pp": 625,
+"was": null,
+"unit": 2500
 }
 ],
 "lease": "2027-2028",
-"note": "$2,500 per unit per month (furnished, max occupancy 4)",
+"note": "$2,500 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BC2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/barcroft/"
 },
@@ -15329,17 +15324,18 @@
 "name": "2 BR Large",
 "beds": 2,
 "baths": "1",
-"price": "$1,495 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/11/BC2BR.jpg",
+"price": "$598 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1495,
-"was": null
+"n": 5,
+"pp": 598,
+"was": null,
+"unit": 2990
 }
 ],
 "lease": "2027-2028",
-"note": "$2,990 per unit per month (furnished, max occupancy 5)",
+"note": "$2,990 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BC2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/barcroft/"
 }
@@ -15382,13 +15378,16 @@
 "page": "https://www.arpm.com/property/barcroft/"
 }
 ],
-"ppm": 1025,
+"ppm": 467,
 "est": false,
-"price": "$1,025 per person / mo (2027-2028)",
+"price": "$467–$625 per person / mo (2027-2028)",
 "beds": [
 0,
 2
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 227,
@@ -15401,7 +15400,7 @@
 "source": "site",
 "plans": [
 {
-"name": "1 BR Lower Level",
+"name": "1 BR",
 "beds": 1,
 "baths": "1",
 "price": "$1,160 / person",
@@ -15413,41 +15412,25 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,160 per unit per month (unfurnished, max occupancy 1)",
+"note": "$1,160 per unit / month · up to 1 person · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"name": "3 BR 1st or 2nd Floor",
+"name": "3 BR",
 "beds": 3,
 "baths": "1",
-"price": "$1,083 / person",
+"price": "$813 / person",
 "rates": [
 {
-"n": 3,
-"pp": 1083,
-"was": null
+"n": 4,
+"pp": 813,
+"was": null,
+"unit": 3250
 }
 ],
 "lease": "2027-2028",
-"note": "$3,250 per unit per month (unfurnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/beaver-twin-apartments/"
-},
-{
-"name": "3 BR Lower Level",
-"beds": 3,
-"baths": "1",
-"price": "$1,083 / person",
-"rates": [
-{
-"n": 3,
-"pp": 1083,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$3,250 per unit per month (unfurnished, max occupancy 4)",
+"note": "$3,250 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 }
@@ -15494,13 +15477,17 @@
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 }
 ],
-"ppm": 1083,
+"ppm": 813,
 "est": false,
-"price": "$1,083–$1,160 per person / mo (2027-2028)",
+"price": "$813–$1,160 per person / mo (2027-2028)",
 "beds": [
 1,
 3
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 228,
@@ -15516,17 +15503,18 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "2.5",
-"price": "$1,125 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/11/BLOOMS2NDFL.jpg",
+"price": "$750 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1125,
-"was": null
+"n": 6,
+"pp": 750,
+"was": null,
+"unit": 4500
 }
 ],
 "lease": "2027-2028",
-"note": "$4,500 per unit per month (furnished, max occupancy 6)",
+"note": "$4,500 per unit / month · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BLOOMS2NDFL.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/bloomsbury-square-townhouses/"
 }
@@ -15597,13 +15585,17 @@
 "page": "https://www.arpm.com/property/bloomsbury-square-townhouses/"
 }
 ],
-"ppm": 1125,
+"ppm": 750,
 "est": false,
-"price": "$1,125 per person / mo (2027-2028)",
+"price": "$750 per person / mo (2027-2028)",
 "beds": [
 4,
 4
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 229,
@@ -15624,11 +15616,12 @@
 {
 "n": 3,
 "pp": 1500,
-"was": null
+"was": null,
+"unit": 4500
 }
 ],
 "lease": "2027-2028",
-"note": "$4,500 per unit per month (furnished, max occupancy 3)",
+"note": "$4,500 per unit / month · up to 3 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/bryce-jordan-tower/"
 },
@@ -15641,11 +15634,12 @@
 {
 "n": 4,
 "pp": 1400,
-"was": null
+"was": null,
+"unit": 5600
 }
 ],
 "lease": "2027-2028",
-"note": "$5,600 per unit per month (furnished, max occupancy 4)",
+"note": "$5,600 per unit / month · up to 4 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/bryce-jordan-tower/"
 }
@@ -15722,7 +15716,11 @@
 "beds": [
 3,
 4
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 230,
@@ -15738,17 +15736,18 @@
 "name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$1,235 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv25-e1391723525185.jpg",
+"price": "$618 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1235,
-"was": null
+"n": 2,
+"pp": 618,
+"was": null,
+"unit": 1235
 }
 ],
 "lease": "2027-2028",
-"note": "$1,235 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,235 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv25-e1391723525185.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/campus-view/"
 },
@@ -15756,52 +15755,54 @@
 "name": "Efficiency Deluxe",
 "beds": 0,
 "baths": "1",
-"price": "$1,250 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv25-e1391723525185.jpg",
+"price": "$625 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1250,
-"was": null
+"n": 2,
+"pp": 625,
+"was": null,
+"unit": 1250
 }
 ],
 "lease": "2027-2028",
-"note": "$1,250 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,250 per unit / month · up to 2 people · Unfurnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv25-e1391723525185.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/campus-view/"
 },
 {
-"name": "Semi - 1 BR",
+"name": "Semi- 1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,500 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv22-e1391723817343.jpg",
+"price": "$750 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1500,
-"was": null
+"n": 2,
+"pp": 750,
+"was": null,
+"unit": 1500
 }
 ],
 "lease": "2027-2028",
-"note": "$1,500 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,500 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv22-e1391723817343.jpg",
 "page": "https://www.arpm.com/property/campus-view/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,570 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/08/campus-view-1-br-fp-5.jpg",
+"price": "$785 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1570,
-"was": null
+"n": 2,
+"pp": 785,
+"was": null,
+"unit": 1570
 }
 ],
 "lease": "2027-2028",
-"note": "$1,570 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,570 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/campus-view/"
 }
 ],
@@ -15811,13 +15812,16 @@
 "page": "https://www.arpm.com/property/campus-view/"
 }
 ],
-"ppm": 1500,
+"ppm": 618,
 "est": false,
-"price": "$1,500–$1,570 per person / mo (2027-2028)",
+"price": "$618–$785 per person / mo (2027-2028)",
 "beds": [
 0,
 1
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 231,
@@ -15833,17 +15837,18 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "2",
-"price": "$1,162 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_2BR_standard.jpg",
+"price": "$581 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1162,
-"was": null
+"n": 4,
+"pp": 581,
+"was": null,
+"unit": 2325
 }
 ],
 "lease": "2027-2028",
-"note": "$2,325 per unit per month (furnished, max occupancy 4)",
+"note": "$2,325 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_2BR_standard.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
@@ -15851,89 +15856,94 @@
 "name": "2 BR Deluxe",
 "beds": 2,
 "baths": "2",
-"price": "$1,275 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_2BR_deluxe.jpg",
+"price": "$638 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1275,
-"was": null
+"n": 4,
+"pp": 638,
+"was": null,
+"unit": 2550
 }
 ],
 "lease": "2027-2028",
-"note": "$2,550 per unit per month (furnished, max occupancy 4)",
+"note": "$2,550 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_2BR_deluxe.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"name": "3 BR (Furnished, max 3)",
+"name": "3 BR (up to 3)",
 "beds": 3,
-"baths": "3+",
+"baths": "3",
 "price": "$927 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "rates": [
 {
 "n": 3,
 "pp": 927,
-"was": null
+"was": null,
+"unit": 2780
 }
 ],
 "lease": "2027-2028",
-"note": "$2,780 per unit per month (furnished, max occupancy 3)",
+"note": "$2,780 per unit / month · up to 3 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"name": "3 BR (Furnished, max 4)",
+"name": "3 BR (up to 4)",
 "beds": 3,
-"baths": "3+",
-"price": "$993 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
+"baths": "3",
+"price": "$745 / person",
 "rates": [
 {
-"n": 3,
-"pp": 993,
-"was": null
+"n": 4,
+"pp": 745,
+"was": null,
+"unit": 2980
 }
 ],
 "lease": "2027-2028",
-"note": "$2,980 per unit per month (furnished, max occupancy 4)",
+"note": "$2,980 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"name": "3 BR (Furnished, max 5)",
+"name": "3 BR (up to 5)",
 "beds": 3,
-"baths": "3+",
-"price": "$1,098 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
+"baths": "3",
+"price": "$659 / person",
 "rates": [
 {
-"n": 3,
-"pp": 1098,
-"was": null
+"n": 5,
+"pp": 659,
+"was": null,
+"unit": 3295
 }
 ],
 "lease": "2027-2028",
-"note": "$3,295 per unit per month (furnished, max occupancy 5)",
+"note": "$3,295 per unit / month · up to 5 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"name": "3 BR (Furnished, max 6)",
+"name": "3 BR (up to 6)",
 "beds": 3,
-"baths": "3+",
-"price": "$1,200 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
+"baths": "3",
+"price": "$600 / person",
 "rates": [
 {
-"n": 3,
-"pp": 1200,
-"was": null
+"n": 6,
+"pp": 600,
+"was": null,
+"unit": 3600
 }
 ],
 "lease": "2027-2028",
-"note": "$3,600 per unit per month (furnished, max occupancy 6)",
+"note": "$3,600 per unit / month · up to 6 people · Furnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 }
@@ -15988,13 +15998,18 @@
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 }
 ],
-"ppm": 927,
+"ppm": 581,
 "est": false,
-"price": "$927–$1,275 per person / mo (2027-2028)",
+"price": "$581–$927 per person / mo (2027-2028)",
 "beds": [
 2,
 3
-]
+],
+"note": "One parking space included per unit.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 232,
@@ -16010,48 +16025,51 @@
 "name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$1,160 / person",
+"price": "$580 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1160,
-"was": null
+"n": 2,
+"pp": 580,
+"was": null,
+"unit": 1160
 }
 ],
 "lease": "2027-2028",
-"note": "$1,160 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,160 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/college-centre-i/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,400 / person",
+"price": "$700 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1400,
-"was": null
+"n": 2,
+"pp": 700,
+"was": null,
+"unit": 1400
 }
 ],
 "lease": "2027-2028",
-"note": "$1,400 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,400 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/college-centre-i/"
 },
 {
-"name": "1 BR w/Den",
+"name": "1 BR with Den",
 "beds": 1,
 "baths": "1",
-"price": "$1,525 / person",
+"price": "$381 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1525,
-"was": null
+"n": 4,
+"pp": 381,
+"was": null,
+"unit": 1525
 }
 ],
 "lease": "2027-2028",
-"note": "$1,525 per unit per month (unfurnished, max occupancy 4)",
+"note": "$1,525 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/college-centre-i/"
 }
@@ -16062,13 +16080,16 @@
 "page": "https://www.arpm.com/property/college-centre-i/"
 }
 ],
-"ppm": 1160,
+"ppm": 381,
 "est": false,
-"price": "$1,160–$1,400 per person / mo (2027-2028)",
+"price": "$381–$700 per person / mo (2027-2028)",
 "beds": [
 0,
 1
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 233,
@@ -16081,20 +16102,20 @@
 "source": "site",
 "plans": [
 {
-"name": "2 BR Standard",
+"name": "2 BR Small",
 "beds": 2,
 "baths": "2",
-"price": "$1,540 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRSMBALC.jpg",
+"price": "$616 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1540,
-"was": null
+"n": 5,
+"pp": 616,
+"was": null,
+"unit": 3080
 }
 ],
 "lease": "2027-2028",
-"note": "$3,080 per unit per month (furnished, max occupancy 5)",
+"note": "$3,080 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/collegian/"
 },
@@ -16102,35 +16123,36 @@
 "name": "2 BR Large",
 "beds": 2,
 "baths": "2",
-"price": "$1,580 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRSMBALC.jpg",
+"price": "$632 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1580,
-"was": null
+"n": 5,
+"pp": 632,
+"was": null,
+"unit": 3160
 }
 ],
 "lease": "2027-2028",
-"note": "$3,160 per unit per month (furnished, max occupancy 5)",
+"note": "$3,160 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRSMBALC.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"name": "2 BR LG w/ Balc",
+"name": "2 BR Large Balcony",
 "beds": 2,
 "baths": "2",
-"price": "$1,610 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRSMBALC.jpg",
+"price": "$644 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1610,
-"was": null
+"n": 5,
+"pp": 644,
+"was": null,
+"unit": 3220
 }
 ],
 "lease": "2027-2028",
-"note": "$3,220 per unit per month (furnished, max occupancy 5)",
+"note": "$3,220 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/collegian/"
 }
@@ -16177,13 +16199,17 @@
 "page": "https://www.arpm.com/property/collegian/"
 }
 ],
-"ppm": 1540,
+"ppm": 616,
 "est": false,
-"price": "$1,540–$1,610 per person / mo (2027-2028)",
+"price": "$616–$644 per person / mo (2027-2028)",
 "beds": [
 2,
 2
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 234,
@@ -16199,16 +16225,17 @@
 "name": "3 BR",
 "beds": 3,
 "baths": "1.5",
-"price": "$1,498 / person",
+"price": "$749 / person",
 "rates": [
 {
-"n": 3,
-"pp": 1498,
-"was": null
+"n": 6,
+"pp": 749,
+"was": null,
+"unit": 4495
 }
 ],
 "lease": "2027-2028",
-"note": "$4,495 per unit per month (unfurnished, max occupancy 6)",
+"note": "$4,495 per unit / month · up to 6 people · Unfurnished · Tenant pays electric, TV, internet, water, sewer",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/commons/"
 },
@@ -16216,16 +16243,17 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "2.5",
-"price": "$1,281 / person",
+"price": "$854 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1281,
-"was": null
+"n": 6,
+"pp": 854,
+"was": null,
+"unit": 5125
 }
 ],
 "lease": "2027-2028",
-"note": "$5,125 per unit per month (unfurnished, max occupancy 6)",
+"note": "$5,125 per unit / month · up to 6 people · Unfurnished · Tenant pays electric, TV, internet, water, sewer",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/commons/"
 }
@@ -16236,13 +16264,18 @@
 "page": "https://www.arpm.com/property/commons/"
 }
 ],
-"ppm": 1281,
+"ppm": 749,
 "est": false,
-"price": "$1,281–$1,498 per person / mo (2027-2028)",
+"price": "$749–$854 per person / mo (2027-2028)",
 "beds": [
 3,
 4
-]
+],
+"note": "Two parking spaces included per unit.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 235,
@@ -16258,34 +16291,36 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$950 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/CA-1-BR.jpg",
+"price": "$317 / person",
 "rates": [
 {
-"n": 1,
-"pp": 950,
-"was": null
+"n": 3,
+"pp": 317,
+"was": null,
+"unit": 950
 }
 ],
 "lease": "2027-2028",
-"note": "$950 per unit per month (unfurnished, max occupancy 3)",
+"note": "$950 per unit / month · up to 3 people · Unfurnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/CA-1-BR.jpg",
 "page": "https://www.arpm.com/property/crestmont-apartments/"
 },
 {
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$710 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/CA-2-BR.jpg",
+"price": "$355 / person",
 "rates": [
 {
-"n": 2,
-"pp": 710,
-"was": null
+"n": 4,
+"pp": 355,
+"was": null,
+"unit": 1420
 }
 ],
 "lease": "2027-2028",
-"note": "$1,420 per unit per month (unfurnished, max occupancy 4)",
+"note": "$1,420 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/CA-2-BR.jpg",
 "page": "https://www.arpm.com/property/crestmont-apartments/"
 }
 ],
@@ -16295,13 +16330,17 @@
 "page": "https://www.arpm.com/property/crestmont-apartments/"
 }
 ],
-"ppm": 710,
+"ppm": 317,
 "est": false,
-"price": "$710–$950 per person / mo (2027-2028)",
+"price": "$317–$355 per person / mo (2027-2028)",
 "beds": [
 1,
 2
-]
+],
+"note": "One parking space included for most units.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 236,
@@ -16317,16 +16356,17 @@
 "name": "3 BR",
 "beds": 3,
 "baths": "1",
-"price": "$927 / person",
+"price": "$463 / person",
 "rates": [
 {
-"n": 3,
-"pp": 927,
-"was": null
+"n": 6,
+"pp": 463,
+"was": null,
+"unit": 2780
 }
 ],
 "lease": "2027-2028",
-"note": "$2,780 per unit per month (unfurnished, max occupancy 4)",
+"note": "$2,780 per unit / month · up to 6 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cypress/"
 },
@@ -16334,16 +16374,17 @@
 "name": "5 BR",
 "beds": 5,
 "baths": "2",
-"price": "$952 / person",
+"price": "$793 / person",
 "rates": [
 {
-"n": 5,
-"pp": 952,
-"was": null
+"n": 6,
+"pp": 793,
+"was": null,
+"unit": 4760
 }
 ],
 "lease": "2027-2028",
-"note": "$4,760 per unit per month (unfurnished, max occupancy 6)",
+"note": "$4,760 per unit / month · up to 6 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/cypress/"
 }
@@ -16354,13 +16395,18 @@
 "page": "https://www.arpm.com/property/cypress/"
 }
 ],
-"ppm": 927,
+"ppm": 463,
 "est": false,
-"price": "$927–$952 per person / mo (2027-2028)",
+"price": "$463–$793 per person / mo (2027-2028)",
 "beds": [
 3,
 5
-]
+],
+"note": "Five blocks from West campus.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 237,
@@ -16376,16 +16422,17 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$975 / person",
+"price": "$325 / person",
 "rates": [
 {
-"n": 1,
-"pp": 975,
-"was": null
+"n": 3,
+"pp": 325,
+"was": null,
+"unit": 975
 }
 ],
 "lease": "2027-2028",
-"note": "$975 per unit per month (unfurnished, max occupancy 3)",
+"note": "$975 per unit / month · up to 3 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
@@ -16393,17 +16440,18 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "2.5",
-"price": "$788 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/eastview.jpg",
+"price": "$630 / person",
 "rates": [
 {
-"n": 4,
-"pp": 788,
-"was": null
+"n": 5,
+"pp": 630,
+"was": null,
+"unit": 3150
 }
 ],
 "lease": "2027-2028",
-"note": "$3,150 per unit per month (unfurnished, max occupancy 5)",
+"note": "$3,150 per unit / month · up to 5 people · Unfurnished · Tenant pays electric, TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/eastview.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 }
@@ -16438,13 +16486,18 @@
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 }
 ],
-"ppm": 788,
+"ppm": 325,
 "est": false,
-"price": "$788–$975 per person / mo (2027-2028)",
+"price": "$325–$630 per person / mo (2027-2028)",
 "beds": [
 1,
 4
-]
+],
+"note": "Two parking spaces included for all units.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 238,
@@ -16460,32 +16513,34 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,215 / person",
+"price": "$608 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1215,
-"was": null
+"n": 2,
+"pp": 608,
+"was": null,
+"unit": 1215
 }
 ],
 "lease": "2027-2028",
-"note": "$1,215-$1,400 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,215–$1,400 per unit / month depending on the unit · up to 2 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
 "page": "https://www.arpm.com/property/hiland-court/"
 },
 {
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$942 / person",
+"price": "$628 / person",
 "rates": [
 {
-"n": 2,
-"pp": 942,
-"was": null
+"n": 3,
+"pp": 628,
+"was": null,
+"unit": 1885
 }
 ],
 "lease": "2027-2028",
-"note": "$1,885-$2,400 per unit per month (unfurnished, max occupancy 3)",
+"note": "$1,885–$2,400 per unit / month depending on the unit · up to 3 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/hiland-court/"
 },
@@ -16493,16 +16548,17 @@
 "name": "2 BR Deluxe",
 "beds": 2,
 "baths": "1",
-"price": "$975 / person",
+"price": "$488 / person",
 "rates": [
 {
-"n": 2,
-"pp": 975,
-"was": null
+"n": 4,
+"pp": 488,
+"was": null,
+"unit": 1950
 }
 ],
 "lease": "2027-2028",
-"note": "$1,950-$2,500 per unit per month (unfurnished, max occupancy 4)",
+"note": "$1,950–$2,500 per unit / month depending on the unit · up to 4 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/hiland-court/"
 },
@@ -16510,16 +16566,17 @@
 "name": "3 BR",
 "beds": 3,
 "baths": "1",
-"price": "$933 / person",
+"price": "$560 / person",
 "rates": [
 {
-"n": 3,
-"pp": 933,
-"was": null
+"n": 5,
+"pp": 560,
+"was": null,
+"unit": 2800
 }
 ],
 "lease": "2027-2028",
-"note": "$2,800-$3,200 per unit per month (unfurnished, max occupancy 5)",
+"note": "$2,800–$3,200 per unit / month depending on the unit · up to 5 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
 "page": "https://www.arpm.com/property/hiland-court/"
 }
 ],
@@ -16589,13 +16646,17 @@
 "page": "https://www.arpm.com/property/hiland-court/"
 }
 ],
-"ppm": 933,
+"ppm": 488,
 "est": false,
-"price": "$933–$1,215 per person / mo (2027-2028)",
+"price": "$488–$628 per person / mo (2027-2028)",
 "beds": [
 1,
 3
-]
+],
+"note": "Corner of W. Foster Ave. & S. Fraser St.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 239,
@@ -16620,24 +16681,25 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$775 per unit per month (unfurnished, max occupancy 1)",
+"note": "$775 per unit / month · up to 1 person · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/holly-house/"
 },
 {
-"name": "1 BR BSMT",
+"name": "1 BR Basement",
 "beds": 1,
 "baths": "1",
-"price": "$825 / person",
+"price": "$413 / person",
 "rates": [
 {
-"n": 1,
-"pp": 825,
-"was": null
+"n": 2,
+"pp": 413,
+"was": null,
+"unit": 825
 }
 ],
 "lease": "2027-2028",
-"note": "$825 per unit per month (unfurnished, max occupancy 2)",
+"note": "$825 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/holly-house/"
 },
@@ -16645,21 +16707,22 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$925 / person",
+"price": "$463 / person",
 "rates": [
 {
-"n": 1,
-"pp": 925,
-"was": null
+"n": 2,
+"pp": 463,
+"was": null,
+"unit": 925
 }
 ],
 "lease": "2027-2028",
-"note": "$925 per unit per month (unfurnished, max occupancy 2)",
+"note": "$925 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/holly-house/"
 },
 {
-"name": "2 BR BSMT",
+"name": "2 BR Basement",
 "beds": 2,
 "baths": "1",
 "price": "$525 / person",
@@ -16667,16 +16730,17 @@
 {
 "n": 2,
 "pp": 525,
-"was": null
+"was": null,
+"unit": 1050
 }
 ],
 "lease": "2027-2028",
-"note": "$1,050 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,050 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/holly-house/"
 },
 {
-"name": "2 BR Flat 818",
+"name": "2 BR (up to 2)",
 "beds": 2,
 "baths": "1",
 "price": "$575 / person",
@@ -16684,44 +16748,53 @@
 {
 "n": 2,
 "pp": 575,
-"was": null
+"was": null,
+"unit": 1150
 }
 ],
 "lease": "2027-2028",
-"note": "$1,150 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,150 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/holly-house/"
 },
 {
-"name": "2 BR Flat 825",
+"name": "2 BR (up to 3)",
 "beds": 2,
 "baths": "1",
-"price": "$575 / person",
+"price": "$383 / person",
 "rates": [
 {
 "n": 2,
 "pp": 575,
-"was": null
+"was": null,
+"unit": 1150
+},
+{
+"n": 3,
+"pp": 383,
+"was": null,
+"unit": 1150
 }
 ],
 "lease": "2027-2028",
-"note": "$1,150 per unit per month (unfurnished, max occupancy 3)",
+"note": "$1,150 per unit / month · 2 to 3 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/holly-house/"
 },
 {
-"name": "2 BR 2-Story",
+"name": "2 BR 2 Story",
 "beds": 2,
 "baths": "1",
-"price": "$575 / person",
+"price": "$383 / person",
 "rates": [
 {
-"n": 2,
-"pp": 575,
-"was": null
+"n": 3,
+"pp": 383,
+"was": null,
+"unit": 1150
 }
 ],
 "lease": "2027-2028",
-"note": "$1,150 per unit per month (unfurnished, max occupancy 3)",
+"note": "$1,150 per unit / month · up to 3 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/holly-house/"
 }
@@ -16740,13 +16813,17 @@
 "page": "https://www.arpm.com/property/holly-house/"
 }
 ],
-"ppm": 575,
+"ppm": 383,
 "est": false,
-"price": "$575 per person / mo (2027-2028)",
+"price": "$383–$775 per person / mo (2027-2028)",
 "beds": [
 0,
 2
-]
+],
+"note": "One parking space included for all units.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 240,
@@ -16771,7 +16848,7 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$740 - $845 per unit per month (furnished, max occupancy 1)",
+"note": "$740–$845 per unit / month depending on the unit · up to 1 person · Furnished · Tenant pays TV, internet",
 "page": "https://www.arpm.com/property/ivy-place/"
 }
 ],
@@ -16847,7 +16924,10 @@
 "beds": [
 0,
 0
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 241,
@@ -16863,17 +16943,18 @@
 "name": "2 BR Plan A",
 "beds": 2,
 "baths": "2",
-"price": "$1,880 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2022/06/JP_2-BR-A_Floor-Plan.png",
+"price": "$940 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1880,
-"was": null
+"n": 4,
+"pp": 940,
+"was": null,
+"unit": 3760
 }
 ],
 "lease": "2027-2028",
-"note": "$3,760 per unit per month (furnished, max occupancy 4)",
+"note": "$3,760 per unit / month · up to 4 people · Furnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2022/06/JP_2-BR-A_Floor-Plan.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/jeramar-plaza/"
 },
@@ -16881,17 +16962,18 @@
 "name": "2 BR Plan B",
 "beds": 2,
 "baths": "2",
-"price": "$1,938 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2022/06/JP_2-BR-A_Floor-Plan.png",
+"price": "$775 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1938,
-"was": null
+"n": 5,
+"pp": 775,
+"was": null,
+"unit": 3875
 }
 ],
 "lease": "2027-2028",
-"note": "$3,875 per unit per month (furnished, max occupancy 5)",
+"note": "$3,875 per unit / month · up to 5 people · Furnished · Tenant pays TV",
+"img": "https://www.arpm.com/wp-content/uploads/2022/06/JP_2-BR-A_Floor-Plan.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/jeramar-plaza/"
 }
@@ -16962,13 +17044,17 @@
 "page": "https://www.arpm.com/property/jeramar-plaza/"
 }
 ],
-"ppm": 1880,
+"ppm": 775,
 "est": false,
-"price": "$1,880–$1,938 per person / mo (2027-2028)",
+"price": "$775–$940 per person / mo (2027-2028)",
 "beds": [
 2,
 2
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 242,
@@ -16981,242 +17067,51 @@
 "source": "site",
 "plans": [
 {
-"name": "1 BR (Furnished, max 2)",
+"name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$2,220 / person",
+"price": "$880 / person",
+"rates": [
+{
+"n": 2,
+"pp": 1110,
+"was": null,
+"unit": 2220
+},
+{
+"n": 3,
+"pp": 880,
+"was": null,
+"unit": 2640
+}
+],
+"lease": "2027-2028",
+"note": "$2,220–$2,640 per unit / month depending on the unit · 2 to 3 people · Furnished · Tenant pays TV",
 "img": "https://www.arpm.com/wp-content/uploads/2014/01/Legend-1BR-Floor-Plan.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 2220,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$2,220 per unit per month (furnished, max occupancy 2)",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"name": "1 BR (Furnished, max 3)",
-"beds": 1,
-"baths": "1",
-"price": "$2,640 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/01/Legend-1BR-Floor-Plan.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 2640,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$2,640 per unit per month (furnished, max occupancy 3)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Supreme Plan A (Furnished, max 4)",
+"name": "2 BR",
 "beds": 2,
 "baths": "2",
-"price": "$1,836 / person",
+"price": "$721 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1836,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$3,672 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
+"n": 4,
+"pp": 918,
+"was": null,
+"unit": 3672
 },
 {
-"name": "2 BR Supreme Plan A (Furnished, max 5)",
-"beds": 2,
-"baths": "2",
-"price": "$2,020 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2020,
-"was": null
+"n": 6,
+"pp": 721,
+"was": null,
+"unit": 4325
 }
 ],
 "lease": "2027-2028",
-"note": "$4,040 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Supreme Plan B (Furnished, max 4)",
-"beds": 2,
-"baths": "2",
-"price": "$1,888 / person",
-"rates": [
-{
-"n": 2,
-"pp": 1888,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$3,776 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Supreme Plan B (Furnished, max 5)",
-"beds": 2,
-"baths": "2",
-"price": "$2,048 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2048,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$4,095 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan A (Furnished, max 4)",
-"beds": 2,
-"baths": "2",
-"price": "$1,940 / person",
-"rates": [
-{
-"n": 2,
-"pp": 1940,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$3,880 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan A (Furnished, max 5)",
-"beds": 2,
-"baths": "2",
-"price": "$2,100 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2100,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$4,200 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan B (Furnished, max 4)",
-"beds": 2,
-"baths": "2",
-"price": "$1,940 / person",
-"rates": [
-{
-"n": 2,
-"pp": 1940,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$3,880 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan B (Furnished, max 5)",
-"beds": 2,
-"baths": "2",
-"price": "$2,100 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2100,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$4,200 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan C (Furnished, max 4)",
-"beds": 2,
-"baths": "2",
-"price": "$1,940 / person",
-"rates": [
-{
-"n": 2,
-"pp": 1940,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$3,880 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan C (Furnished, max 5)",
-"beds": 2,
-"baths": "2",
-"price": "$2,100 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2100,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$4,200 per unit per month (furnished, max occupancy 5)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan D (Furnished, max 4)",
-"beds": 2,
-"baths": "2",
-"price": "$2,040 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2040,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$4,080 per unit per month (furnished, max occupancy 4)",
-"status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
-},
-{
-"name": "2 BR Executive Plan D (Furnished, max 5)",
-"beds": 2,
-"baths": "2",
-"price": "$2,162 / person",
-"rates": [
-{
-"n": 2,
-"pp": 2162,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$4,325 per unit per month (furnished, max occupancy 5)",
+"note": "$3,672–$4,325 per unit / month depending on the unit · 4 to 6 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/legend/"
 }
@@ -17287,13 +17182,17 @@
 "page": "https://www.arpm.com/property/legend/"
 }
 ],
-"ppm": 1836,
+"ppm": 721,
 "est": false,
-"price": "$1,836–$2,640 per person / mo (2027-2028)",
+"price": "$721–$1,110 per person / mo (2027-2028)",
 "beds": [
 1,
 2
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 243,
@@ -17318,7 +17217,7 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,090 per unit per month (unfurnished, max occupancy 1)",
+"note": "$1,090 per unit / month · up to 1 person · Furnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/locust-lane-apartments/"
 },
@@ -17326,16 +17225,17 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,420 / person",
+"price": "$473 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1420,
-"was": null
+"n": 3,
+"pp": 473,
+"was": null,
+"unit": 1420
 }
 ],
 "lease": "2027-2028",
-"note": "$1,420 per unit per month (furnished, max occupancy 3)",
+"note": "$1,420 per unit / month · up to 3 people · Furnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/locust-lane-apartments/"
 },
@@ -17343,16 +17243,17 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,350 / person",
+"price": "$725 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1350,
-"was": null
+"n": 4,
+"pp": 725,
+"was": null,
+"unit": 2900
 }
 ],
 "lease": "2027-2028",
-"note": "$2,700-$2,900 per unit per month (furnished, max occupancy 4)",
+"note": "$2,900 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/locust-lane-apartments/"
 }
@@ -17367,13 +17268,17 @@
 "page": "https://www.arpm.com/property/locust-lane-apartments/"
 }
 ],
-"ppm": 1090,
+"ppm": 473,
 "est": false,
-"price": "$1,090–$1,420 per person / mo (2027-2028)",
+"price": "$473–$1,090 per person / mo (2027-2028)",
 "beds": [
 0,
 2
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 244,
@@ -17389,17 +17294,18 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,900 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/1-BR-Floor-Plan.jpg",
+"price": "$950 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1900,
-"was": null
+"n": 2,
+"pp": 950,
+"was": null,
+"unit": 1900
 }
 ],
 "lease": "2027-2028",
-"note": "$1,900 per unit per month (furnished, max occupancy 2)",
+"note": "$1,900 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), internet",
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/1-BR-Floor-Plan.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/midtown-square/"
 },
@@ -17407,32 +17313,40 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "2",
-"price": "$1,500 / person",
+"price": "$1,200 / person",
 "rates": [
 {
 "n": 2,
 "pp": 1500,
-"was": null
+"was": null,
+"unit": 3000
+},
+{
+"n": 3,
+"pp": 1200,
+"was": null,
+"unit": 3600
 }
 ],
 "lease": "2027-2028",
-"note": "$3,000-$3,600 per unit per month (furnished, max occupancy 3)",
+"note": "$3,000–$3,600 per unit / month depending on the unit · 2 to 3 people · Furnished for 2 · Tenant pays electric (heat), internet",
 "page": "https://www.arpm.com/property/midtown-square/"
 },
 {
-"name": "2 BR LG",
+"name": "2 BR Large",
 "beds": 2,
 "baths": "2",
-"price": "$1,950 / person",
+"price": "$1,300 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1950,
-"was": null
+"n": 3,
+"pp": 1300,
+"was": null,
+"unit": 3900
 }
 ],
 "lease": "2027-2028",
-"note": "$3,900 per unit per month (furnished, max occupancy 3)",
+"note": "$3,900 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/midtown-square/"
 },
@@ -17445,11 +17359,12 @@
 {
 "n": 3,
 "pp": 1250,
-"was": null
+"was": null,
+"unit": 3750
 }
 ],
 "lease": "2027-2028",
-"note": "$3,750 per unit per month (furnished, max occupancy 3)",
+"note": "$3,750 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/midtown-square/"
 }
@@ -17520,13 +17435,17 @@
 "page": "https://www.arpm.com/property/midtown-square/"
 }
 ],
-"ppm": 1500,
+"ppm": 950,
 "est": false,
-"price": "$1,500 per person / mo (2027-2028)",
+"price": "$950–$1,500 per person / mo (2027-2028)",
 "beds": [
 1,
 3
-]
+],
+"note": "One parking space included for all units; Some units partially furnished.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 245,
@@ -17542,85 +17461,54 @@
 "name": "Efficiency",
 "beds": 0,
 "baths": "1",
-"price": "$875 / person",
+"price": "$438 / person",
 "rates": [
 {
-"n": 1,
-"pp": 875,
-"was": null
+"n": 2,
+"pp": 438,
+"was": null,
+"unit": 875
 }
 ],
 "lease": "2027-2028",
-"note": "$875 per unit per month (furnished, max occupancy 2)",
+"note": "$875 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, gas (heat), TV",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"name": "1 BR (Unfurnished)",
+"name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,120 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-1-BR-Floor-Plan.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 1120,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$1,120 per unit per month (unfurnished, max occupancy 2)",
-"page": "https://www.arpm.com/property/nittany-view/"
-},
-{
-"name": "1 BR (Furnished)",
-"beds": 1,
-"baths": "1",
-"price": "$1,120 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-1-BR-Floor-Plan.jpg",
-"rates": [
-{
-"n": 1,
-"pp": 1120,
-"was": null
-}
-],
-"lease": "2027-2028",
-"note": "$1,120 per unit per month (furnished, max occupancy 2)",
-"page": "https://www.arpm.com/property/nittany-view/"
-},
-{
-"name": "2 BR (Unfurnished)",
-"beds": 2,
-"baths": "1",
-"price": "$682 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-2-BR-Floor-Plan.jpg",
+"price": "$560 / person",
 "rates": [
 {
 "n": 2,
-"pp": 682,
-"was": null
+"pp": 560,
+"was": null,
+"unit": 1120
 }
 ],
 "lease": "2027-2028",
-"note": "$1,365 per unit per month (unfurnished, max occupancy 4)",
+"note": "$1,120 per unit / month · up to 2 people · Furnished or unfurnished · Tenant pays electric, gas (heat), TV",
+"img": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-1-BR-Floor-Plan.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"name": "2 BR (Furnished)",
+"name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$682 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-2-BR-Floor-Plan.jpg",
+"price": "$341 / person",
 "rates": [
 {
-"n": 2,
-"pp": 682,
-"was": null
+"n": 4,
+"pp": 341,
+"was": null,
+"unit": 1365
 }
 ],
 "lease": "2027-2028",
-"note": "$1,365 per unit per month (furnished, max occupancy 4)",
+"note": "$1,365 per unit / month · up to 4 people · Furnished or unfurnished · Tenant pays electric, gas (heat), TV",
+"img": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-2-BR-Floor-Plan.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 }
 ],
@@ -17666,13 +17554,17 @@
 "page": "https://www.arpm.com/property/nittany-view/"
 }
 ],
-"ppm": 682,
+"ppm": 341,
 "est": false,
-"price": "$682–$1,120 per person / mo (2027-2028)",
+"price": "$341–$560 per person / mo (2027-2028)",
 "beds": [
 0,
 2
-]
+],
+"note": "One parking space included for all units.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 246,
@@ -17685,38 +17577,38 @@
 "source": "site",
 "plans": [
 {
-"name": "2 BR (Plan A)",
+"name": "2 BR A",
 "beds": 2,
 "baths": "2",
-"price": "$1,300 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/OB2BRSTND.jpg",
+"price": "$520 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1300,
-"was": null
+"n": 5,
+"pp": 520,
+"was": null,
+"unit": 2600
 }
 ],
 "lease": "2027-2028",
-"note": "$2,600-$3,100 per unit per month (furnished, max occupancy 5)",
+"note": "$2,600–$3,100 per unit / month depending on the unit · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/obrien-place/"
 },
 {
-"name": "2 BR (Plan B)",
+"name": "2 BR B",
 "beds": 2,
 "baths": "2",
-"price": "$1,325 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/OB2BRSTND.jpg",
+"price": "$530 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1325,
-"was": null
+"n": 5,
+"pp": 530,
+"was": null,
+"unit": 2650
 }
 ],
 "lease": "2027-2028",
-"note": "$2,650-$3,250 per unit per month (furnished, max occupancy 5)",
+"note": "$2,650–$3,250 per unit / month depending on the unit · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/obrien-place/"
 }
@@ -17727,13 +17619,17 @@
 "page": "https://www.arpm.com/property/obrien-place/"
 }
 ],
-"ppm": 1300,
+"ppm": 520,
 "est": false,
-"price": "$1,300–$1,325 per person / mo (2027-2028)",
+"price": "$520–$530 per person / mo (2027-2028)",
 "beds": [
 2,
 2
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 247,
@@ -17749,17 +17645,18 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,100 / person",
-"img": "https://www.arpm.com/wp-content/uploads/2014/01/peppermill-floor-plan.jpg",
+"price": "$550 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1100,
-"was": null
+"n": 2,
+"pp": 550,
+"was": null,
+"unit": 1100
 }
 ],
 "lease": "2027-2028",
-"note": "$1,100 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,100 per unit / month · up to 2 people · Unfurnished · Tenant pays TV, internet",
+"img": "https://www.arpm.com/wp-content/uploads/2014/01/peppermill-floor-plan.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 }
@@ -17802,13 +17699,18 @@
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 }
 ],
-"ppm": 1100,
+"ppm": 550,
 "est": false,
-"price": "$1,100 per person / mo (2027-2028)",
+"price": "$550 per person / mo (2027-2028)",
 "beds": [
 1,
 1
-]
+],
+"note": "One parking space included for all units.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 248,
@@ -17824,16 +17726,17 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,050 / person",
+"price": "$525 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1050,
-"was": null
+"n": 4,
+"pp": 525,
+"was": null,
+"unit": 2100
 }
 ],
 "lease": "2027-2028",
-"note": "$2,100 per unit per month (unfurnished, max occupancy 4)",
+"note": "$2,100 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/westbriar-townhomes/"
 },
@@ -17841,16 +17744,17 @@
 "name": "3 BR",
 "beds": 3,
 "baths": "2",
-"price": "$933 / person",
+"price": "$560 / person",
 "rates": [
 {
-"n": 3,
-"pp": 933,
-"was": null
+"n": 5,
+"pp": 560,
+"was": null,
+"unit": 2800
 }
 ],
 "lease": "2027-2028",
-"note": "$2,800 per unit per month (unfurnished, max occupancy 5)",
+"note": "$2,800 per unit / month · up to 5 people · Unfurnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/westbriar-townhomes/"
 }
 ],
@@ -17860,13 +17764,17 @@
 "page": "https://www.arpm.com/property/westbriar-townhomes/"
 }
 ],
-"ppm": 933,
+"ppm": 525,
 "est": false,
-"price": "$933 per person / mo (2027-2028)",
+"price": "$525–$560 per person / mo (2027-2028)",
 "beds": [
 2,
 3
-]
+],
+"note": "Corner W Fairmount Ave / S Fraser St.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 249,
@@ -17882,16 +17790,17 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "1",
-"price": "$1,050 / person",
+"price": "$525 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1050,
-"was": null
+"n": 4,
+"pp": 525,
+"was": null,
+"unit": 2100
 }
 ],
 "lease": "2027-2028",
-"note": "$2,100 per unit per month (unfurnished, max occupancy 4)",
+"note": "$2,100 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/222-e-college-ave/"
 }
@@ -17902,13 +17811,18 @@
 "page": "https://www.arpm.com/property/222-e-college-ave/"
 }
 ],
-"ppm": 1050,
+"ppm": 525,
 "est": false,
-"price": "$1,050 per person / mo (2027-2028)",
+"price": "$525 per person / mo (2027-2028)",
 "beds": [
 2,
 2
-]
+],
+"note": "Above Harpers.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 250,
@@ -17924,16 +17838,17 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,400 / person",
+"price": "$700 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1400,
-"was": null
+"n": 2,
+"pp": 700,
+"was": null,
+"unit": 1400
 }
 ],
 "lease": "2027-2028",
-"note": "$1,400 per unit per month (unfurnished, max occupancy 2)",
+"note": "$1,400 per unit / month · up to 2 people · Unfurnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 },
@@ -17941,16 +17856,17 @@
 "name": "2 BR",
 "beds": 2,
 "baths": "2",
-"price": "$1,250 / person",
+"price": "$625 / person",
 "rates": [
 {
-"n": 2,
-"pp": 1250,
-"was": null
+"n": 4,
+"pp": 625,
+"was": null,
+"unit": 2500
 }
 ],
 "lease": "2027-2028",
-"note": "$2,500 per unit per month (unfurnished, max occupancy 4)",
+"note": "$2,500 per unit / month · up to 4 people · Unfurnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 }
@@ -17981,13 +17897,18 @@
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 }
 ],
-"ppm": 1250,
+"ppm": 625,
 "est": false,
-"price": "$1,250–$1,400 per person / mo (2027-2028)",
+"price": "$625–$700 per person / mo (2027-2028)",
 "beds": [
 1,
 2
-]
+],
+"note": "Above Raising Cane's.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 251,
@@ -18000,7 +17921,7 @@
 "source": "site",
 "plans": [
 {
-"name": "Single room",
+"name": "Room",
 "beds": 0,
 "baths": "Shared",
 "price": "$685 / person",
@@ -18012,7 +17933,7 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$685 per unit per month (furnished, max occupancy 1)",
+"note": "$685 per unit / month · up to 1 person · Furnished · Tenant pays TV, internet",
 "page": "https://www.arpm.com/property/512-e-college-ave/"
 },
 {
@@ -18028,23 +17949,24 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,115 per unit per month (furnished, max occupancy 1)",
+"note": "$1,115 per unit / month · up to 1 person · Furnished · Tenant pays electric (heat), TV, internet",
 "page": "https://www.arpm.com/property/512-e-college-ave/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,220 / person",
+"price": "$610 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1220,
-"was": null
+"n": 2,
+"pp": 610,
+"was": null,
+"unit": 1220
 }
 ],
 "lease": "2027-2028",
-"note": "$1,220 per unit per month (furnished, max occupancy 2)",
+"note": "$1,220 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
 "page": "https://www.arpm.com/property/512-e-college-ave/"
 }
 ],
@@ -18114,13 +18036,17 @@
 "page": "https://www.arpm.com/property/512-e-college-ave/"
 }
 ],
-"ppm": 685,
+"ppm": 610,
 "est": false,
-"price": "$685–$1,220 per person / mo (2027-2028)",
+"price": "$610–$1,115 per person / mo (2027-2028)",
 "beds": [
 0,
 1
-]
+],
+"note": "Across the street from east campus.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 252,
@@ -18133,35 +18059,37 @@
 "source": "site",
 "plans": [
 {
-"name": "1 BR (Furnished, max 2)",
+"name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,240 / person",
+"price": "$620 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1240,
-"was": null
+"n": 2,
+"pp": 620,
+"was": null,
+"unit": 1240
 }
 ],
 "lease": "2027-2028",
-"note": "$1,240 per unit per month (furnished, max occupancy 2)",
+"note": "$1,240 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/dale-apartments/"
 },
 {
-"name": "1 BR (Furnished, max 2)",
+"name": "1 BR Deluxe",
 "beds": 1,
 "baths": "1",
-"price": "$1,345 / person",
+"price": "$673 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1345,
-"was": null
+"n": 2,
+"pp": 673,
+"was": null,
+"unit": 1345
 }
 ],
 "lease": "2027-2028",
-"note": "$1,345 per unit per month (furnished, max occupancy 2)",
+"note": "$1,345 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/dale-apartments/"
 }
 ],
@@ -18171,13 +18099,16 @@
 "page": "https://www.arpm.com/property/dale-apartments/"
 }
 ],
-"ppm": 1240,
+"ppm": 620,
 "est": false,
-"price": "$1,240–$1,345 per person / mo (2027-2028)",
+"price": "$620–$673 per person / mo (2027-2028)",
 "beds": [
 1,
 1
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 253,
@@ -18202,7 +18133,7 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,135 per unit per month (furnished, max occupancy 1)",
+"note": "$1,135 per unit / month · up to 1 person · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/garden-apartments/"
 },
@@ -18210,16 +18141,17 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,450 / person",
+"price": "$725 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1450,
-"was": null
+"n": 2,
+"pp": 725,
+"was": null,
+"unit": 1450
 }
 ],
 "lease": "2027-2028",
-"note": "$1,450 per unit per month (furnished, max occupancy 2)",
+"note": "$1,450 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/garden-apartments/"
 }
 ],
@@ -18229,13 +18161,16 @@
 "page": "https://www.arpm.com/property/garden-apartments/"
 }
 ],
-"ppm": 1450,
+"ppm": 725,
 "est": false,
-"price": "$1,450 per person / mo (2027-2028)",
+"price": "$725–$1,135 per person / mo (2027-2028)",
 "beds": [
 0,
 1
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 254,
@@ -18260,23 +18195,24 @@
 }
 ],
 "lease": "2027-2028",
-"note": "$1,210-$1260 per unit per month (furnished, max occupancy 1)",
+"note": "$1,210–$1,260 per unit / month depending on the unit · up to 1 person · Furnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/rapid-transit-apts/"
 },
 {
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,360 / person",
+"price": "$680 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1360,
-"was": null
+"n": 2,
+"pp": 680,
+"was": null,
+"unit": 1360
 }
 ],
 "lease": "2027-2028",
-"note": "$1,360-$1,450 per unit per month (furnished, max occupancy 2)",
+"note": "$1,360–$1,450 per unit / month depending on the unit · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/rapid-transit-apts/"
 }
 ],
@@ -18326,13 +18262,16 @@
 "page": "https://www.arpm.com/property/rapid-transit-apts/"
 }
 ],
-"ppm": 1210,
+"ppm": 680,
 "est": false,
-"price": "$1,210–$1,360 per person / mo (2027-2028)",
+"price": "$680–$1,210 per person / mo (2027-2028)",
 "beds": [
 0,
 1
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 255,
@@ -18353,11 +18292,12 @@
 {
 "n": 3,
 "pp": 1545,
-"was": null
+"was": null,
+"unit": 4635
 }
 ],
 "lease": "2027-2028",
-"note": "$4,635 per unit per month (furnished, max occupancy 3)",
+"note": "$4,635 per unit / month · up to 3 people · Unfurnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/110-12-s-fraser-st/"
 }
 ],
@@ -18413,7 +18353,11 @@
 "beds": [
 3,
 3
-]
+],
+"note": "2 blocks from Atherton St on W Calder Way.",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 256,
@@ -18429,16 +18373,17 @@
 "name": "1 BR",
 "beds": 1,
 "baths": "1",
-"price": "$1,575 / person",
+"price": "$788 / person",
 "rates": [
 {
-"n": 1,
-"pp": 1575,
-"was": null
+"n": 2,
+"pp": 788,
+"was": null,
+"unit": 1575
 }
 ],
 "lease": "2027-2028",
-"note": "$1,575 per unit per month (furnished, max occupancy 2)",
+"note": "$1,575 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/124-w-college-ave/"
 },
@@ -18446,16 +18391,17 @@
 "name": "4 BR",
 "beds": 4,
 "baths": "1",
-"price": "$1,050 / person",
+"price": "$700 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1050,
-"was": null
+"n": 6,
+"pp": 700,
+"was": null,
+"unit": 4200
 }
 ],
 "lease": "2027-2028",
-"note": "$4,200 per unit per month (furnished, max occupancy 6)",
+"note": "$4,200 per unit / month · up to 6 people · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/124-w-college-ave/"
 }
@@ -18466,13 +18412,17 @@
 "page": "https://www.arpm.com/property/124-w-college-ave/"
 }
 ],
-"ppm": 1050,
+"ppm": 700,
 "est": false,
-"price": "$1,050–$1,575 per person / mo (2027-2028)",
+"price": "$700–$788 per person / mo (2027-2028)",
 "beds": [
 1,
 4
-]
+],
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 257,
@@ -18493,27 +18443,29 @@
 {
 "n": 3,
 "pp": 1545,
-"was": null
+"was": null,
+"unit": 4635
 }
 ],
 "lease": "2027-2028",
-"note": "$4,635 per unit per month (furnished, max occupancy 3)",
+"note": "$4,635 per unit / month · up to 3 people · Furnished · Tenant pays electric, TV, internet",
 "page": "https://www.arpm.com/property/200-west/"
 },
 {
 "name": "4 BR",
 "beds": 4,
 "baths": "1",
-"price": "$1,250 / person",
+"price": "$833 / person",
 "rates": [
 {
-"n": 4,
-"pp": 1250,
-"was": null
+"n": 6,
+"pp": 833,
+"was": null,
+"unit": 5000
 }
 ],
 "lease": "2027-2028",
-"note": "$5,000 - $6,160 per unit per month (furnished, max occupancy 4)",
+"note": "$5,000–$6,160 per unit / month depending on the unit · up to 6 people · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/200-west/"
 },
@@ -18526,11 +18478,12 @@
 {
 "n": 6,
 "pp": 1200,
-"was": null
+"was": null,
+"unit": 7200
 }
 ],
 "lease": "2027-2028",
-"note": "$7,200 per unit per month (furnished, max occupancy 6)",
+"note": "$7,200 per unit / month · up to 6 people · Furnished · Tenant pays electric, TV, internet",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/200-west/"
 }
@@ -18581,13 +18534,16 @@
 "page": "https://www.arpm.com/property/200-west/"
 }
 ],
-"ppm": 1545,
+"ppm": 833,
 "est": false,
-"price": "$1,545 per person / mo (2027-2028)",
+"price": "$833–$1,545 per person / mo (2027-2028)",
 "beds": [
 3,
 6
-]
+],
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 },
 {
 "id": 258,
@@ -19434,36 +19390,44 @@
 5,
 5
 ],
-"price": "$1,029 per person / mo (2027-2028)",
-"ppm": 1029,
+"price": "$858 per person / mo (2027-2028)",
+"ppm": 858,
 "est": false,
 "lat": 40.7878422,
 "lng": -77.8706938,
 "source": "site",
 "site": "https://www.arpm.com/property/clearwater/",
-"checked": "Nov 26, 2026",
-"note": "Whole house, 5 bed / 2.5 bath, unfurnished, $5,145/mo total (up to 8 people). Tenants pay electric, oil heat, TV, internet and water; parking extra. 12-month lease from August. Managed by ARPM.",
+"checked": "Dec 1, 2026",
 "plans": [
 {
-"name": "5 BR house",
+"name": "5 BR",
 "beds": 5,
 "baths": "2.5",
-"price": "$1,029 / person",
+"price": "$858 / person",
 "rates": [
 {
-"n": 5,
-"pp": 1029,
-"was": null
+"n": 6,
+"pp": 858,
+"was": null,
+"unit": 5145
 }
 ],
 "lease": "2027-2028",
-"note": "$5,145 per unit per month (unfurnished, max occupancy 8)",
-"page": "https://www.arpm.com/property/clearwater/",
-"status": "Fully rented"
+"note": "$5,145 per unit / month · up to 6 people · Unfurnished · Tenant pays electric, oil (heat), gas, TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/clearwater/"
 }
 ],
+"lease": "12-month",
 "tag": "Fully leased for 2027–28",
-"lease": "12-month"
+"manager": "ARPM",
+"srcName": "ARPM's 2027–28 rate sheet",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/09/IMG_9928.jpg",
+"page": "https://www.arpm.com/property/clearwater/"
+}
+]
 },
 {
 "id": 266,
@@ -19474,36 +19438,48 @@
 7,
 7
 ],
-"price": "$1,000 per person / mo (2027-2028)",
-"ppm": 1000,
+"price": "$700 per person / mo (2027-2028)",
+"ppm": 700,
 "est": false,
 "lat": 40.7875438,
 "lng": -77.8710791,
 "source": "site",
 "site": "https://www.arpm.com/property/conway/",
-"checked": "Nov 26, 2026",
-"note": "Whole house, 7 bed / 2 bath, unfurnished, $7,000/mo total (up to 10 people). Washer/dryer and 7 parking spaces included; tenants pay electric, oil heat, TV and internet. 12-month lease from August. Managed by ARPM.",
+"checked": "Dec 1, 2026",
 "plans": [
 {
-"name": "7 BR house",
+"name": "7 BR",
 "beds": 7,
-"baths": "2",
-"price": "$1,000 / person",
+"baths": "3",
+"price": "$700 / person",
 "rates": [
 {
-"n": 7,
-"pp": 1000,
-"was": null
+"n": 10,
+"pp": 700,
+"was": null,
+"unit": 7000
 }
 ],
 "lease": "2027-2028",
-"note": "$7,000 per unit per month (unfurnished, max occupancy 10)",
-"page": "https://www.arpm.com/property/conway/",
-"status": "Fully rented"
+"note": "$7,000 per unit / month · up to 10 people · Unfurnished · Tenant pays electric, gas (heat), TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/conway/"
 }
 ],
+"lease": "12-month",
 "tag": "Fully leased for 2027–28",
-"lease": "12-month"
+"manager": "ARPM",
+"srcName": "ARPM's 2027–28 rate sheet",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/09/conway-exterior.png",
+"page": "https://www.arpm.com/property/conway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/09/conway-back-exterior.png",
+"page": "https://www.arpm.com/property/conway/"
+}
+]
 },
 {
 "id": 267,
@@ -19521,11 +19497,10 @@
 "lng": -77.8537919,
 "source": "site",
 "site": "https://www.arpm.com/property/the-keys/",
-"checked": "Nov 26, 2026",
-"note": "Whole house, 5 bed / 2 bath, unfurnished, $3,800/mo total (up to 5 people). Duplex (5 bed per side). Gas heat included; tenants pay electric, TV and internet; parking extra. 12-month lease from August. Managed by ARPM.",
+"checked": "Dec 1, 2026",
 "plans": [
 {
-"name": "5 BR house",
+"name": "5 BR",
 "beds": 5,
 "baths": "2",
 "price": "$760 / person",
@@ -19533,15 +19508,26 @@
 {
 "n": 5,
 "pp": 760,
-"was": null
+"was": null,
+"unit": 3800
 }
 ],
 "lease": "2027-2028",
-"note": "$3,800 per unit per month (unfurnished, max occupancy 5)",
+"note": "$3,800 per unit / month · up to 5 people · Unfurnished · Tenant pays electric (heat), TV, internet",
+"status": "Fully rented",
 "page": "https://www.arpm.com/property/the-keys/"
 }
 ],
-"lease": "12-month"
+"lease": "12-month",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"srcName": "ARPM's 2027–28 rate sheet",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/09/The-keys-exterior.png",
+"page": "https://www.arpm.com/property/the-keys/"
+}
+]
 },
 {
 "id": 268,
@@ -20041,5 +20027,723 @@
 "manager": "The Apartment Store",
 "checked": "2026-11-27",
 "note": "The Apartment Store says it \"provides a peaceful experience for graduates and professionals\", but undergrads aren't excluded. Water/sewer $35/month per person; residents also pay electric, cable and Wi-Fi. Parking, trash, landscaping and snow removal included. Application fee $55."
+},
+{
+"id": 271,
+"name": "Logan Vibe",
+"address": "120-122 Logan Ave",
+"type": "apartment",
+"lat": 40.787452,
+"lng": -77.851902,
+"site": "https://www.arpm.com/property/120-122-logan-ave/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/00-LoganVibe03-1-scaled.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/IMG_6756-19661701b1fb040cace9dd3d7f8069b9-scaled.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-17.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-3.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-18.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-15.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-1.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-11.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-10.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-16.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-7.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-12.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-6.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-9.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-2.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-14.jpg",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+}
+],
+"plans": [
+{
+"name": "1 BR",
+"beds": 1,
+"baths": "1",
+"price": "$600 / person",
+"rates": [
+{
+"n": 2,
+"pp": 600,
+"was": null,
+"unit": 1200
+}
+],
+"lease": "2027-2028",
+"note": "$1,200 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, (H), TV",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"name": "2 BR",
+"beds": 2,
+"baths": "1",
+"price": "$875 / person",
+"rates": [
+{
+"n": 2,
+"pp": 875,
+"was": null,
+"unit": 1750
+}
+],
+"lease": "2027-2028",
+"note": "$1,750–$1,900 per unit / month depending on the unit · up to 2 people · Unfurnished · Tenant pays electric, (H), TV",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+}
+],
+"ppm": 600,
+"est": false,
+"price": "$600–$875 per person / mo (2027-2028)",
+"beds": [
+1,
+2
+],
+"note": "1-2 parking spaces included depending on unit.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 272,
+"name": "124 S. Barnard St",
+"address": "124 S. Barnard St",
+"type": "townhouse",
+"lat": 40.7902057,
+"lng": -77.865853,
+"site": "https://www.arpm.com/",
+"source": "site",
+"plans": [
+{
+"name": "5 BR",
+"beds": 5,
+"baths": "1",
+"price": "$1,288 / person",
+"rates": [
+{
+"n": 4,
+"pp": 1288,
+"was": null,
+"unit": 5150
+}
+],
+"lease": "2027-2028",
+"note": "$5,150 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet, gas (heat), water, sewer",
+"status": "Fully rented",
+"page": "https://www.arpm.com/"
+}
+],
+"ppm": 1288,
+"est": false,
+"price": "$1,288 per person / mo (2027-2028)",
+"beds": [
+5,
+5
+],
+"note": "2 parking spaces included with rent.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 273,
+"name": "136 Keller St",
+"address": "136 Keller St",
+"type": "townhouse",
+"lat": 40.800028,
+"lng": -77.851905,
+"site": "https://www.arpm.com/property/136-keller-st/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2014/02/136-Keller-Street_EXT_16x9-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_4997-e8245cd2a45e69de1be82037c6e10bee-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_4998-8fb770df825dc024b0a2f7481a0f894d-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_5004-0052fd83e6974c68a798c6196a4b6a6c-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_5003-7b016ead745b84a91d1f6cbc8d9095d8-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_5001-c1f9e9fdcc9808c7315eec767cba3252-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_5002-440ec20dafd6b49e16818ca5b22573a4-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/IMG_4999-912e14cd079b5586a583536c70974ae6-scaled.jpg",
+"page": "https://www.arpm.com/property/136-keller-st/"
+}
+],
+"plans": [
+{
+"name": "3 BR",
+"beds": 3,
+"baths": "1",
+"price": "$507 / person",
+"rates": [
+{
+"n": 3,
+"pp": 507,
+"was": null,
+"unit": 1520
+}
+],
+"lease": "2027-2028",
+"note": "$1,520 per unit / month · up to 3 people · Unfurnished · Tenant pays all utilities",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/136-keller-st/"
+}
+],
+"ppm": 507,
+"est": false,
+"price": "$507 per person / mo (2027-2028)",
+"beds": [
+3,
+3
+],
+"note": "2 blocks from campus on E Beaver Ave.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 274,
+"name": "213 E. Park Ave",
+"address": "213 E. Park Ave",
+"type": "apartment",
+"lat": 40.802215,
+"lng": -77.86811,
+"site": "https://www.arpm.com/property/213-e-park-avenue/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/213-E-Park-Ave-Exterior-Updated.png",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Entryway.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Great-Room-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Great-Room-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Bedroom-1-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Bedroom-1-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/213-EPark-Ave_1st-Floor_Bedroom-2-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/213-EPark-Ave_1st-Floor_Bedroom-2-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/213-EPark-Ave_1st-Floor_Bedroom-2-3.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/213-EPark-Ave_1st-Floor_Bathroom-2-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/213-EPark-Ave_1st-Floor_Bathroom-2-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Bathroom-1-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_1st-Floor_Bathroom-1-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Entryway.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Living-Room.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Kitchen-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+}
+],
+"plans": [
+{
+"name": "(1st Fl) 2 BR",
+"beds": 2,
+"baths": "2",
+"price": "$790 / person",
+"rates": [
+{
+"n": 3,
+"pp": 790,
+"was": null,
+"unit": 2370
+}
+],
+"lease": "2027-2028",
+"note": "$2,370 per unit / month · up to 3 people · Unfurnished · Tenant pays electric (heat), TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"name": "(2nd Fl) 2 BR",
+"beds": 2,
+"baths": "1",
+"price": "$773 / person",
+"rates": [
+{
+"n": 3,
+"pp": 773,
+"was": null,
+"unit": 2320
+}
+],
+"lease": "2027-2028",
+"note": "$2,320 per unit / month · up to 3 people · Unfurnished · Tenant pays electric (heat), TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+}
+],
+"ppm": 773,
+"est": false,
+"price": "$773–$790 per person / mo (2027-2028)",
+"beds": [
+2,
+2
+],
+"note": "Across the street from North Campus near the Arboretum.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 275,
+"name": "321 S. Atherton St",
+"address": "321 S. Atherton St",
+"type": "townhouse",
+"lat": 40.789276,
+"lng": -77.861418,
+"site": "https://www.arpm.com/property/321-s-atherton-st/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/321-SAtherton-St_EXT_16x9.png",
+"page": "https://www.arpm.com/property/321-s-atherton-st/"
+}
+],
+"plans": [
+{
+"name": "6 BR",
+"beds": 6,
+"baths": "2",
+"price": "$563 / person",
+"rates": [
+{
+"n": 8,
+"pp": 563,
+"was": null,
+"unit": 4500
+}
+],
+"lease": "2027-2028",
+"note": "$4,500 per unit / month · up to 8 people · Unfurnished · Tenant pays electric, TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/321-s-atherton-st/"
+}
+],
+"ppm": 563,
+"est": false,
+"price": "$563 per person / mo (2027-2028)",
+"beds": [
+6,
+6
+],
+"note": "2.5 blocks from campus between W Foster Ave and W Nittany Ave.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 276,
+"name": "321 W. Nittany Ave",
+"address": "321 W. Nittany Ave",
+"type": "townhouse",
+"lat": 40.789271,
+"lng": -77.860723,
+"site": "https://www.arpm.com/property/321-w-nittany-ave/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2014/09/321-WNittany-Ave_EXT_16x9-scaled.jpg",
+"page": "https://www.arpm.com/property/321-w-nittany-ave/"
+}
+],
+"plans": [
+{
+"name": "4 BR",
+"beds": 4,
+"baths": "1",
+"price": "$746 / person",
+"rates": [
+{
+"n": 4,
+"pp": 746,
+"was": null,
+"unit": 2985
+}
+],
+"lease": "2027-2028",
+"note": "$2,985 per unit / month · up to 4 people · Unfurnished · Tenant pays TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/321-w-nittany-ave/"
+}
+],
+"ppm": 746,
+"est": false,
+"price": "$746 per person / mo (2027-2028)",
+"beds": [
+4,
+4
+],
+"note": "3 blocks from campus just East of Atherton St.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 277,
+"name": "327 S. Atherton St",
+"address": "327 S. Atherton St",
+"type": "townhouse",
+"lat": 40.789166,
+"lng": -77.861287,
+"site": "https://www.arpm.com/property/327-s-atherton-st/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/327-SAtherton-St_EXT_16x9.png",
+"page": "https://www.arpm.com/property/327-s-atherton-st/"
+}
+],
+"plans": [
+{
+"name": "6 BR",
+"beds": 6,
+"baths": "2",
+"price": "$563 / person",
+"rates": [
+{
+"n": 8,
+"pp": 563,
+"was": null,
+"unit": 4500
+}
+],
+"lease": "2027-2028",
+"note": "$4,500 per unit / month · up to 8 people · Unfurnished · Tenant pays electric, oil, TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/327-s-atherton-st/"
+}
+],
+"ppm": 563,
+"est": false,
+"price": "$563 per person / mo (2027-2028)",
+"beds": [
+6,
+6
+],
+"note": "2.5 blocks from campus between W Foster Ave and W Nittany Ave.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 278,
+"name": "333 S. Atherton St",
+"address": "333 S. Atherton St",
+"type": "townhouse",
+"lat": 40.789039,
+"lng": -77.861119,
+"site": "https://www.arpm.com/property/333-s-atherton-st/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/333-SAtherton-St_EXT_16x9.png",
+"page": "https://www.arpm.com/property/333-s-atherton-st/"
+}
+],
+"plans": [
+{
+"name": "6 BR",
+"beds": 6,
+"baths": "2",
+"price": "$563 / person",
+"rates": [
+{
+"n": 8,
+"pp": 563,
+"was": null,
+"unit": 4500
+}
+],
+"lease": "2027-2028",
+"note": "$4,500 per unit / month · up to 8 people · Unfurnished · Tenant pays electric, TV, internet",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/333-s-atherton-st/"
+}
+],
+"ppm": 563,
+"est": false,
+"price": "$563 per person / mo (2027-2028)",
+"beds": [
+6,
+6
+],
+"note": "2.5 blocks from campus between W Foster Ave and W Nittany Ave.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 279,
+"name": "628-630 E. Prospect Ave",
+"address": "628-630 E. Prospect Ave",
+"type": "townhouse",
+"lat": 40.798251,
+"lng": -77.848763,
+"site": "https://www.arpm.com/property/628-630-e-prospect-ave/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-EXT-1-061120-150x150.jpeg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-LR-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-LR-2-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-KIT-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-BATH-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-BATH-2-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-BSMT-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/630-E-Prospect-Ave-BSMT-2-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+}
+],
+"plans": [
+{
+"name": "3 BR",
+"beds": 3,
+"baths": "2.5",
+"price": "$1,033 / person",
+"rates": [
+{
+"n": 3,
+"pp": 1033,
+"was": null,
+"unit": 3100
+}
+],
+"lease": "2027-2028",
+"note": "$3,100 per unit / month · up to 3 people · Unfurnished · Tenant pays electric, oil, TV, internet, water, sewer",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/628-630-e-prospect-ave/"
+}
+],
+"ppm": 1033,
+"est": false,
+"price": "$1,033 per person / mo (2027-2028)",
+"beds": [
+3,
+3
+],
+"note": "5 blocks from East campus. One-car garage and driveway parking included.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
+},
+{
+"id": 280,
+"name": "633-635 E. Hamilton Ave",
+"address": "633-635 E. Hamilton Ave",
+"type": "townhouse",
+"lat": 40.798087,
+"lng": -77.848144,
+"site": "https://www.arpm.com/property/633-635-e-hamilton-ave/",
+"source": "site",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2014/01/633-635-EHamilton-Ave_EXT-1_16x9-scaled.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/633-635-EHamilton-Ave_EXT-2_16x9-scaled.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/633-E-Hamilton-Ave-LR-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/633-E-Hamilton-Ave-KIT-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/633-E-Hamilton-Ave-LR-2-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/633-E-Hamilton-Ave-BSMT-2-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/630-E-Hamilton-Ave-BSMT-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/633-E-Hamilton-Ave-BATH-2-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/633-E-Hamilton-Ave-BATH-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+}
+],
+"plans": [
+{
+"name": "3 BR",
+"beds": 3,
+"baths": "2.5",
+"price": "$1,033 / person",
+"rates": [
+{
+"n": 3,
+"pp": 1033,
+"was": null,
+"unit": 3100
+}
+],
+"lease": "2027-2028",
+"note": "$3,100 per unit / month · up to 3 people · Unfurnished · Tenant pays electric, oil, TV, internet, water, sewer",
+"status": "Fully rented",
+"page": "https://www.arpm.com/property/633-635-e-hamilton-ave/"
+}
+],
+"ppm": 1033,
+"est": false,
+"price": "$1,033 per person / mo (2027-2028)",
+"beds": [
+3,
+3
+],
+"note": "6 blocks back from East campus. One-car garage and driveway parking included.",
+"tag": "Fully leased for 2027–28",
+"manager": "ARPM",
+"checked": "Dec 1, 2026",
+"srcName": "ARPM's 2027–28 rate sheet"
 }
 ]

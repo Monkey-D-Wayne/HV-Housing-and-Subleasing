@@ -108,3 +108,12 @@ main.homemain{display:block}
 .toc a{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--tag);border-radius:999px;padding:5px 11px}
 .toc a:hover{background:var(--accent-soft);color:var(--accent)}
 @media (max-width:560px){.doc{padding-top:36px;font-size:15px}}
+/* about page */
+.aboutlist{list-style:none;padding:0!important;display:grid;gap:12px}
+.aboutlist li{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.aboutlist b{display:block;margin-bottom:2px}
+.aboutcta{margin-top:44px;padding:24px;border-radius:16px;background:var(--accent-soft)}
+.aboutcta h2{margin-top:0}
+.aboutcta .btn{margin-top:4px}
+.homeabout{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.homeabout a{color:var(--accent);font-weight:600}
