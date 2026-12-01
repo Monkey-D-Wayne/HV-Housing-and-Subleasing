@@ -31,6 +31,18 @@ header{position:sticky;top:0;z-index:1000;background:var(--surface);border-botto
 .search label{display:flex;flex-direction:column;padding:6px 16px;border-right:1px solid var(--line);min-width:0;flex:1}
 .search label.grow{flex:1.4}
 .search label:last-of-type{border-right:none}
+/* search box with its own clear button */
+.search .sfield{display:flex;flex-direction:column;padding:6px 16px;border-right:1px solid var(--line);min-width:0;flex:1.4}
+.search .sfield>label{padding:0;border:none;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.qbox{display:flex;align-items:center;gap:6px;min-width:0}
+.search .qbox input{flex:1;min-width:0}
+.search input[type=search]::-webkit-search-cancel-button,.search input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.qclear{flex:none;display:grid;place-items:center;width:22px;height:22px;margin:-2px -4px -2px 0;border:none;border-radius:50%;background:var(--line);color:var(--ink);padding:0}
+.qclear:hover{background:var(--muted);color:var(--bg)}
+.qclear[hidden]{display:none}
+.meta .mgr{font-size:13px}
+.linkbtn{background:none;border:none;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;font-size:inherit}
+.empty b{color:var(--ink)}
 .search label>span:first-child{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .search select,.search input{border:none;background:transparent;padding:0;outline:none;min-width:0;width:100%}
 .search input[type=range]{accent-color:var(--accent)}
@@ -120,6 +132,9 @@ dialog::backdrop{background:rgba(10,16,28,.55)}
   .search{flex-basis:100%;border-radius:16px;flex-wrap:wrap}
   .search label{padding:6px 12px;flex:1 1 40%}
   .search label.grow{flex-basis:100%;border-right:none;border-bottom:1px solid var(--line)}
+  .search .sfield{flex-basis:100%;padding:6px 12px;border-right:none;border-bottom:1px solid var(--line)}
+  .search .qbox input{font-size:16px}  /* 16px stops iPhones zooming in when you tap the box */
+  .qclear{width:28px;height:28px}
   .dlg .body{padding:16px}
   .dlg h2{font-size:23px}
 }

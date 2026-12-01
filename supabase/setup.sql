@@ -584,6 +584,40 @@ create policy "own searches: delete" on public.saved_searches for delete to auth
 revoke all on public.saved_searches from anon;
 grant select, insert, update, delete on public.saved_searches to authenticated;
 
+-- Search words: the same rules as search.js (the search box on the Penn State and Sublets pages).
+-- Lowercase, no accents, no apostrophes, & is "and", anything else that isn't a letter or digit splits words.
+create or replace function public.search_norm(t text) returns text
+language sql immutable as $$
+  select btrim(regexp_replace(replace(regexp_replace(
+           translate(lower(coalesce(t, '')), 'áàâäãåāéèêëēíìîïīóòôöõøōúùûüūñçýÿ', 'aaaaaaaeeeeeiiiiioooooooouuuuuncyy'),
+           '[''’‘`]', '', 'g'), '&', ' and '), '[^a-z0-9]+', ' ', 'g'))
+$$;
+-- Does the text match what was typed? Every typed word must start a word of the text (or its short/long street
+-- form, "ave" = "avenue"), or be a plural of one (-s, -es), or (4+ letters) run across words ("cospace" = "co.space").
+-- Filler words are skipped unless that's all there is. A single letter followed by more words must be a whole word.
+create or replace function public.search_match(t text, q text) returns boolean
+language sql immutable as $$
+  with syn(a, b) as (values ('ave','avenue'),('st','street'),('dr','drive'),('rd','road'),('blvd','boulevard'),('ln','lane'),
+         ('pkwy','parkway'),('ct','court'),('pl','place'),('ter','terrace'),('cir','circle'),('hwy','highway'),('sq','square'),
+         ('mt','mount'),('n','north'),('s','south'),('e','east'),('w','west'),('apt','apartment'),('apts','apartments'),
+         ('bldg','building'),('townhouse','townhome'),('townhouses','townhomes'),('psu','penn')),
+  w as (select x, i from unnest(string_to_array(nullif(public.search_norm(t), ''), ' ')) with ordinality u(x, i)),
+  h as (select x from w union select syn.b from w join syn on syn.a = w.x union select syn.a from w join syn on syn.b = w.x),
+  sp as (select string_agg(w2.x, '' order by w2.i) s from w w1 join w w2 on w2.i >= w1.i group by w1.i),
+  qt as (select x, i from unnest(string_to_array(nullif(public.search_norm(q), ''), ' ')) with ordinality u(x, i)),
+  stop(x) as (values ('the'),('a'),('an'),('at'),('on'),('of'),('in'),('and'),('near'),('by')),
+  k as (select x, i from qt where x not in (select x from stop)
+        union all select x, i from qt where not exists (select 1 from qt where x not in (select x from stop))),
+  kn as (select x, row_number() over (order by i) n, count(*) over () c from k)
+  select coalesce(bool_and(
+           case when length(kn.x) = 1 and kn.n < kn.c then exists (select 1 from h where h.x = kn.x)
+           else exists (select 1 from h where starts_with(h.x, kn.x))
+             or (length(kn.x) > 3 and right(kn.x, 1) = 's' and exists (select 1 from h where starts_with(h.x, left(kn.x, -1))))
+             or (length(kn.x) > 4 and right(kn.x, 2) = 'es' and exists (select 1 from h where starts_with(h.x, left(kn.x, -2))))
+             or (length(kn.x) >= 4 and exists (select 1 from sp where starts_with(sp.s, kn.x))) end), true)
+  from kn
+$$;
+
 -- Does a sublet match a saved search? (The Sublets page runs the same rules to show "N match right now".)
 create or replace function public.search_matches(a public.saved_searches, s public.sublets) returns boolean
 language sql immutable as $$
@@ -594,7 +628,7 @@ language sql immutable as $$
      and (a.move_in_by is null or s.start_date <= a.move_in_by)
      and (a.stay_until is null or s.end_date >= a.stay_until)
      and (not a.lease_only or s.lease_verified)
-     and (a.query is null or strpos(lower(concat_ws(' ', s.title, s.address, s.building_name)), lower(a.query)) > 0)
+     and (a.query is null or public.search_match(concat_ws(' ', s.title, s.address, s.building_name, 'State College PA'), a.query))
      -- walking minutes from Old Main (40.79647, -77.86279), about 20 minutes a mile, like the Sublets page shows
      and (a.max_walk_min is null or 20 * 3958.8 * 2 * asin(sqrt(
             power(sin(radians(s.lat - 40.79647) / 2), 2)

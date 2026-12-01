@@ -58,28 +58,64 @@ function ptag(l){const p=(l.photos||[])[0];return p?`<div class="ptag"><span>Pho
 let ALL=[],byId={},rows=[];
 const state={type:"all",q:"",maxp:2000,beds:0,sort:"dist",sel:null,year:"2027-28"};
 try{const t=localStorage.getItem("rhedr-type")||localStorage.getItem("hvh-type");if(t&&TYPES.some(x=>x.k===t))state.type=t}catch(e){}
-function filtered(){
-  const q=state.q.trim().toLowerCase();
-  return ALL.filter(l=>inTab(l,state.type)
-    &&(state.year==="2027-28"||l.Y[state.year])
-    &&(!q||(l.name+" "+l.address).toLowerCase().includes(q))
+/* search: places only (name, street, landlord, type), see search.js */
+const S=window.RhedrSearch;
+const TWORDS={complex:"student complex",apartment:"apartment",townhouse:"townhouse",room:"room",dorm:"penn state dorm residence hall campus"};
+const SKIPHOST=new Set(["apartments","appfolio","google","facebook","instagram","wixsite","squarespace","rentcafe","entrata","psu"]);
+function landlordHost(u){const h=host(u).split(".");return h.length>1&&!SKIPHOST.has(h[h.length-2])?h[h.length-2]:""}
+function indexPlace(l){l.sx=S.index([l.name,l.address,l.manager,TWORDS[l.type],l.grad?"grad graduate professional":"",landlordHost(l.site),"State College PA"].join(" "))}
+let QM=null;
+const qOk=l=>!QM||QM(l.sx);
+const priceOk=l=>(state.year==="2027-28"||l.Y[state.year])
     &&(state.maxp>=2000||(l.ppm!=null&&l.ppm<=state.maxp))
-    &&(state.beds===0||(state.beds===4?l.beds[1]>=4:(state.beds===1?l.beds[0]<=1:l.beds[0]<=state.beds&&l.beds[1]>=state.beds))))
+    &&(state.beds===0||(state.beds===4?l.beds[1]>=4:(state.beds===1?l.beds[0]<=1:l.beds[0]<=state.beds&&l.beds[1]>=state.beds)));
+const filtersOn=()=>state.year!=="2027-28"||state.maxp<2000||state.beds!==0;
+function filtered(type=state.type){
+  return ALL.filter(l=>inTab(l,type)&&qOk(l)&&priceOk(l))
    .sort((a,b)=>state.sort==="price"?(a.ppm??9e9)-(b.ppm??9e9):state.sort==="name"?a.name.localeCompare(b.name):a.mi-b.mi);
 }
 function renderTabs(){
-  $("#tabs").innerHTML=TYPES.map(t=>{const n=ALL.filter(l=>inTab(l,t.k)).length;if(!n&&t.k!=="all")return "";return `<button class="tab" role="tab" aria-selected="${state.type===t.k}" data-k="${t.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.ico}</svg>${t.label}<span class="n">${n}</span></button>`}).join("")+`<span class="tabsep" aria-hidden="true"></span><a class="tab sublets" href="sublets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Sublets<span class="n">Students</span></a>`;
+  const sc=$("#tabs").scrollLeft;
+  $("#tabs").innerHTML=TYPES.map(t=>{const n=ALL.filter(l=>inTab(l,t.k)).length;if(!n&&t.k!=="all")return "";return `<button class="tab" role="tab" aria-selected="${state.type===t.k}" data-k="${t.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.ico}</svg>${t.label}<span class="n">${n}</span></button>`}).join("")+`<span class="tabsep" aria-hidden="true"></span><a class="tab sublets" id="sublink" href="sublets${state.q.trim()?"?q="+encodeURIComponent(state.q.trim()):""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Sublets<span class="n">Students</span></a>`;
+  $("#tabs").scrollLeft=sc;tabCounts();
+}
+/* "1 apartment", "1 student complex", "1 place for grad students & professionals" */
+const one=t=>t.replace(/complexes$/,"complex").replace(/^(places|apartments|townhouses|dorms|rooms)\b/,m=>m.slice(0,-1));
+/* tab numbers count only places that match the search */
+function tabCounts(){document.querySelectorAll("#tabs .tab[data-k]").forEach(b=>{b.querySelector(".n").textContent=ALL.filter(l=>inTab(l,b.dataset.k)&&qOk(l)).length})}
+function setQuery(v){
+  state.q=v;QM=S.compile(v);const q=v.trim();
+  $("#qclear").hidden=!v;
+  try{const u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(_){}
+  const sl=$("#sublink");if(sl)sl.href="sublets"+(q?"?q="+encodeURIComponent(q):"");
+  tabCounts();
+}
+function resetFilters(){
+  state.maxp=2000;$("#maxp").value=2000;$("#maxpv").textContent="Any";state.beds=0;$("#beds").value="0";
+  if(state.year!=="2027-28"){state.year="2027-28";$("#year").value=state.year;ALL.forEach(l=>useYear(l,state.year))}
+}
+const tabName=k=>k==="all"?"All places":TYPES.find(t=>t.k===k).label;
+function emptyHtml(){
+  const q=state.q.trim();
+  if(!QM)return `<div class="empty">Nothing matches those filters. Try a higher price, another bedroom count or a different school year. <button class="linkbtn" data-act="reset">Reset filters</button></div>`;
+  const qs=`<b>“${esc(q)}”</b>`;
+  // matches in another tab
+  for(const k of ["all","grad",...TYPES.map(t=>t.k)]){if(k===state.type)continue;const n=filtered(k).length;
+    if(n)return `<div class="empty">No ${state.type==="all"?"places":esc(tabName(state.type).toLowerCase())} match ${qs}. <button class="linkbtn" data-act="tab" data-k="${k}">See ${n} in ${esc(tabName(k))}</button></div>`}
+  // matches hidden by price, bedrooms or school year
+  if(filtersOn()&&ALL.some(qOk))return `<div class="empty">Places match ${qs}, but your price, bedroom or school year filters hide them. <button class="linkbtn" data-act="reset">Reset filters</button></div>`;
+  return `<div class="empty">No places match ${qs}. Try a building name, a landlord like ARPM, or a street like College Ave. <button class="linkbtn" data-act="clear">Clear search</button></div>`;
 }
 function renderList(){
   rows=filtered();
   const tl=state.type==="all"?"places":state.type==="grad"?"places for grad students & professionals":TYPES.find(t=>t.k===state.type).label.toLowerCase();
-  $("#count").textContent=`${rows.length} ${tl} near Penn State`+(state.year==="2027-28"?"":` with ${yrTxt(state.year)} openings`);
+  $("#count").textContent=`${rows.length} ${rows.length===1?one(tl):tl} near Penn State`+(state.year==="2027-28"?"":` with ${yrTxt(state.year)} openings`)+(QM?` matching “${state.q.trim()}”`:"");
   $("#grid").innerHTML=rows.length?rows.map(l=>`<button class="card" data-id="${l.id}" aria-label="${esc(l.name)}, ${esc(l.price)}">
     <div class="photo">${pic(l)}<span class="badge">${l.grad?"Grad & professional":TLABEL[l.type]}</span>${ptag(l)}${(l.photos||[]).length>1?`<span class="count">1 / ${l.photos.length}</span>`:""}</div>
     <div class="meta"><div class="t"><b>${esc(l.name)}</b><em>${distTxt(l)}</em></div>
-    <div class="s">${esc(l.address)} · ${bedsTxt(l)}</div>
+    <div class="s">${esc(l.address)} · ${bedsTxt(l)}</div>${l.manager?`<div class="s mgr">Managed by ${esc(l.manager)}</div>`:""}
     <div class="p"><strong>${priceTxt(l)}</strong>${l.ppm==null?"":"/person"+(l.semester?" (monthly equiv.)":"")}</div>${l.ppm==null?"":PNOTE}${l.cy!==state.year?`<div class="pnote">${yrTxt(l.cy)} rates</div>`:l.yrs.length>1?`<div class="pnote">Also ${l.yrs.filter(y=>y!==l.cy).map(yrTxt).join(", ")} rates</div>`:""}${l.tag?`<div class="ltag">${esc(l.tag)}</div>`:""}${(l.plans||[]).length?`<div class="fp">${l.plans.length} floor plan${l.plans.length>1?"s":""}</div>`:""}</div></button>`).join("")
-   :`<div class="empty">Nothing matches those filters. Try a higher price, another bedroom count or a different search.</div>`;
+   :emptyHtml();
   MAP.setRows(rows);
 }
 
@@ -112,7 +148,7 @@ function open(id,yr){
   const credit=ph.length?`Photos: ${ph.map(p=>`<a href="${esc(p.page||p.url)}" target="_blank" rel="noopener">${esc(host(p.page||p.url))}</a>`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. Photos belong to the building's owner or manager.`:"No photo of this building yet. The picture is an illustration.";
   const priceSrc=l.source==="psu"?`Penn State Housing ${yrTxt(l.cy)} rates (<a href="${PSU}" target="_blank" rel="noopener">liveon.psu.edu</a>)`:l.source==="ocp"?`Penn State Off-Campus Housing (<a href="${OCP}" target="_blank" rel="noopener">livingoffcampus.psu.edu</a>)`:l.srcName&&l.site?`${esc(l.srcName)} (<a href="${esc(l.site)}" target="_blank" rel="noopener">${esc(host(l.site))}</a>)`:l.source==="site"&&l.site?`the building's website (<a href="${esc(l.site)}" target="_blank" rel="noopener">${esc(host(l.site))}</a>)`:"public listing sites";
   $("#dlgbody").innerHTML=`<div class="hero" id="hero">${pic(l,0)}${ph.length>1?`<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count" id="gcount">1 / ${ph.length}</span><button class="allph" id="allph">See all ${ph.length} photos</button>`:""}<button class="close" aria-label="Close">×</button></div>
-  <div class="body"><div><span class="kind">${TLABEL[l.type]}${l.grad?" · Grad & professional":""}</span><h2>${esc(l.name)}</h2><div class="addr">${esc(l.address)}, State College, PA · ${l.mi.toFixed(1)} mi from Old Main (${distTxt(l)})</div></div>
+  <div class="body"><div><span class="kind">${TLABEL[l.type]}${l.grad?" · Grad & professional":""}</span><h2>${esc(l.name)}</h2><div class="addr">${esc(l.address)}, State College, PA · ${l.mi.toFixed(1)} mi from Old Main (${distTxt(l)})</div>${l.manager?`<div class="addr">Managed by ${esc(l.manager)}</div>`:""}</div>
   ${l.yrs.length>1?`<label class="yrpick"><span>School year</span><select id="yrsel">${l.yrs.map(y=>`<option value="${y}"${y===l.cy?" selected":""}>${yrTxt(y)}</option>`).join("")}</select></label>`:`<div class="yrpick one">School year: <b>${yrTxt(l.cy)}</b>${l.cy==="2027-28"&&l.source!=="psu"?" · no 2026–27 openings listed":""}</div>`}
   <div class="facts"><div class="fact"><span>Listed price</span><b style="font-size:14px">${esc(l.price)}</b></div><div class="fact"><span>Per person, from</span><b>${per}</b></div><div class="fact"><span>Bedrooms</span><b>${bedsTxt(l)}</b></div><div class="fact"><span>Lease</span><b>${l.source==="psu"?"Academic year":(l.cy!=="2027-28"&&l.lease?esc(l.lease):l.lease||/(\d+(?:\.\d+)?)-month/.exec(l.price)?.[0]||"Ask")}</b></div></div>${l.ppm==null?"":PNOTE}
   ${l.tag?`<div class="ltag">${esc(l.tag)}</div>`:""}${l.note?`<p class="lnote">${esc(l.note)}</p>`:""}
@@ -185,7 +221,15 @@ function headH(){document.documentElement.style.setProperty("--head",$("#head").
 function setToggle(){$("#maptoggle span").textContent=document.body.classList.contains("showmap")?"Show list":"Show map"}
 function wire(){
   $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab[data-k]");if(!b)return;state.type=b.dataset.k;try{localStorage.setItem("rhedr-type",state.type)}catch(_){}renderTabs();renderList()});
-  let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value;renderList()},150)});
+  const qi=$("#q");let qt;
+  qi.addEventListener("input",()=>{$("#qclear").hidden=!qi.value;clearTimeout(qt);qt=setTimeout(()=>{setQuery(qi.value);renderList()},150)});
+  qi.addEventListener("keydown",e=>{if(e.key==="Escape"&&qi.value){e.preventDefault();clearQ()}else if(e.key==="Enter"){clearTimeout(qt);setQuery(qi.value);renderList();qi.blur()}});
+  const clearQ=(focus=true)=>{clearTimeout(qt);qi.value="";setQuery("");renderList();if(focus)qi.focus()};
+  $("#qclear").addEventListener("click",()=>clearQ());
+  $("#grid").addEventListener("click",e=>{const b=e.target.closest(".empty .linkbtn");if(!b)return;
+    if(b.dataset.act==="clear")clearQ();
+    else if(b.dataset.act==="reset"){resetFilters();renderList()}
+    else if(b.dataset.act==="tab"){state.type=b.dataset.k;try{localStorage.setItem("rhedr-type",state.type)}catch(_){}renderTabs();renderList()}});
   $("#maxp").addEventListener("input",e=>{state.maxp=+e.target.value;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);renderList()});
   $("#beds").addEventListener("change",e=>{state.beds=+e.target.value;renderList()});
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;renderList()});
@@ -210,7 +254,12 @@ function lbInit(){const d=$("#lb");if(!d)return;d.querySelector(".lbclose").oncl
 async function start(){
   wire();lbInit();
   const res=await fetch("data/listings.json");ALL=await res.json();
-  ALL.forEach(l=>{l.mi=miles(OM,l);byId[l.id]=l;initYears(l);useYear(l,state.year)});
+  // the browser may restore the fields after Back or a reload; start from what they show
+  const v=id=>$(id).value;state.maxp=+v("#maxp")||2000;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);
+  state.beds=+v("#beds")||0;state.sort=v("#sort")||"dist";state.year=YEARS.includes(v("#year"))?v("#year"):"2027-28";
+  const uq=new URLSearchParams(location.search).get("q");if(uq!=null)$("#q").value=uq.slice(0,80);
+  ALL.forEach(l=>{l.mi=miles(OM,l);byId[l.id]=l;initYears(l);useYear(l,state.year);indexPlace(l)});
+  setQuery($("#q").value);
   if(!ALL.some(l=>inTab(l,state.type)))state.type="all";
   renderTabs();renderList();
   const hb=/#b=(\d+)/.exec(location.hash);if(hb&&byId[+hb[1]])open(+hb[1]);
