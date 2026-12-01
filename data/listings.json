@@ -2724,7 +2724,41 @@
 "manager": "Core Spaces",
 "site": "https://www.liveparkhill.com/",
 "note": "Utilities are not included in rent (about $25–$30/mo utility fee). Parking $190/mo. Managed by Core Spaces.",
-"checked": "Nov 27, 2026"
+"checked": "Nov 27, 2026",
+"photos": [
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Park-Hills-Apts-01.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm02.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm06-1.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm11.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm12.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Lounge02.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Lounge07.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Lounge14.jpg",
+"page": "https://www.liveparkhill.com/"
+}
+]
 },
 {
 "id": 17,
@@ -7812,7 +7846,17 @@
 "note": "Limited spots left"
 }
 ],
-"note": "Furnished, with in-unit washer/dryer, internet and trash included; electric, water and gas aren't stated. Annual admin fee $450 ($100 with a guarantor). Free parking. Managed by The Scion Group."
+"note": "Furnished, with in-unit washer/dryer, internet and trash included; electric, water and gas aren't stated. Annual admin fee $450 ($100 with a guarantor). Free parking. Managed by The Scion Group.",
+"photos": [
+{
+"url": "https://alight-statecollege.com/wp-content/uploads/sites/17/2023/10/SCP_N92_cropped_1000x600.jpg",
+"page": "https://alight-statecollege.com/photo-tour/"
+},
+{
+"url": "https://alight-statecollege.com/wp-content/uploads/sites/17/2023/11/SCP_N78_medium-e1698939137551.jpg",
+"page": "https://alight-statecollege.com/photo-tour/"
+}
+]
 },
 {
 "id": 63,
@@ -19299,7 +19343,33 @@
 }
 ],
 "checked": "Nov 26, 2026",
-"note": "Formerly Copper Beech. Same company as Northbrook."
+"note": "Formerly Copper Beech. Same company as Northbrook.",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/northbrook-greens-aerial-2-2.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/486bca8a-696b-463a-804c-6d25c32591d5.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/7b3fa59f-6629-4614-89f2-5308e9ffeba1.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/b75026a6-1c53-4b44-8588-77998d03ff70.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/ebe1944b-b374-4a7a-98e2-74dc5765b9ee.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/img_20190109_132935_2.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+}
+]
 },
 {
 "id": 261,
@@ -19448,7 +19518,33 @@
 "page": "https://www.statecollegecollective.com/aaron-2/"
 }
 ],
-"checked": "Nov 27, 2026"
+"checked": "Nov 27, 2026",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/northbrook-greens-aerial-2-2.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/486bca8a-696b-463a-804c-6d25c32591d5.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/7b3fa59f-6629-4614-89f2-5308e9ffeba1.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/b75026a6-1c53-4b44-8588-77998d03ff70.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/ebe1944b-b374-4a7a-98e2-74dc5765b9ee.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/img_20190109_132935_2.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+}
+]
 },
 {
 "id": 262,
@@ -19596,7 +19692,37 @@
 "page": "https://www.statecollegecollective.com/oakwood/"
 }
 ],
-"checked": "Nov 27, 2026"
+"checked": "Nov 27, 2026",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/copper-beech-state-college-exterior5-1.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-kitchen.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-kitchen.2.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-living-room.2.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-living-room.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-mancave.2.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+}
+]
 },
 {
 "id": 263,
@@ -19744,7 +19870,37 @@
 "page": "https://www.statecollegecollective.com/farmstead/"
 }
 ],
-"checked": "Nov 26, 2026"
+"checked": "Nov 26, 2026",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/copper-beech-state-college-exterior8-1.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-livingroom.3.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.3.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.4.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.5.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.6.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.2.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+}
+]
 },
 {
 "id": 264,
