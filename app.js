@@ -39,9 +39,9 @@ function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){re
 /* plain box shown when a building has no photo yet (no drawings or illustrations) */
 const NOPHOTO=`<div class="nophoto"><span>No photo yet</span></div>`;
 // swap in the plain box if a remote photo fails to load
-window.hvImgFail=function(img){const box=img.parentNode;img.remove();box.insertAdjacentHTML("afterbegin",NOPHOTO);const t=box.querySelector(".ptag");if(t)t.remove();const c=box.querySelector(".count");if(c)c.remove()};
+window.hvImgFail=function(img){const box=img.parentNode;img.remove();box.insertAdjacentHTML("afterbegin",NOPHOTO);if(box.querySelector(".cnav"))return;const t=box.querySelector(".ptag");if(t)t.remove();const c=box.querySelector(".count");if(c)c.remove()};
 function pic(l,i=0){const p=(l.photos||[])[i];return p?`<img src="${esc(p.url)}" alt="${esc(l.name)}" loading="lazy" referrerpolicy="no-referrer" data-id="${l.id}" onerror="hvImgFail(this)">`:NOPHOTO}
-function ptag(l){const p=(l.photos||[])[0];return p?`<div class="ptag"><span>Photo: ${esc(host(p.page||p.url))}</span></div>`:""}
+function ptag(l,i=0){const p=(l.photos||[])[i];return p?`<div class="ptag"><span>Photo: ${esc(host(p.page||p.url))}</span></div>`:""}
 
 /* state */
 let ALL=[],byId={},rows=[];
@@ -96,11 +96,11 @@ function emptyHtml(){
   return `<div class="empty">No places match ${qs}. Try a building name, a landlord like ARPM, or a street like College Ave. <button class="linkbtn" data-act="clear">Clear search</button></div>`;
 }
 function renderList(){
-  rows=filtered();
+  rows=filtered();$("#grid").hvResetPhotos?.();
   const tl=state.type==="all"?"places":state.type==="grad"?"places for grad students & professionals":TYPES.find(t=>t.k===state.type).label.toLowerCase();
   $("#count").textContent=`${rows.length} ${rows.length===1?one(tl):tl} near Penn State`+(state.year==="2027-28"?"":` with ${yrTxt(state.year)} openings`)+(QM?` matching “${state.q.trim()}”`:"");
   $("#grid").innerHTML=rows.length?rows.map(l=>`<button class="card" data-id="${l.id}" aria-label="${esc(l.name)}, ${esc(l.price)}">
-    <div class="photo">${pic(l)}<span class="badge">${l.grad?"Grad & professional":TLABEL[l.type]}</span>${ptag(l)}${(l.photos||[]).length>1?`<span class="count">1 / ${l.photos.length}</span>`:""}</div>
+    <div class="photo${(l.photos||[]).length>1?" multi":""}">${pic(l)}<span class="badge">${l.grad?"Grad & professional":TLABEL[l.type]}</span>${ptag(l)}${(l.photos||[]).length>1?`<span class="count">1 / ${l.photos.length}</span>`:""}${hvCardArrows((l.photos||[]).length)}</div>
     <div class="meta"><div class="t"><b>${esc(l.name)}</b><em>${distTxt(l)}</em></div>
     <div class="s">${esc(l.address)} · ${bedsTxt(l)}</div>${l.manager?`<div class="s mgr">Managed by ${esc(l.manager)}</div>`:""}
     <div class="p"><strong>${priceTxt(l)}</strong>${l.ppm==null?"":"/person"+(l.semester?" (monthly equiv.)":"")}</div>${l.ppm==null?"":PNOTE}${l.cy!==state.year?`<div class="pnote">${yrTxt(l.cy)} rates</div>`:l.yrs.length>1?`<div class="pnote">Also ${l.yrs.filter(y=>y!==l.cy).map(yrTxt).join(", ")} rates</div>`:""}${l.tag?`<div class="ltag">${esc(l.tag)}</div>`:""}${(l.plans||[]).length?`<div class="fp">${l.plans.length} floor plan${l.plans.length>1?"s":""}</div>`:""}</div></button>`).join("")
@@ -224,6 +224,8 @@ function wire(){
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;renderList()});
   $("#year").addEventListener("change",e=>{state.year=e.target.value;ALL.forEach(l=>useYear(l,state.year));renderList()});
   $("#dlg").addEventListener("close",()=>{const l=byId[state.sel];if(l&&l.cy!==(l.Y[state.year]?state.year:l.yr)){useYear(l,state.year);renderList()}});
+  hvCardPhotos($("#grid"),{count:id=>(byId[id]?.photos||[]).length,html:(id,i)=>pic(byId[id],i),url:(id,i)=>byId[id]?.photos?.[i]?.url,
+    after:(ph,id,i)=>{ph.querySelector(".ptag")?.remove();ph.querySelector(".badge").insertAdjacentHTML("afterend",ptag(byId[id],i))}});
   $("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.id)});
   $("#grid").addEventListener("mouseover",e=>{const c=e.target.closest(".card");MAP.hot(c?.dataset.id)});
   $("#grid").addEventListener("mouseleave",()=>MAP.hot(null));

@@ -5,9 +5,12 @@ main.homemain{display:block}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.topnav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
-.topnav a:not(.btn){color:var(--muted);text-decoration:none}
-.topnav a:not(.btn):hover{color:var(--ink)}
+.topnav{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}
+.topnav a:not(.btn){color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:999px;transition:background-color .15s ease,color .15s ease;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.topnav a:not(.btn):hover{background:var(--accent-soft);color:var(--ink)}}
+.topnav a:not(.btn):active{background:var(--accent-soft);color:var(--ink)}
+.topnav a[aria-current="page"]:not(.btn){background:var(--accent);color:var(--accent-ink);font-weight:600}
+.topnav .btn{margin-left:10px}
 .btn.sm{padding:8px 14px;font-size:14px}
 .btn.primary:hover{filter:brightness(1.08)}
 

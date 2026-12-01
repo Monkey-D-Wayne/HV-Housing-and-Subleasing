@@ -386,10 +386,10 @@ function photoOf(s,i=0){const u=(s.photos||[])[i];return u?`<img src="${esc(u)}"
 function vrow(s){return `<div class="vrow">${badges(s).map(b=>`<span class="v v-${b.k}" title="${esc(b.d)}">${CHECK}${esc(b.t)}</span>`).join("")}</div>`}
 const PENDING_TXT="Two students signed a sublease for this place, and it's waiting for the landlord's approval.";
 function save(s){return s.orig_price&&s.orig_price>s.price?`<span class="save">${fmt(s.orig_price-s.price)} under lease</span>`:""}
-function renderList(){rows=filtered();
+function renderList(){rows=filtered();$("#grid").hvResetPhotos?.();
   const tab=TABS.find(t=>t.k===state.tab);$("#count").textContent=`${rows.length} ${rows.length===1?tabWord(state.tab).replace(/s$/,"").replace(/takeovers\b/,"takeover").replace(/places\b/,"place"):tabWord(state.tab)} near Penn State`+(QM?` matching “${state.q.trim()}”`:"");
   $("#grid").innerHTML=rows.length?rows.map(s=>`<button class="card" data-id="${s.id}" aria-label="${esc(s.title)}, ${fmt(s.price)} a month">
-    <div class="photo">${photoOf(s)}<span class="badge">${s.kind==="takeover"?"Lease takeover":"Sublet"}${s.example?" · Example":""}</span>${(s.photos||[]).length>1?`<span class="count">1 / ${s.photos.length}</span>`:""}</div>
+    <div class="photo${(s.photos||[]).length>1?" multi":""}">${photoOf(s)}<span class="badge">${s.kind==="takeover"?"Lease takeover":"Sublet"}${s.example?" · Example":""}</span>${(s.photos||[]).length>1?`<span class="count">1 / ${s.photos.length}</span>`:""}${hvCardArrows((s.photos||[]).length)}</div>
     <div class="meta"><div class="t"><b>${esc(s.building_name||s.address)}</b><em>${distTxt(s.mi)}</em></div>
     <div class="s">${esc(s.title)}</div>
     <div class="s">${dTxt(s.start_date)} – ${dTxt(s.end_date)} · ${s.space==="unit"?"Whole place":"Room"} · ${bedsTxt(s.beds)}</div>
@@ -852,6 +852,7 @@ function wire(){
   $("#maxp").addEventListener("input",e=>{state.maxp=+e.target.value;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);renderList()});
   $("#from").addEventListener("change",e=>{state.from=e.target.value;renderList()});
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;renderList()});
+  hvCardPhotos($("#grid"),{count:id=>(byId[id]?.photos||[]).length,html:(id,i)=>photoOf(byId[id],i),url:(id,i)=>byId[id]?.photos?.[i]});
   $("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.id)});
   $("#grid").addEventListener("mouseover",e=>{const c=e.target.closest(".card");MAP.hot(c?.dataset.id)});
   $("#grid").addEventListener("mouseleave",()=>MAP.hot(null));
