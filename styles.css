@@ -51,11 +51,15 @@ header{position:sticky;top:0;z-index:1000;background:var(--surface);border-botto
 
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:4px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .tabs::-webkit-scrollbar{display:none}
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 14px 10px;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;font-size:13px;font-weight:500;white-space:nowrap}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 14px 9px;margin-bottom:8px;border:none;border-radius:12px;background:none;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color .15s ease,color .15s ease;-webkit-tap-highlight-color:transparent}
 .tab svg{width:24px;height:24px}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .tab .n{font-size:11px;color:var(--muted);font-weight:500}
+/* light tint on hover (mouse only, so it doesn't stick after a tap) and while pressed; solid when selected */
+@media (hover:hover){.tab:hover{background:var(--accent-soft);color:var(--ink)}}
+.tab:active{background:var(--accent-soft);color:var(--ink)}
+.tab:focus-visible{outline-offset:-2px}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.tab[aria-selected="true"] .n{color:inherit;opacity:.85}
 
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%)}
 .list{padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;min-width:0}
@@ -79,6 +83,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%)}
 .photo img{transition:transform .35s ease}
 .card:hover .photo img{transform:scale(1.035)}
 .card.hot .photo{box-shadow:0 0 0 3px var(--accent)}
+/* flip through photos on the card: arrows on mouse hover, swipe on phones */
+.photo.multi{touch-action:pan-y}
+.cnav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#16181d;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:0;transition:opacity .15s ease,transform .15s ease;z-index:2}
+.cnav svg{width:14px;height:14px}
+.cnav.prev{left:8px}.cnav.next{right:8px}
+.cnav:hover{transform:translateY(-50%) scale(1.08);background:#fff}
+@media (hover:hover){.card:hover .cnav,.card:focus-visible .cnav{opacity:1}}
+@media (hover:none){.cnav{display:none}}
 .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
 .meta .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
 .meta .t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -200,7 +212,6 @@ dialog::backdrop{background:rgba(10,16,28,.55)}
 .rates .tot{font-size:12px;color:var(--muted)}
 .tabs a.tab{text-decoration:none}
 .tabsep{flex:none;width:1px;background:var(--line);margin:10px 6px}
-.tab.sublets{color:var(--accent)}
 /* brand + campus switcher */
 .brandwrap{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{flex:none;display:block}
