@@ -242,7 +242,7 @@ function lbInit(){const d=$("#lb");if(!d)return;d.querySelector(".lbclose").oncl
   let x0=null;d.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)lbStep(dx<0?1:-1);x0=null})}
 async function start(){
   wire();lbInit();
-  const res=await fetch("data/listings.json");ALL=await res.json();
+  const res=await fetch("data/listings.json",{cache:"no-cache"});ALL=await res.json();
   // the browser may restore the fields after Back or a reload; start from what they show
   const v=id=>$(id).value;state.maxp=+v("#maxp")||2000;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);
   state.beds=+v("#beds")||0;state.sort=v("#sort")||"dist";state.year=YEARS.includes(v("#year"))?v("#year"):"2027-28";
