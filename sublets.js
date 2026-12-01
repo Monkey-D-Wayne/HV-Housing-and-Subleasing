@@ -869,7 +869,7 @@ async function start(){wire();lbInit();$("#demonote").hidden=!API.demo;
   // the browser may restore the fields after Back or a reload; start from what they show (or ?q= from a link)
   state.maxp=+$("#maxp").value||2000;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);state.from=$("#from").value||"";state.sort=$("#sort").value||"best";
   const uq=new URLSearchParams(location.search).get("q");if(uq!=null)$("#q").value=uq.slice(0,80);setQuery($("#q").value);
-  try{BLD=await (await fetch("data/listings.json")).json();BLD.forEach(b=>bById[b.id]=b)}catch(e){console.error(e)}
+  try{BLD=await (await fetch("data/listings.json",{cache:"no-cache"})).json();BLD.forEach(b=>bById[b.id]=b)}catch(e){console.error(e)}
   API.onAuth(u=>{const was=USER;USER=u;setAcct();setUnread();
     if((was?.id||null)!==(u?.id||null)){LIMITED=false;if(u)API.amLimited().then(v=>{LIMITED=v;if(v&&CHAT)drawComposer()}).catch(()=>{})}
     if((was?.id||null)!==(u?.id||null)){chatOff?.();chatOff=u?API.onChat(onChatEvent):null;CHATS=[];MYIDS=new Set();if(u){refreshChats();loadMine()}else if($("#chat").open)$("#chat").close()}
