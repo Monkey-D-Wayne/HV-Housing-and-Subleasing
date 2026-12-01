@@ -357,24 +357,44 @@ function examples(){const t=new Date(),add=(d)=>iso(new Date(t.getTime()+d*864e5
 /* ---------- state + list ---------- */
 let ALL=[],byId={},rows=[],USER=null,LIMITED=false;
 const state={tab:"all",q:"",maxp:2000,from:"",sort:"best"};
-function filtered(){const q=state.q.trim().toLowerCase();const tab=TABS.find(t=>t.k===state.tab);
-  return ALL.filter(s=>tab.f(s)&&(!q||[s.title,s.address,s.building_name].join(" ").toLowerCase().includes(q))&&(state.maxp>=2000||s.price<=state.maxp)&&(!state.from||s.start_date<=state.from))
+/* search: places only (title, building, street), see search.js; the same text public.search_matches uses for alerts */
+const SR=window.RhedrSearch;
+const subletText=s=>[s.title,s.address,s.building_name,"State College PA"].join(" ");
+let QM=null;
+const qOk=s=>!QM||QM(s.sx||(s.sx=SR.index(subletText(s))));
+const filtersOn=()=>state.maxp<2000||!!state.from;
+function filtered(k=state.tab){const tab=TABS.find(t=>t.k===k);
+  return ALL.filter(s=>tab.f(s)&&qOk(s)&&(state.maxp>=2000||s.price<=state.maxp)&&(!state.from||s.start_date<=state.from))
    .sort((a,b)=>state.sort==="price"?a.price-b.price:state.sort==="start"?a.start_date.localeCompare(b.start_date):state.sort==="new"?String(b.created_at).localeCompare(String(a.created_at)):byVerified(a,b))}
-function renderTabs(){$("#tabs").innerHTML=`<a class="tab" href="penn-state"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 11h2M11 11h2M15 11h2M7 15h2M11 15h2M15 15h2M6 7V4h12v3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>All housing<span class="n">${BLD.length||""}</span></a><span class="tabsep" aria-hidden="true"></span>`+
-  TABS.map(t=>`<button class="tab" role="tab" aria-selected="${state.tab===t.k}" data-k="${t.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.ico}</svg>${t.label}${t.k==="spring"||t.k==="summer"||t.k==="fall"?" "+season(t.k).y:""}<span class="n">${ALL.filter(t.f).length}</span></button>`).join("")}
+function setQuery(v){state.q=v;QM=SR.compile(v);const q=v.trim();$("#qclear").hidden=!v;
+  try{const u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(_){}
+  const h=$("#houselink");if(h)h.href="penn-state"+(q?"?q="+encodeURIComponent(q):"")}
+function tabCounts(){document.querySelectorAll("#tabs button.tab[data-k]").forEach(b=>{const t=TABS.find(x=>x.k===b.dataset.k);b.querySelector(".n").textContent=ALL.filter(s=>t.f(s)&&qOk(s)).length})}
+function renderTabs(){const sc=$("#tabs").scrollLeft,q=state.q.trim();$("#tabs").innerHTML=`<a class="tab" id="houselink" href="penn-state${q?"?q="+encodeURIComponent(q):""}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 11h2M11 11h2M15 11h2M7 15h2M11 15h2M15 15h2M6 7V4h12v3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>All housing<span class="n">${BLD.length||""}</span></a><span class="tabsep" aria-hidden="true"></span>`+
+  TABS.map(t=>`<button class="tab" role="tab" aria-selected="${state.tab===t.k}" data-k="${t.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${t.ico}</svg>${t.label}${t.k==="spring"||t.k==="summer"||t.k==="fall"?" "+season(t.k).y:""}<span class="n">${ALL.filter(t.f).length}</span></button>`).join("");$("#tabs").scrollLeft=sc;tabCounts()}
+const tabWord=k=>k==="all"?"sublets":TABS.find(t=>t.k===k).label.toLowerCase()+(["spring","summer","fall","lease"].includes(k)?" sublets":"");
+function emptyHtml(){
+  if(!ALL.length)return `<div class="empty">No sublets yet. <button class="linkbtn" id="firstpost">Be the first to post one.</button></div>`;
+  if(!QM)return `<div class="empty">No sublets match those filters. Try another season or a higher price.${filtersOn()?` <button class="linkbtn" data-act="reset">Reset filters</button>`:""}</div>`;
+  const qs=`<b>“${esc(state.q.trim())}”</b>`;
+  for(const t of TABS){if(t.k===state.tab)continue;const n=filtered(t.k).length;
+    if(n)return `<div class="empty">No ${esc(tabWord(state.tab))} match ${qs}. <button class="linkbtn" data-act="tab" data-k="${t.k}">See ${n} in ${esc(TABS.find(x=>x.k===t.k).label)}</button></div>`}
+  if(filtersOn()&&ALL.some(qOk))return `<div class="empty">Sublets match ${qs}, but your price or move-in filters hide them. <button class="linkbtn" data-act="reset">Reset filters</button></div>`;
+  return `<div class="empty">No sublets match ${qs} right now. <button class="linkbtn" data-act="clear">Clear search</button> or <button class="linkbtn" data-act="alert">get an alert when one is posted</button>.</div>`;
+}
 function photoOf(s,i=0){const u=(s.photos||[])[i];return u?`<img src="${esc(u)}" alt="${esc(s.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'nophoto',textContent:'Photo unavailable'}))">`:`<div class="nophoto">No photos yet</div>`}
 function vrow(s){return `<div class="vrow">${badges(s).map(b=>`<span class="v v-${b.k}" title="${esc(b.d)}">${CHECK}${esc(b.t)}</span>`).join("")}</div>`}
 const PENDING_TXT="Two students signed a sublease for this place, and it's waiting for the landlord's approval.";
 function save(s){return s.orig_price&&s.orig_price>s.price?`<span class="save">${fmt(s.orig_price-s.price)} under lease</span>`:""}
 function renderList(){rows=filtered();
-  const tab=TABS.find(t=>t.k===state.tab);$("#count").textContent=`${rows.length} ${state.tab==="all"?"sublets":tab.label.toLowerCase()+(["spring","summer","fall","lease"].includes(state.tab)?" sublets":"")} near Penn State`;
+  const tab=TABS.find(t=>t.k===state.tab);$("#count").textContent=`${rows.length} ${rows.length===1?tabWord(state.tab).replace(/s$/,"").replace(/takeovers\b/,"takeover").replace(/places\b/,"place"):tabWord(state.tab)} near Penn State`+(QM?` matching “${state.q.trim()}”`:"");
   $("#grid").innerHTML=rows.length?rows.map(s=>`<button class="card" data-id="${s.id}" aria-label="${esc(s.title)}, ${fmt(s.price)} a month">
     <div class="photo">${photoOf(s)}<span class="badge">${s.kind==="takeover"?"Lease takeover":"Sublet"}${s.example?" · Example":""}</span>${(s.photos||[]).length>1?`<span class="count">1 / ${s.photos.length}</span>`:""}</div>
     <div class="meta"><div class="t"><b>${esc(s.building_name||s.address)}</b><em>${distTxt(s.mi)}</em></div>
     <div class="s">${esc(s.title)}</div>
     <div class="s">${dTxt(s.start_date)} – ${dTxt(s.end_date)} · ${s.space==="unit"?"Whole place":"Room"} · ${bedsTxt(s.beds)}</div>
     <div class="p"><strong>${fmt(s.price)}</strong> / mo ${save(s)}${s.pending?`<span class="pendtag" title="${esc(PENDING_TXT)}">Pending</span>`:""}</div>${vrow(s)}</div></button>`).join("")
-   :`<div class="empty">${ALL.length?"No sublets match those filters. Try another season or a higher price.":`No sublets yet. <button class="linkbtn" id="firstpost">Be the first to post one.</button>`}</div>`;
+   :emptyHtml();
   $("#firstpost")?.addEventListener("click",openPost);
   MAP.setRows(rows)}
 
@@ -711,7 +731,7 @@ const walkMin=s=>(s.mi??miles(OM,s))*20;
 function matchSearch(a,s){return (!a.kind||s.kind===a.kind)&&(!a.space||s.space===a.space)
   &&(a.beds==null||(a.beds>=4?s.beds>=4:s.beds===a.beds))&&(!a.max_price||s.price<=a.max_price)
   &&(!a.move_in_by||s.start_date<=a.move_in_by)&&(!a.stay_until||s.end_date>=a.stay_until)
-  &&(!a.lease_only||!!s.lease_verified)&&(!a.query||[s.title,s.address,s.building_name].join(" ").toLowerCase().includes(a.query.toLowerCase()))
+  &&(!a.lease_only||!!s.lease_verified)&&SR.matches(a.query,subletText(s))
   &&(!a.max_walk_min||walkMin(s)<=a.max_walk_min)}
 function alertLabel(a){const p=[];
   if(a.beds!=null)p.push(a.beds===0?"Studio":a.beds>=4?"4+ bed":a.beds+"-bed");
@@ -819,7 +839,16 @@ function headH(){document.documentElement.style.setProperty("--head",$("#head").
 function setAcct(){const b=$("#acctbtn");b.textContent=USER?"My sublets":"Sign in";b.title=USER?USER.email:""}
 function wire(){
   $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button.tab");if(!b)return;state.tab=b.dataset.k;renderTabs();renderList()});
-  let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value;renderList()},150)});
+  const qi=$("#q");let qt;
+  qi.addEventListener("input",()=>{$("#qclear").hidden=!qi.value;clearTimeout(qt);qt=setTimeout(()=>{setQuery(qi.value);tabCounts();renderList()},150)});
+  qi.addEventListener("keydown",e=>{if(e.key==="Escape"&&qi.value){e.preventDefault();clearQ()}else if(e.key==="Enter"){clearTimeout(qt);setQuery(qi.value);tabCounts();renderList();qi.blur()}});
+  const clearQ=()=>{clearTimeout(qt);qi.value="";setQuery("");tabCounts();renderList();qi.focus()};
+  $("#qclear").addEventListener("click",clearQ);
+  $("#grid").addEventListener("click",e=>{const b=e.target.closest(".empty .linkbtn[data-act]");if(!b)return;
+    if(b.dataset.act==="clear")clearQ();
+    else if(b.dataset.act==="reset"){state.maxp=2000;$("#maxp").value=2000;$("#maxpv").textContent="Any";state.from="";$("#from").value="";renderList()}
+    else if(b.dataset.act==="tab"){state.tab=b.dataset.k;renderTabs();renderList()}
+    else if(b.dataset.act==="alert")openAlerts()});
   $("#maxp").addEventListener("input",e=>{state.maxp=+e.target.value;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);renderList()});
   $("#from").addEventListener("change",e=>{state.from=e.target.value;renderList()});
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;renderList()});
@@ -835,8 +864,11 @@ function wire(){
   window.addEventListener("resize",()=>{headH();MAP.resize()});headH();document.fonts?.ready.then(headH);
 }
 async function load(){try{ALL=await API.list()}catch(e){console.error(e);toast("Couldn't load sublets: "+e.message);ALL=[]}
-  byId={};ALL.forEach(s=>{s.mi=miles(OM,s);byId[s.id]=s});renderTabs();renderList()}
+  byId={};ALL.forEach(s=>{s.mi=miles(OM,s);byId[s.id]=s;s.sx=SR.index(subletText(s))});renderTabs();renderList()}
 async function start(){wire();lbInit();$("#demonote").hidden=!API.demo;
+  // the browser may restore the fields after Back or a reload; start from what they show (or ?q= from a link)
+  state.maxp=+$("#maxp").value||2000;$("#maxpv").textContent=state.maxp>=2000?"Any":fmt(state.maxp);state.from=$("#from").value||"";state.sort=$("#sort").value||"best";
+  const uq=new URLSearchParams(location.search).get("q");if(uq!=null)$("#q").value=uq.slice(0,80);setQuery($("#q").value);
   try{BLD=await (await fetch("data/listings.json")).json();BLD.forEach(b=>bById[b.id]=b)}catch(e){console.error(e)}
   API.onAuth(u=>{const was=USER;USER=u;setAcct();setUnread();
     if((was?.id||null)!==(u?.id||null)){LIMITED=false;if(u)API.amLimited().then(v=>{LIMITED=v;if(v&&CHAT)drawComposer()}).catch(()=>{})}
@@ -848,7 +880,7 @@ async function start(){wire();lbInit();$("#demonote").hidden=!API.demo;
   await load();
   try{if(CFG.googleMapsApiKey)await initGoogle();else await initLeaflet()}catch(e){console.error("Map failed, using OpenStreetMap",e);try{if(!MAP.ready)await initLeaflet()}catch(_){}}
   // links from emails: ?s=123 opens a sublet, ?alerts=1 opens your alerts, ?unsubscribe=... turns an alert off
-  const qs=new URLSearchParams(location.search),clean=()=>history.replaceState(null,"",location.pathname+location.hash);
+  const qs=new URLSearchParams(location.search),clean=()=>history.replaceState(null,"",location.pathname+(state.q.trim()?"?q="+encodeURIComponent(state.q.trim()):"")+location.hash);
   if(qs.get("unsubscribe")){unsubscribeFromLink(qs.get("unsubscribe"),qs.get("all")==="1");clean()}
   else if(qs.get("s")){const id=+qs.get("s");if(byId[id])open(id);else toast("That sublet is no longer listed.");clean()}
   else if(qs.get("alerts")==="1"){openAlerts();clean()}

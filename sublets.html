@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 <link rel="stylesheet" href="sublets.css?v=31">
 </head>
 <body class="sub">
@@ -31,7 +31,7 @@
       <a class="campus" href="./#campuses" title="Change campus">Penn State <small>University Park</small><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
     </div>
     <div class="search" role="search">
-      <label for="q" class="grow"><span>Search</span><input id="q" type="search" placeholder="Building or street"></label>
+      <div class="grow sfield"><label for="q">Search sublets</label><span class="qbox"><input id="q" type="search" placeholder="Building or street" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="qclear" id="qclear" aria-label="Clear search" hidden><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1 1 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span></div>
       <label for="maxp"><span>Max / month</span><span class="rangebox"><input id="maxp" type="range" min="300" max="2000" step="50" value="2000"><output id="maxpv">Any</output></span></label>
       <label for="from"><span>Move in by</span><input id="from" type="date"></label>
       <label for="sort"><span>Sort</span><select id="sort"><option value="best">Most verified</option><option value="price">Lowest price</option><option value="start">Soonest move-in</option><option value="new">Newest</option></select></label>
@@ -48,7 +48,7 @@
 <main>
   <section class="list">
     <div class="listhead">
-      <h1 id="count">Sublets near Penn State</h1>
+      <h1 id="count" aria-live="polite">Sublets near Penn State</h1>
       <p>Every poster confirmed a psu.edu email</p>
       <button class="btn alertbtn" id="alertbtn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>Get alerts</button>
     </div>
@@ -76,6 +76,7 @@
 
 <script src="config.js"></script>
 <script src="sublease-view.js?v=1"></script>
-<script src="sublets.js?v=33"></script>
+<script src="search.js?v=1"></script>
+<script src="sublets.js?v=34"></script>
 </body>
 </html>
