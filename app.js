@@ -36,23 +36,12 @@ const gmaps=l=>"https://www.google.com/maps/search/?api=1&query="+encodeURICompo
 const street=l=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${l.lat},${l.lng}`;
 function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}}
 
-/* illustration used when a building has no photo yet */
-const SKY=[["#9ec5ff","#e8f1ff"],["#ffc9a8","#ffeede"],["#b7e0d2","#eefaf5"],["#c9c2ff","#f1efff"],["#ffd98a","#fff7e3"]];
-const WALL={complex:["#d8dde6","#b9c2d0","#e9e2d4"],apartment:["#c97b5b","#a9a39a","#7f8ea3"],townhouse:["#e6d3b3","#c9d6c2","#d9c4c4"],room:["#e9e0cf","#cfd9e3","#d8cfe6"],dorm:["#b5644a","#a65a43","#c07257"]};
-function art(l,w=400,h=380){
-  const s=SKY[l.id%SKY.length],wc=WALL[l.type][l.id%3],g="g"+l.id+"_"+w;
-  let b="";const win=(x,y,ww,hh,c)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" rx="2" fill="${c}"/>`;
-  const lit=i=>((i*7+l.id*3)%5===0)?"#ffe9a6":"#3e4b60";const gy=h*0.82;
-  if(l.type==="apartment"){const tw=w*0.36,x=w*0.32,top=h*(0.12+(l.id%3)*0.05);b+=`<rect x="${x}" y="${top}" width="${tw}" height="${gy-top}" fill="${wc}"/>`;let i=0;for(let y=top+18;y<gy-30;y+=30)for(let c=0;c<4;c++)b+=win(x+12+c*(tw-24)/4,y,(tw-24)/4-8,18,lit(i++));}
-  else if(l.type==="complex"){const top=h*0.36;b+=`<rect x="${w*0.06}" y="${top}" width="${w*0.88}" height="${gy-top}" fill="${wc}"/>`;let i=0;for(let y=top+16;y<gy-26;y+=28)for(let c=0;c<9;c++)b+=win(w*0.1+c*w*0.092,y,w*0.06,16,lit(i++));}
-  else if(l.type==="townhouse"||l.type==="room"){const n=l.type==="room"?1:3,uw=w*0.8/n;for(let k=0;k<n;k++){const x=w*0.1+k*uw,top=h*0.42;b+=`<rect x="${x}" y="${top}" width="${uw-6}" height="${gy-top}" fill="${WALL.townhouse[(l.id+k)%3]}"/><path d="M${x-6} ${top} L${x+(uw-6)/2} ${top-h*0.16} L${x+uw} ${top} Z" fill="#5b4a43"/>`+win(x+uw*0.15,top+22,uw*0.25,26,lit(k))+win(x+uw*0.55,top+22,uw*0.25,26,lit(k+2));}}
-  else{const top=h*0.34;b+=`<rect x="${w*0.1}" y="${top}" width="${w*0.8}" height="${gy-top}" fill="${wc}"/><path d="M${w*0.08} ${top} L${w*0.5} ${top-h*0.12} L${w*0.92} ${top} Z" fill="#4a4f5c"/>`;let i=0;for(let y=top+16;y<gy-26;y+=30)for(let c=0;c<7;c++)b+=win(w*0.15+c*w*0.1,y,w*0.06,20,i++%4===1?"#ffe9a6":"#f3efe6");}
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset="1" stop-color="${s[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${g})"/>${b}<rect y="${gy}" width="${w}" height="${h-gy}" fill="#8fb38f"/></svg>`;
-}
-// swap in the illustration if a remote photo fails to load
-window.hvImgFail=function(img){const l=byId[+img.dataset.id];if(!l)return;const box=img.parentNode;img.remove();box.insertAdjacentHTML("afterbegin",art(l));const t=box.querySelector(".ptag span");if(t)t.textContent="Illustration · photo unavailable";const c=box.querySelector(".count");if(c)c.remove()};
-function pic(l,i=0){const p=(l.photos||[])[i];return p?`<img src="${esc(p.url)}" alt="${esc(l.name)}" loading="lazy" referrerpolicy="no-referrer" data-id="${l.id}" onerror="hvImgFail(this)">`:art(l)}
-function ptag(l){const p=(l.photos||[])[0];return p?`<div class="ptag"><span>Photo: ${esc(host(p.page||p.url))}</span></div>`:`<div class="ptag"><span>Illustration · no photo yet</span></div>`}
+/* plain box shown when a building has no photo yet (no drawings or illustrations) */
+const NOPHOTO=`<div class="nophoto"><span>No photo yet</span></div>`;
+// swap in the plain box if a remote photo fails to load
+window.hvImgFail=function(img){const box=img.parentNode;img.remove();box.insertAdjacentHTML("afterbegin",NOPHOTO);const t=box.querySelector(".ptag");if(t)t.remove();const c=box.querySelector(".count");if(c)c.remove()};
+function pic(l,i=0){const p=(l.photos||[])[i];return p?`<img src="${esc(p.url)}" alt="${esc(l.name)}" loading="lazy" referrerpolicy="no-referrer" data-id="${l.id}" onerror="hvImgFail(this)">`:NOPHOTO}
+function ptag(l){const p=(l.photos||[])[0];return p?`<div class="ptag"><span>Photo: ${esc(host(p.page||p.url))}</span></div>`:""}
 
 /* state */
 let ALL=[],byId={},rows=[];
@@ -129,7 +118,7 @@ function plansHtml(l){
   const card=(p,k)=>{const im=planImgs(p);const spec=[bdTxt(p.beds),p.baths!=null&&p.baths!==""?p.baths+" ba":"",p.sqft?p.sqft+" sq ft":""].filter(Boolean).join(" · ");
     const rates=(p.rates||[]).map(r=>`<li><span>${r.whole?"Whole unit":r.n===1?"1 person":r.n+" people"}</span><b>${fmt(r.pp)}${r.n>1?"<small> each</small>":r.whole?"<small> total</small>":""}</b>${r.unit?`<small class="tot">${fmt(r.unit)} total</small>`:""}${r.was&&r.was>r.pp?`<s>${fmt(r.was)}</s>`:""}</li>`).join("");
     return `<article class="plan${p.status?" out":""}" data-b="${esc(bdTxt(p.beds))}">
-    <button class="pimg" data-k="${k}" ${im.length?"":"disabled"} aria-label="See ${esc(p.name)} photos">${im.length?`<img src="${esc(im[0])}" alt="${esc(p.name)} floor plan" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">`:""}${im.length>1?`<span class="pcount">${im.length} photos</span>`:""}${p.status?`<span class="pstat">${esc(p.status)}</span>`:""}</button>
+    ${im.length?`<button class="pimg" data-k="${k}" aria-label="See ${esc(p.name)} photos">${im.length?`<img src="${esc(im[0])}" alt="${esc(p.name)} floor plan" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">`:""}${im.length>1?`<span class="pcount">${im.length} photos</span>`:""}${p.status?`<span class="pstat">${esc(p.status)}</span>`:""}</button>`:`<div class="pnoimg">${p.status?`<span class="pstat">${esc(p.status)}</span>`:""}No floor plan drawing posted${l.site?" by "+esc(host(l.site)):""}</div>`}
     <div class="pbody"><h4>${esc(p.name)}</h4><div class="pspec">${esc(spec)}</div>
     ${rates?`<ul class="rates">${rates}</ul>`:`<div class="pprice">${esc(p.price||"Ask for pricing")}</div>`}
     ${p.note?`<div class="plea">${esc(p.note)}</div>`:""}${p.lease?`<div class="plea">${esc(p.lease)} lease</div>`:""}${p.page?`<a href="${esc(p.page)}" target="_blank" rel="noopener">See this plan on ${esc(host(p.page))}</a>`:""}</div></article>`};
@@ -145,7 +134,7 @@ function open(id,yr){
   const l=byId[id];if(!l)return;if(yr)useYear(l,yr);const keepHero=!!yr;state.sel=id;if(!keepHero)gi=0;MAP.select(id);
   const per=l.ppm==null?"Contact":l.semester?`${fmt(l.ppm)} / mo equivalent`:`${l.est?"~":""}${fmt(l.ppm)} / mo`;
   const ph=l.photos||[];
-  const credit=ph.length?`Photos: ${ph.map(p=>`<a href="${esc(p.page||p.url)}" target="_blank" rel="noopener">${esc(host(p.page||p.url))}</a>`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. Photos belong to the building's owner or manager.`:"No photo of this building yet. The picture is an illustration.";
+  const credit=ph.length?`Photos: ${ph.map(p=>`<a href="${esc(p.page||p.url)}" target="_blank" rel="noopener">${esc(host(p.page||p.url))}</a>`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. Photos belong to the building's owner or manager.`:"No photo of this building yet.";
   const priceSrc=l.source==="psu"?`Penn State Housing ${yrTxt(l.cy)} rates (<a href="${PSU}" target="_blank" rel="noopener">liveon.psu.edu</a>)`:l.source==="ocp"?`Penn State Off-Campus Housing (<a href="${OCP}" target="_blank" rel="noopener">livingoffcampus.psu.edu</a>)`:l.srcName&&l.site?`${esc(l.srcName)} (<a href="${esc(l.site)}" target="_blank" rel="noopener">${esc(host(l.site))}</a>)`:l.source==="site"&&l.site?`the building's website (<a href="${esc(l.site)}" target="_blank" rel="noopener">${esc(host(l.site))}</a>)`:"public listing sites";
   $("#dlgbody").innerHTML=`<div class="hero" id="hero">${pic(l,0)}${ph.length>1?`<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count" id="gcount">1 / ${ph.length}</span><button class="allph" id="allph">See all ${ph.length} photos</button>`:""}<button class="close" aria-label="Close">×</button></div>
   <div class="body"><div><span class="kind">${TLABEL[l.type]}${l.grad?" · Grad & professional":""}</span><h2>${esc(l.name)}</h2><div class="addr">${esc(l.address)}, State College, PA · ${l.mi.toFixed(1)} mi from Old Main (${distTxt(l)})</div>${l.manager?`<div class="addr">Managed by ${esc(l.manager)}</div>`:""}</div>
@@ -160,7 +149,7 @@ function open(id,yr){
   const d=$("#dlg");if(!d.open)d.showModal();
   d.querySelector(".close").onclick=()=>d.close();
   d.querySelector("#yrsel")?.addEventListener("change",e=>open(id,e.target.value));
-  const show=k=>{gi=(k+ph.length)%ph.length;const h=$("#hero");h.querySelector("img,svg")?.remove();h.insertAdjacentHTML("afterbegin",pic(l,gi));const c=$("#gcount");if(c)c.textContent=`${gi+1} / ${ph.length}`};
+  const show=k=>{gi=(k+ph.length)%ph.length;const h=$("#hero");h.querySelector("img,.nophoto")?.remove();h.insertAdjacentHTML("afterbegin",pic(l,gi));const c=$("#gcount");if(c)c.textContent=`${gi+1} / ${ph.length}`};
   d.querySelector(".prev")?.addEventListener("click",()=>show(gi-1));d.querySelector(".next")?.addEventListener("click",()=>show(gi+1));
   const urls=ph.map(p=>p.url);
   d.querySelector("#allph")?.addEventListener("click",()=>lbOpen(urls,gi,l.name));

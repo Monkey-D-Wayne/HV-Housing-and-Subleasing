@@ -841,7 +841,8 @@
 "lease": "2027-2028",
 "note": "$1,460 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/university-gateway/"
+"page": "https://www.arpm.com/property/university-gateway/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UG1BR.jpg"
 },
 {
 "name": "2 BR (up to 6, $2,720)",
@@ -859,7 +860,8 @@
 "lease": "2027-2028",
 "note": "$2,720 per unit / month · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/university-gateway/"
+"page": "https://www.arpm.com/property/university-gateway/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UG2BR.jpg"
 },
 {
 "name": "2 BR (up to 3)",
@@ -877,7 +879,8 @@
 "lease": "2027-2028",
 "note": "$2,950 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/university-gateway/"
+"page": "https://www.arpm.com/property/university-gateway/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UG2BR.jpg"
 },
 {
 "name": "2 BR (up to 6, $2,600–$2,720)",
@@ -895,7 +898,8 @@
 "lease": "2027-2028",
 "note": "$2,600–$2,720 per unit / month depending on the unit · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/university-gateway/"
+"page": "https://www.arpm.com/property/university-gateway/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UG2BR.jpg"
 }
 ],
 "photos": [
@@ -961,6 +965,34 @@
 },
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-1-205_16x9.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-1-103_16x9.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/06/UG-Bedroom-2-1-402_16x9-2.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/06/UG-Bedroom-2-2-503_16x9.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-2-707_16x9.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-2-701_16x9.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-2-308_16x9.jpg",
+"page": "https://www.arpm.com/property/university-gateway/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/03/UG-Bedroom-2-305_16x9.jpg",
 "page": "https://www.arpm.com/property/university-gateway/"
 }
 ],
@@ -1173,7 +1205,22 @@
 "note": "$1,545 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/BT1BR.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/beaver-terrace/"
+"page": "https://www.arpm.com/property/beaver-terrace/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9377.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9376.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9374.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9385.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9384.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9383.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9382.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9381.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_9378.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7434-fc02d1209c069b397988639616e43343-2-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7435-31e475bbf89a66bbb8c0bfeb477db209-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7436-478352e0f9402624955da46aa51b23ba-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7437-232fc9b318bf5a89c0318671209fcc98-1-scaled.jpg"
+]
 },
 {
 "name": "2 BR",
@@ -1221,7 +1268,16 @@
 "lease": "2027-2028",
 "note": "$3,280 per unit / month · 2 to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/BT2BRLG.jpg",
-"page": "https://www.arpm.com/property/beaver-terrace/"
+"page": "https://www.arpm.com/property/beaver-terrace/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7278-e1b641ce658224223aa32c43a1c7f247-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7279-e924e7705ad9dcb269a3fc0fec53936b-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7280-9801aed3f8af53089a6b85446bc2ffc9-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7281-5b1a489f0c0c10d1e4e6fa927d67b4ba-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7282-f01c65f50ad64eab11b13ddaad907e75-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/IMG_7283-b972cca9f5bd91070fc40f26dffc5fcc-1-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/10/11-Balcony-View-1-scaled.jpg"
+]
 }
 ],
 "photos": [
@@ -1234,7 +1290,7 @@
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/08/Beaver-Terrace-EXT-Small.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/08/Beaver-Terrace-EXT-Small-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
@@ -1242,23 +1298,23 @@
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-1-BR-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-1-BR-LR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-1-BR-KIT-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-1-BR-KIT-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-1-BR-BATH-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-1-BR-BATH-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-2-BR-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-2-BR-LR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-2-BR-KIT-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/11/Beaver-Terrace-2-BR-KIT-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-terrace/"
 }
 ],
@@ -2668,7 +2724,41 @@
 "manager": "Core Spaces",
 "site": "https://www.liveparkhill.com/",
 "note": "Utilities are not included in rent (about $25–$30/mo utility fee). Parking $190/mo. Managed by Core Spaces.",
-"checked": "Nov 27, 2026"
+"checked": "Nov 27, 2026",
+"photos": [
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Park-Hills-Apts-01.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm02.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm06-1.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm11.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_OneBdrm12.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Lounge02.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Lounge07.jpg",
+"page": "https://www.liveparkhill.com/"
+},
+{
+"url": "https://www.liveparkhill.com/wp-content/uploads/2022/12/gallery_Lounge14.jpg",
+"page": "https://www.liveparkhill.com/"
+}
+]
 },
 {
 "id": 17,
@@ -2722,7 +2812,8 @@
 "lease": "2027-2028",
 "note": "$1,565 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/beaver-plaza/"
+"page": "https://www.arpm.com/property/beaver-plaza/",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BP1BRDEN.jpg"
 },
 {
 "name": "2 BR (up to 5)",
@@ -2799,6 +2890,58 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/02/Beaver-Plaza_2-BR-Bedroom_A.jpg",
 "page": "https://www.arpm.com/property/beaver-plaza/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7954-9d9a4336d89907b155a8d6eff57363e6-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7953-a8cf781e9f2b4bf1f62c8dcca0765c76-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7952-725b574e9506e09e87577d17d5f81474-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7951-71fbcf7174b216ce9f25fbb4bfb0f722-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7950-d332b4991e64c39ca57db5464c93732b-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7950-46fc7c1b25df8c555aeb04e333da4f52-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7949-1757d3fe8d25197a668ab9e180038304-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7949-89c22a8db9b4704e78ca860d0f7ac54e-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7948-a21cb68e29f96e0dba9ea2ea9674752e-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7948-71c2807768554b067c1d3300752a8aa7-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7947-bb021ec429894a166eb181838cf11a1c-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7946-29cbf06ed3237e7fdaf97bda5d528162-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/11/IMG_7945-3001faebb4a67e6838118cf88a905e8c-scaled.jpg",
+"page": "https://www.arpm.com/property/beaver-plaza-unit-406/"
 }
 ],
 "tag": "Fully leased for 2027–28",
@@ -3216,19 +3359,19 @@
 "page": "https://www.arpm.com/property/centre-court/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/Centre-Court-EXT-2-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/Centre-Court-EXT-2-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/centre-court/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/CentreCourt-EXT-New-1600X900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/CentreCourt-EXT-New-1600X900-150x150.jpg",
 "page": "https://www.arpm.com/property/centre-court/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/Centre-Court-Living-Room-1-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/Centre-Court-Living-Room-1-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/centre-court/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/Centre-Court-BR-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/Centre-Court-BR-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/centre-court/"
 },
 {
@@ -3270,8 +3413,11 @@
 ],
 "lease": "2027-2028",
 "note": "$5,980 per unit / month · 4 to 5 people · Furnished · Tenant pays TV",
-"img": "https://www.arpm.com/wp-content/uploads/2026/11/Centre_Court_5_occupant_floorplan-scaled.jpg",
-"page": "https://www.arpm.com/property/centre-court/"
+"img": "https://www.arpm.com/wp-content/uploads/2013/12/floorplan-1510x898-1.jpg",
+"page": "https://www.arpm.com/property/centre-court/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2026/11/Centre_Court_5_occupant_floorplan-scaled.jpg"
+]
 }
 ],
 "manager": "ARPM",
@@ -3727,7 +3873,12 @@
 "lease": "2027-2028",
 "note": "$7,200 per unit / month · up to 6 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/the-edge/"
+"page": "https://www.arpm.com/property/the-edge/",
+"img": "https://www.arpm.com/wp-content/uploads/2017/09/The-Edge-4BR-2Ba-Type-1.jpg",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2017/09/The-Edge-4BR-2Ba-Type-2.jpg",
+"https://www.arpm.com/wp-content/uploads/2017/09/The-Edge-4BR-2Ba-Type-3.jpg"
+]
 }
 ],
 "photos": [
@@ -3736,31 +3887,31 @@
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-ENTRY-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-ENTRY-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-LR-2-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-LR-2-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-LR-1-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-LR-1-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-BR-1-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-BR-1-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-BATH-1-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-BATH-1-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-FITNESS-1-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-FITNESS-1-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-STUDY-1-Pro-web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/The-Edge-STUDY-1-Pro-web-150x150.jpg",
 "page": "https://www.arpm.com/property/the-edge/"
 }
 ],
@@ -4128,7 +4279,10 @@
 "note": "$5,980–$6,300 per unit / month depending on the unit · up to 4 people · Furnished · Tenant pays TV",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/campus-tower/"
+"page": "https://www.arpm.com/property/campus-tower/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR-5-OCC.jpg"
+]
 },
 {
 "name": "4 BR Deluxe",
@@ -4153,7 +4307,10 @@
 "note": "$6,200 per unit / month · 4 to 5 people · Furnished · Tenant pays TV",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/CT-4-BR-DEL.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/campus-tower/"
+"page": "https://www.arpm.com/property/campus-tower/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2022/01/campus_tower_4-br-deluxe_5-occ.jpg"
+]
 }
 ],
 "photos": [
@@ -4162,31 +4319,35 @@
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/Campus-Tower-LR-1-Pro.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/Campus-Tower-EXT-New-1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/Campus-Tower-KIT-1-Pro.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/Campus-Tower-LR-1-Pro-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/Campus-Tower-BR-1-Pro.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/Campus-Tower-KIT-1-Pro-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym4.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/Campus-Tower-BR-1-Pro-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym3.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym4-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym3-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym2-150x150.jpg",
+"page": "https://www.arpm.com/property/campus-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/09/Gym1-150x150.jpg",
 "page": "https://www.arpm.com/property/campus-tower/"
 }
 ],
@@ -4217,19 +4378,19 @@
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-LR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-LR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-LR-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-LR-2-150x150.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-KIT-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-KIT-1-150x150.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-BATH.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/10/Fairmount-Hills-1-BR-Model-BATH-150x150.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
@@ -4262,6 +4423,34 @@
 },
 {
 "url": "https://www.arpm.com/wp-content/uploads/2021/11/Fairmount-Hills_Unit-715_Bathroom-2_16x9.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Living-Room-scaled.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Living-Room-2-scaled.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Kitchen-scaled.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Kitchen-2-scaled.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Bedroom-scaled.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Bedroom-2-scaled.jpg",
+"page": "https://www.arpm.com/property/fairmount-hills/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/04/Fairmount-Hills_Unit-715_Bathroom-scaled.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 }
 ],
@@ -4309,7 +4498,6 @@
 ],
 "lease": "2027-2028",
 "note": "$1,600 per unit / month · 1 to 3 people · Furnished or unfurnished · Tenant pays TV",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/Fairmount-Hills-1BR-Floor-Plan.jpg",
 "page": "https://www.arpm.com/property/fairmount-hills/"
 },
 {
@@ -6629,7 +6817,16 @@
 "lease": "2027-2028",
 "note": "$7,000–$7,300 per unit / month depending on the unit · up to 5 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/pugh-centre/"
+"page": "https://www.arpm.com/property/pugh-centre/",
+"img": "https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-A1.jpg",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-B1.jpg",
+"https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-B1a.jpg",
+"https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-B1b.jpg",
+"https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-B2.jpg",
+"https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-B3.jpg",
+"https://www.arpm.com/wp-content/uploads/2019/08/PughCentre_UnitType-B4.jpg"
+]
 }
 ],
 "photos": [
@@ -7649,7 +7846,17 @@
 "note": "Limited spots left"
 }
 ],
-"note": "Furnished, with in-unit washer/dryer, internet and trash included; electric, water and gas aren't stated. Annual admin fee $450 ($100 with a guarantor). Free parking. Managed by The Scion Group."
+"note": "Furnished, with in-unit washer/dryer, internet and trash included; electric, water and gas aren't stated. Annual admin fee $450 ($100 with a guarantor). Free parking. Managed by The Scion Group.",
+"photos": [
+{
+"url": "https://alight-statecollege.com/wp-content/uploads/sites/17/2023/10/SCP_N92_cropped_1000x600.jpg",
+"page": "https://alight-statecollege.com/photo-tour/"
+},
+{
+"url": "https://alight-statecollege.com/wp-content/uploads/sites/17/2023/11/SCP_N78_medium-e1698939137551.jpg",
+"page": "https://alight-statecollege.com/photo-tour/"
+}
+]
 },
 {
 "id": 63,
@@ -10273,7 +10480,10 @@
 "lease": "2027-2028",
 "note": "$1,725 per unit / month · up to 2 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2023/02/219_E_Prospect_Ave_Floorplan_1BR_Furn.jpg",
-"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+"page": "https://www.arpm.com/property/219-e-prospect-ave/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2023/02/219_E_Prospect_Ave_Floorplan_1BR_Unf.jpg"
+]
 },
 {
 "name": "Efficiency",
@@ -10374,6 +10584,42 @@
 },
 {
 "url": "https://www.arpm.com/wp-content/uploads/2021/11/6-Stairwell-2.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/7-Common-area.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/8-Hallway-1.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/9-Hallway-2.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/10-Hallway-3.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/11-Laundry-room.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/12-Laundry.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/3-Location.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/2-Entrance.png",
+"page": "https://www.arpm.com/property/219-e-prospect-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/11/1-Front-exterior-Revive-on-prospect.png",
 "page": "https://www.arpm.com/property/219-e-prospect-ave/"
 }
 ],
@@ -11363,7 +11609,7 @@
 ],
 "lease": "2027-2028",
 "note": "$1,540–$1,695 per unit / month depending on the unit · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1BRSM.jpg",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1LGCRNR.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
@@ -11381,7 +11627,6 @@
 ],
 "lease": "2027-2028",
 "note": "$1,820 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/UT1LG.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11400,7 +11645,6 @@
 ],
 "lease": "2027-2028",
 "note": "$2,400 per unit / month · up to 4 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11438,7 +11682,6 @@
 ],
 "lease": "2027-2028",
 "note": "$2,400 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2021/11/Bathroom.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/university-towers/"
 },
@@ -11468,39 +11711,39 @@
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/03/UT-1-BR-LG-LR-1-proc-labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/03/UT-1-BR-LG-LR-1-proc-labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/03/UT-1-BR-LG-KIT-1-proc-labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/03/UT-1-BR-LG-KIT-1-proc-labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/03/UT-202-BATH-1-proc-labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/03/UT-202-BATH-1-proc-labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-LR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-LR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-KIT-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-KIT-1-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-BR-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-BR-2-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-BR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-BR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-Wardrobe.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-Wardrobe-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-Closet-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2018/01/UT-4-BR-Closet-1-150x150.jpg",
 "page": "https://www.arpm.com/property/university-towers/"
 }
 ],
@@ -11557,7 +11800,6 @@
 ],
 "lease": "2027-2028",
 "note": "$1,700 per unit / month · up to 1 person · Furnished · Tenant pays TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/PTEFF.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
@@ -11643,63 +11885,79 @@
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Kitchen-Dining_1600x900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Kitchen-Dining_1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Kitchen_1600x900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Kitchen_1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Living-Room_1600x900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Living-Room_1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Bedroom-1_1600x900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Bedroom-1_1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Bedroom-2_1600x900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Bedroom-2_1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Bathroom_1600x900.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Penn-Tower_Unit-502_Bathroom_1600x900-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Kit_1_labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Kit_1_labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Kit_2_labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Kit_2_labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_LR_1_labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_LR_1_labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Bath_2_labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Bath_2_labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Bath_1_labeled.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/09/PT0303_Bath_1_labeled-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-2-BR-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-2-BR-LR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-2-BR-KIT-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-2-BR-KIT-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-2-BR-BDRM-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-2-BR-BDRM-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-1-BR-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-1-BR-LR-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/penn-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-1-BR-BDRM-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/penn-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-1-BR-KIT-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/penn-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Penn-Tower-1-BR-BATH-1-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/penn-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/03/Penn-Tower-810-KIT-150x150.jpg",
 "page": "https://www.arpm.com/property/penn-tower/"
 }
 ],
@@ -13577,23 +13835,23 @@
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-LR-2-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-LR-2-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-LR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-KIT-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-KIT-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-BR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-BR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-BR-2-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Hetzel-Plaza-BR-2-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/hetzel-plaza/"
 }
 ],
@@ -13652,7 +13910,23 @@
 "note": "$2,990 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/09/HP2BR.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/hetzel-plaza/"
+"page": "https://www.arpm.com/property/hetzel-plaza/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2026/09/Floor-Plan.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7091-a2da1afd4894e205a95e6725d4b16a67-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7101-ffeac6f7bb86e57a46ffc5ba5850770a-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7100-617edda270d293841e0a5ce38655ad7c-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7099-36f0da405a4339c1d86653ea8feb89e8-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7098-ec476cff770deca2148d2e8998ea2cc8-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7097-cc62fac80926ba779c9a718ad7ae0ed0-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7096-f6634949a1f125fd10e93cb5962b6014-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7095-2cf2426f37b0ef2ff25f2025eb6775a4-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7094-4b1ec1e6aef15f6a963a8160d6573489-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7093-ec3368f65f58efd4c80810e9557fee36-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7092-ceb1ea184068525bd3d82bc439c3844d-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7090-53268c1b634b00e837bee465c4e89033-scaled.jpg",
+"https://www.arpm.com/wp-content/uploads/2026/09/IMG_7089-6d6630ee70b69311d51136b2e866955c-scaled.jpg"
+]
 },
 {
 "name": "2 BR Garden",
@@ -14893,6 +15167,18 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2023/10/Orlando-4-bed-6.png",
 "page": "https://www.arpm.com/property/orlando/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/10/Orlando-4-bed-5.png",
+"page": "https://www.arpm.com/property/orlando/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/10/Orlando-4-bed-4.png",
+"page": "https://www.arpm.com/property/orlando/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2023/10/Orlando-4-bed-3.png",
+"page": "https://www.arpm.com/property/orlando/"
 }
 ],
 "ppm": 370,
@@ -14933,7 +15219,13 @@
 "lease": "2027-2028",
 "note": "$1,260 per unit / month · up to 2 people · Furnished or unfurnished · Tenant pays electric (heat), TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2013/10/AMBEFF.jpg",
-"page": "https://www.arpm.com/property/ambassador/"
+"page": "https://www.arpm.com/property/ambassador/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2022/02/Living-sleeping-area-1-eff.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/Living-sleeping-area-2-eff.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/kitchen-eff.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/bathroom-eff.png"
+]
 },
 {
 "name": "Efficiency Deluxe",
@@ -14950,8 +15242,15 @@
 ],
 "lease": "2027-2028",
 "note": "$1,700 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMBEFF.jpg",
-"page": "https://www.arpm.com/property/ambassador/"
+"page": "https://www.arpm.com/property/ambassador/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2022/02/Living-sleeping-area-1-eff-dlx.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/Living-sleeping-area-2-eff-dlx.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/kitchen-eff-dlx.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/kitchen-2-eff-dlx.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/bathroom-eff-dlx-1.png",
+"https://www.arpm.com/wp-content/uploads/2022/02/bathroom-eff-dlx-2.png"
+]
 },
 {
 "name": "1 BR",
@@ -14970,7 +15269,16 @@
 "note": "$1,475 per unit / month · up to 3 people · Furnished · Tenant pays electric (heat), TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB1BR_scaled.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/ambassador/"
+"page": "https://www.arpm.com/property/ambassador/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Living-Room-1.jpg",
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Living-Room-2.jpg",
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Kitchen-1.jpg",
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Kitchen-2.jpg",
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Bedroom-1.jpg",
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Bedroom-2.jpg",
+"https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Bathroom.jpg"
+]
 },
 {
 "name": "1 BR Deluxe",
@@ -14987,7 +15295,6 @@
 ],
 "lease": "2027-2028",
 "note": "$1,995 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/AMB1BR_scaled.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/ambassador/"
 },
@@ -15073,6 +15380,10 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2021/09/Ambassador_1BR-Bedroom-2.jpg",
 "page": "https://www.arpm.com/property/ambassador/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/02/Ambassador_EXT-1-scaled.jpg",
+"page": "https://www.arpm.com/property/ambassador/"
 }
 ],
 "ppm": 630,
@@ -15097,7 +15408,7 @@
 "source": "site",
 "plans": [
 {
-"name": "Semi- 1 BR",
+"name": "Semi-1 BR",
 "beds": 1,
 "baths": "1",
 "price": "$643 / person",
@@ -15111,7 +15422,8 @@
 ],
 "lease": "2027-2028",
 "note": "$1,285 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
-"page": "https://www.arpm.com/property/armenara-plaza/"
+"page": "https://www.arpm.com/property/armenara-plaza/",
+"img": "https://www.arpm.com/wp-content/uploads/2013/10/Armenara-Plaza_Semi-1BR.jpg"
 },
 {
 "name": "1 BR Small",
@@ -15128,7 +15440,6 @@
 ],
 "lease": "2027-2028",
 "note": "$1,420 per unit / month · up to 2 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2013/10/ARM1BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
@@ -15196,31 +15507,31 @@
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Living-Sleeping-Area-1_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Living-Sleeping-Area-1_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Living-Sleeping-Area-3_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Living-Sleeping-Area-3_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Living-Sleeping-Area-2_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Living-Sleeping-Area-2_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Kitchen_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Kitchen_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Entry-Closet_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Entry-Closet_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Bathroom-1_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Bathroom-1_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Bathroom-2_16x9.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/Armenara-Plaza_Unit-F4_Bathroom-2_16x9-150x150.jpg",
 "page": "https://www.arpm.com/property/armenara-plaza/"
 }
 ],
@@ -15335,7 +15646,6 @@
 ],
 "lease": "2027-2028",
 "note": "$2,990 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2013/11/BC2BR.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/barcroft/"
 }
@@ -15437,43 +15747,43 @@
 ],
 "photos": [
 {
-"url": "https://www.arpm.com/wp-content/uploads/2017/10/Beaver-Twin-EXT-New-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2017/10/Beaver-Twin-EXT-New-2-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/10/Beaver-Twin-EXT-New.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/10/Beaver-Twin-EXT-New-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-LR-NEW-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-LR-NEW-1-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-KIT-NEW-1-Web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-KIT-NEW-1-Web-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-KIT-NEW-2-Web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-KIT-NEW-2-Web-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-MASTER-BR-NEW-1-Web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-MASTER-BR-NEW-1-Web-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-BR-NEW-1-Web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-BR-NEW-1-Web-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-HALLWAY-NEW-Web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-HALLWAY-NEW-Web-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-KIT-BATH-1-Web.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/08/Beaver-Twin-KIT-BATH-1-Web-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2017/10/Beaver-Twin-BALCONY-NEW-1-Edited.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2017/10/Beaver-Twin-BALCONY-NEW-1-Edited-150x150.jpg",
 "page": "https://www.arpm.com/property/beaver-twin-apartments/"
 }
 ],
@@ -15514,9 +15824,12 @@
 ],
 "lease": "2027-2028",
 "note": "$4,500 per unit / month · up to 6 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2013/11/BLOOMS2NDFL.jpg",
+"img": "https://www.arpm.com/wp-content/uploads/2013/11/BLOOMS1STFL.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/bloomsbury-square-townhouses/"
+"page": "https://www.arpm.com/property/bloomsbury-square-townhouses/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2013/11/BLOOMS2NDFL.jpg"
+]
 }
 ],
 "photos": [
@@ -15583,6 +15896,10 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/01/IMG_7942-6fcd4f4911788c985aadf825eb9069a3-1-scaled.jpg",
 "page": "https://www.arpm.com/property/bloomsbury-square-townhouses/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/01/IMG_7943-28b55052d24acc575e9246575d77ce7b-scaled.jpg",
+"page": "https://www.arpm.com/property/bloomsbury-square-townhouses/"
 }
 ],
 "ppm": 750,
@@ -15623,7 +15940,8 @@
 "lease": "2027-2028",
 "note": "$4,500 per unit / month · up to 3 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+"page": "https://www.arpm.com/property/bryce-jordan-tower/",
+"img": "https://www.arpm.com/wp-content/uploads/2023/09/BRYCE3BR_no-bedroom-numbers.jpg"
 },
 {
 "name": "4 BR",
@@ -15641,7 +15959,8 @@
 "lease": "2027-2028",
 "note": "$5,600 per unit / month · up to 4 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+"page": "https://www.arpm.com/property/bryce-jordan-tower/",
+"img": "https://www.arpm.com/wp-content/uploads/2023/09/BRYCE4BR_no-bedroom-numbers.jpg"
 }
 ],
 "photos": [
@@ -15708,6 +16027,38 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/01/BJT-Even-bedroom-3.png",
 "page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/01/BJT-Even-bedroom-2.png",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/01/BJT-Even-bedroom-1.png",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/01/BJT-Even-bathroom-2.png",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/01/BJT-Even-Bathroom-1.png",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Bryce-Jordan-Tower-LR-1-proc.jpg",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Bryce-Jordan-Tower-LR-2-proc.jpg",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Bryce-Jordan-Tower-KIT-1-proc.jpg",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/Bryce-Jordan-Tower-BR-1-proc.jpg",
+"page": "https://www.arpm.com/property/bryce-jordan-tower/"
 }
 ],
 "ppm": 1400,
@@ -15766,12 +16117,11 @@
 ],
 "lease": "2027-2028",
 "note": "$1,250 per unit / month · up to 2 people · Unfurnished · Tenant pays TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2013/12/cv25-e1391723525185.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/campus-view/"
 },
 {
-"name": "Semi- 1 BR",
+"name": "Semi-1 BR",
 "beds": 1,
 "baths": "1",
 "price": "$750 / person",
@@ -15803,7 +16153,14 @@
 ],
 "lease": "2027-2028",
 "note": "$1,570 per unit / month · up to 2 people · Unfurnished · Tenant pays electric, TV, internet",
-"page": "https://www.arpm.com/property/campus-view/"
+"page": "https://www.arpm.com/property/campus-view/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/08/campus-view-1-br-fp-5.jpg",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/08/campus-view-1-br-fp-4.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/08/campus-view-1-br-fp-3.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/08/campus-view-1-br-fp-1.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/08/campus-view-1-br-fp-2.jpg"
+]
 }
 ],
 "photos": [
@@ -15850,7 +16207,10 @@
 "note": "$2,325 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_2BR_standard.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/cliffside-apartments/"
+"page": "https://www.arpm.com/property/cliffside-apartments/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/secondthird_2br_standard.jpg"
+]
 },
 {
 "name": "2 BR Deluxe",
@@ -15869,7 +16229,10 @@
 "note": "$2,550 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_2BR_deluxe.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/cliffside-apartments/"
+"page": "https://www.arpm.com/property/cliffside-apartments/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/secondthird_2BR_deluxe.jpg"
+]
 },
 {
 "name": "3 BR (up to 3)",
@@ -15888,7 +16251,10 @@
 "note": "$2,780 per unit / month · up to 3 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/cliffside-apartments/"
+"page": "https://www.arpm.com/property/cliffside-apartments/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/secondthird_3BR_1.jpg"
+]
 },
 {
 "name": "3 BR (up to 4)",
@@ -15907,7 +16273,10 @@
 "note": "$2,980 per unit / month · up to 4 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/cliffside-apartments/"
+"page": "https://www.arpm.com/property/cliffside-apartments/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/secondthird_3BR_1.jpg"
+]
 },
 {
 "name": "3 BR (up to 5)",
@@ -15926,7 +16295,10 @@
 "note": "$3,295 per unit / month · up to 5 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/cliffside-apartments/"
+"page": "https://www.arpm.com/property/cliffside-apartments/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/secondthird_3BR_1.jpg"
+]
 },
 {
 "name": "3 BR (up to 6)",
@@ -15945,56 +16317,59 @@
 "note": "$3,600 per unit / month · up to 6 people · Furnished · Tenant pays electric, TV, internet",
 "img": "https://www.arpm.com/wp-content/uploads/2014/02/firstfloor_3BR_1.jpg",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/cliffside-apartments/"
+"page": "https://www.arpm.com/property/cliffside-apartments/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/02/secondthird_3BR_1.jpg"
+]
 }
 ],
 "photos": [
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/09/Cliffside-EXT-New-8_2014.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/09/Cliffside-EXT-New-8_2014-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-LR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-LR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-LR-and-KIT-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-LR-and-KIT-1-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-Kit-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-Kit-2-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-Kit-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-Kit-1-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-Kit-3.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-Kit-3-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-BR-3.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-BR-3-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-BR-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-BR-2-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-BR-4.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-BR-4-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-BR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-BR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-BR-Closet.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2017/09/Cliffside-BR-Closet-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-BATH-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/06/Cliffside-BATH-1-150x150.jpg",
 "page": "https://www.arpm.com/property/cliffside-apartments/"
 }
 ],
@@ -16117,7 +16492,8 @@
 "lease": "2027-2028",
 "note": "$3,080 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/collegian/"
+"page": "https://www.arpm.com/property/collegian/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRSMBALC.jpg"
 },
 {
 "name": "2 BR Large",
@@ -16134,7 +16510,7 @@
 ],
 "lease": "2027-2028",
 "note": "$3,160 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
-"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRSMBALC.jpg",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRLG.jpg",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/collegian/"
 },
@@ -16154,7 +16530,8 @@
 "lease": "2027-2028",
 "note": "$3,220 per unit / month · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/collegian/"
+"page": "https://www.arpm.com/property/collegian/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/CO2BRLGBALC.jpg"
 }
 ],
 "photos": [
@@ -16163,39 +16540,39 @@
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/01/Collegian-EXT.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/01/Collegian-EXT-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-LR-w-Balc-2-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-LR-w-Balc-2-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/The-Collegian-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/The-Collegian-LR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-LR-w-Balc-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-LR-w-Balc-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/The-Collegian-KIT-2-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/The-Collegian-KIT-2-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-BR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-BR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/10/The-Collegian-Study-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/10/The-Collegian-Study-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-Vanity-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-Vanity-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-Bath-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/11/The-Collegian-Bath-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/collegian/"
 }
 ],
@@ -16458,31 +16835,31 @@
 ],
 "photos": [
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/09/eastview-townhomes-EXT-1600.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/09/eastview-townhomes-EXT-1600-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townhomes_LR1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townhomes_LR1-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townomes_LR3.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townomes_LR3-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townomes_DR1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townomes_DR1-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townomes_KIT.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townomes_KIT-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townhomes_BR1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townhomes_BR1-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townhomes_BR2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2015/12/eastview_townhomes_BR2-150x150.jpg",
 "page": "https://www.arpm.com/property/eastview-townhomes/"
 }
 ],
@@ -16643,6 +17020,30 @@
 },
 {
 "url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-15.png",
+"page": "https://www.arpm.com/property/hiland-court/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-14.png",
+"page": "https://www.arpm.com/property/hiland-court/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-13.png",
+"page": "https://www.arpm.com/property/hiland-court/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-12.png",
+"page": "https://www.arpm.com/property/hiland-court/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-11.png",
+"page": "https://www.arpm.com/property/hiland-court/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-10.png",
+"page": "https://www.arpm.com/property/hiland-court/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/Hiland-Court-1.png",
 "page": "https://www.arpm.com/property/hiland-court/"
 }
 ],
@@ -16916,6 +17317,26 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/09/Ivy-Place_Third-Floor-Bathroom-8.png",
 "page": "https://www.arpm.com/property/ivy-place/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/Ivy-Place_Basement-Hallway.png",
+"page": "https://www.arpm.com/property/ivy-place/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/Ivy-Place_Apt-B1.png",
+"page": "https://www.arpm.com/property/ivy-place/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/Ivy-Place_Apt-B3.png",
+"page": "https://www.arpm.com/property/ivy-place/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/Ivy-Place_Basement-Bathroom.png",
+"page": "https://www.arpm.com/property/ivy-place/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/09/Ivy-Place_Exterior-Back.png",
+"page": "https://www.arpm.com/property/ivy-place/"
 }
 ],
 "ppm": 740,
@@ -16973,7 +17394,7 @@
 ],
 "lease": "2027-2028",
 "note": "$3,875 per unit / month · up to 5 people · Furnished · Tenant pays TV",
-"img": "https://www.arpm.com/wp-content/uploads/2022/06/JP_2-BR-A_Floor-Plan.png",
+"img": "https://www.arpm.com/wp-content/uploads/2022/06/JP_2-BR-B_Floor-Plan.png",
 "status": "Fully rented",
 "page": "https://www.arpm.com/property/jeramar-plaza/"
 }
@@ -17113,7 +17534,15 @@
 "lease": "2027-2028",
 "note": "$3,672–$4,325 per unit / month depending on the unit · 4 to 6 people · Furnished · Tenant pays TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/legend/"
+"page": "https://www.arpm.com/property/legend/",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2014/01/Legend-2BR-Supreme-B-Floor-Plan.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/01/Legend-2BR-Executive-A-Floor-Plan.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/09/Legend-2BR-Executive-B-Floor-Plan.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/01/Legend-2BR-Executive-C-Floor-Plan.jpg",
+"https://www.arpm.com/wp-content/uploads/2014/01/Legend-2BR-Executive-D-Floor-Plan.jpg"
+],
+"img": "https://www.arpm.com/wp-content/uploads/2014/01/Legend-2BR-Supreme-A-Floor-Plan.jpg"
 }
 ],
 "photos": [
@@ -17122,7 +17551,7 @@
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-ENTRY-1-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-ENTRY-1-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
@@ -17130,47 +17559,47 @@
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-FITNESS-2-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-FITNESS-2-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-FITNESS-1-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-FITNESS-1-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-FITNESS-3-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-FITNESS-3-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-3-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-3-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-6-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-6-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-2-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-2-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-7-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-7-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-5-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-5-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-4-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-4-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-1-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LOUNGE-1-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LAUNDRY-resized-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/10/The-Legend-LAUNDRY-resized-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/legend/"
 },
 {
@@ -17179,6 +17608,34 @@
 },
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-2_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-3_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-4_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-5_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-6_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-7_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-8_16x9.png",
+"page": "https://www.arpm.com/property/legend/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/10/Legend-Website-Photo-9_16x9.png",
 "page": "https://www.arpm.com/property/legend/"
 }
 ],
@@ -17219,7 +17676,8 @@
 "lease": "2027-2028",
 "note": "$1,090 per unit / month · up to 1 person · Furnished · Tenant pays electric, TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/locust-lane-apartments/"
+"page": "https://www.arpm.com/property/locust-lane-apartments/",
+"img": "https://www.arpm.com/wp-content/uploads/2016/07/Locust-Lane-Apts-EFF.jpg"
 },
 {
 "name": "1 BR",
@@ -17237,7 +17695,8 @@
 "lease": "2027-2028",
 "note": "$1,420 per unit / month · up to 3 people · Furnished · Tenant pays electric, TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/locust-lane-apartments/"
+"page": "https://www.arpm.com/property/locust-lane-apartments/",
+"img": "https://www.arpm.com/wp-content/uploads/2016/07/Locust-Lane-Apts-1-BR.jpg"
 },
 {
 "name": "2 BR",
@@ -17264,7 +17723,7 @@
 "page": "https://www.arpm.com/property/locust-lane-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/11/Locust-Lane-Apts-EXT-New-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/11/Locust-Lane-Apts-EXT-New-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/locust-lane-apartments/"
 }
 ],
@@ -17330,7 +17789,8 @@
 ],
 "lease": "2027-2028",
 "note": "$3,000–$3,600 per unit / month depending on the unit · 2 to 3 people · Furnished for 2 · Tenant pays electric (heat), internet",
-"page": "https://www.arpm.com/property/midtown-square/"
+"page": "https://www.arpm.com/property/midtown-square/",
+"img": "https://www.arpm.com/wp-content/uploads/2015/05/601-Floor-Plan.jpg"
 },
 {
 "name": "2 BR Large",
@@ -17431,7 +17891,27 @@
 "page": "https://www.arpm.com/property/midtown-square/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/09/Midtown-Square-601-Bath-1-resized-labeled-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/09/Midtown-Square-601-Bath-1-resized-labeled-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/midtown-square/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/601-midtown-square-living-room.png",
+"page": "https://www.arpm.com/property/midtown-square/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/601-midtown-square-living-room-2.png",
+"page": "https://www.arpm.com/property/midtown-square/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/12/601-midtown-square-bathroom-1.png",
+"page": "https://www.arpm.com/property/midtown-square/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/09/Midtown-Square-601-Bath-2-resized-labeled-proc-150x150.jpg",
+"page": "https://www.arpm.com/property/midtown-square/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2020/09/Midtown-Square-601-BALC-resized-labeled-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/midtown-square/"
 }
 ],
@@ -17518,39 +17998,39 @@
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-KIT-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-KIT-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-KIT-2-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-KIT-2-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-LR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-LR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-BR-1-proc.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2020/06/Nittany-View-remodeled-BR-1-proc-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-KIT.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-KIT-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-LR-FURN.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-LR-FURN-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-LR-UNF.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-LR-UNF-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-BR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-BR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-BATH.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2016/04/Nittany-View-BATH-150x150.jpg",
 "page": "https://www.arpm.com/property/nittany-view/"
 }
 ],
@@ -17592,7 +18072,8 @@
 "lease": "2027-2028",
 "note": "$2,600–$3,100 per unit / month depending on the unit · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/obrien-place/"
+"page": "https://www.arpm.com/property/obrien-place/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/OB2BRSTND.jpg"
 },
 {
 "name": "2 BR B",
@@ -17610,7 +18091,8 @@
 "lease": "2027-2028",
 "note": "$2,650–$3,250 per unit / month depending on the unit · up to 5 people · Furnished · Tenant pays electric (heat), TV, internet",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/obrien-place/"
+"page": "https://www.arpm.com/property/obrien-place/",
+"img": "https://www.arpm.com/wp-content/uploads/2014/09/OB2BRLG.jpg"
 }
 ],
 "photos": [
@@ -17663,39 +18145,39 @@
 ],
 "photos": [
 {
-"url": "https://www.arpm.com/wp-content/uploads/2014/09/The-Peppermill-EXT-1600.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2014/09/The-Peppermill-EXT-1600-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-KIT-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-KIT-2-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-LR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-LR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BR-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BR-2-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BR-3.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BR-3-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BATH-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BATH-1-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-VANITY-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-VANITY-1-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BALC-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/05/Peppermill-BALC-1-150x150.jpg",
 "page": "https://www.arpm.com/property/peppermill-apartments/"
 }
 ],
@@ -17877,11 +18359,11 @@
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/03/230-E-College-Ave-LR-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/03/230-E-College-Ave-LR-1-150x150.jpg",
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/03/230-E-College-Ave-Kit-1.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/03/230-E-College-Ave-Kit-1-150x150.jpg",
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 },
 {
@@ -17889,7 +18371,7 @@
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 },
 {
-"url": "https://www.arpm.com/wp-content/uploads/2019/03/230-E-College-Ave-Kit-2.jpg",
+"url": "https://www.arpm.com/wp-content/uploads/2019/03/230-E-College-Ave-Kit-2-150x150.jpg",
 "page": "https://www.arpm.com/property/230-e-college-ave/"
 },
 {
@@ -18861,7 +19343,33 @@
 }
 ],
 "checked": "Nov 26, 2026",
-"note": "Formerly Copper Beech. Same company as Northbrook."
+"note": "Formerly Copper Beech. Same company as Northbrook.",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/northbrook-greens-aerial-2-2.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/486bca8a-696b-463a-804c-6d25c32591d5.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/7b3fa59f-6629-4614-89f2-5308e9ffeba1.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/b75026a6-1c53-4b44-8588-77998d03ff70.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/ebe1944b-b374-4a7a-98e2-74dc5765b9ee.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/img_20190109_132935_2.jpg",
+"page": "https://www.statecollegecollective.com/aaron/"
+}
+]
 },
 {
 "id": 261,
@@ -19010,7 +19518,33 @@
 "page": "https://www.statecollegecollective.com/aaron-2/"
 }
 ],
-"checked": "Nov 27, 2026"
+"checked": "Nov 27, 2026",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/northbrook-greens-aerial-2-2.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/486bca8a-696b-463a-804c-6d25c32591d5.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/7b3fa59f-6629-4614-89f2-5308e9ffeba1.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/b75026a6-1c53-4b44-8588-77998d03ff70.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/ebe1944b-b374-4a7a-98e2-74dc5765b9ee.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/img_20190109_132935_2.jpg",
+"page": "https://www.statecollegecollective.com/aaron-2/"
+}
+]
 },
 {
 "id": 262,
@@ -19158,7 +19692,37 @@
 "page": "https://www.statecollegecollective.com/oakwood/"
 }
 ],
-"checked": "Nov 27, 2026"
+"checked": "Nov 27, 2026",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/copper-beech-state-college-exterior5-1.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-kitchen.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-kitchen.2.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-living-room.2.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-living-room.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-mancave.2.jpg",
+"page": "https://www.statecollegecollective.com/oakwood/"
+}
+]
 },
 {
 "id": 263,
@@ -19306,7 +19870,37 @@
 "page": "https://www.statecollegecollective.com/farmstead/"
 }
 ],
-"checked": "Nov 26, 2026"
+"checked": "Nov 26, 2026",
+"photos": [
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/copper-beech-state-college-exterior8-1.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-livingroom.3.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.3.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.4.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.5.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.6.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+},
+{
+"url": "https://www.statecollegecollective.com/wp-content/uploads/2021/10/cb-bedroom.2.jpg",
+"page": "https://www.statecollegecollective.com/farmstead/"
+}
+]
 },
 {
 "id": 264,
@@ -20101,6 +20695,62 @@
 {
 "url": "https://www.arpm.com/wp-content/uploads/2025/01/120-Logan-14.jpg",
 "page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/18-120A-Floor-Plan.webp",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/16-120ABack01.webp",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-6.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-7.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-8.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-9.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-10.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-11.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-12.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-13.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-14.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-15.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-1.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2025/01/122-A-Logan-2.png",
+"page": "https://www.arpm.com/property/120-122-logan-ave/"
 }
 ],
 "plans": [
@@ -20138,7 +20788,11 @@
 "lease": "2027-2028",
 "note": "$1,750–$1,900 per unit / month depending on the unit · up to 2 people · Unfurnished · Tenant pays electric, (H), TV",
 "status": "Fully rented",
-"page": "https://www.arpm.com/property/120-122-logan-ave/"
+"page": "https://www.arpm.com/property/120-122-logan-ave/",
+"img": "https://www.arpm.com/wp-content/uploads/2025/01/17-122A.png",
+"photos": [
+"https://www.arpm.com/wp-content/uploads/2025/01/21-122B-Floor-Plan.png"
+]
 }
 ],
 "ppm": 600,
@@ -20161,7 +20815,7 @@
 "type": "townhouse",
 "lat": 40.7902057,
 "lng": -77.865853,
-"site": "https://www.arpm.com/",
+"site": "https://www.arpm.com/property/12052-2/",
 "source": "site",
 "plans": [
 {
@@ -20180,7 +20834,7 @@
 "lease": "2027-2028",
 "note": "$5,150 per unit / month · up to 4 people · Unfurnished · Tenant pays electric, TV, internet, gas (heat), water, sewer",
 "status": "Fully rented",
-"page": "https://www.arpm.com/"
+"page": "https://www.arpm.com/property/12052-2/"
 }
 ],
 "ppm": 1288,
@@ -20194,7 +20848,53 @@
 "tag": "Fully leased for 2027–28",
 "manager": "ARPM",
 "checked": "Dec 1, 2026",
-"srcName": "ARPM's 2027–28 rate sheet"
+"srcName": "ARPM's 2027–28 rate sheet",
+"photos": [
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3906-699124feaaeb18d8a41370a476f773a1-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3913-522fe38c81ff595b043015506e9eb1c0-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3912-96b327461ed03aa8e52b76731abb22ca-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3911-0132fe28a2a3b5e877909cffe43e8943-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3909-9b2e4b0c367cabc1383df7b7ab0869de-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3908-ecb3b732cfe6a4ff02ca1f531248e25e-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3907-e6844d7f84d9fe0d8583e9e921e3cf32-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/b749b0e451976ad4d3c52842c9053192-uncropped_scaled_within_1536_1152.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3917-4cfba500ba9dd1ddfafbe4a8e453ea54-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3915-3c3994b2254437f927c05e71c0976064-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2026/06/IMG_3914-2d9ab6dfcab316e119864b37329cac66-scaled.jpg",
+"page": "https://www.arpm.com/property/12052-2/"
+}
+]
 },
 {
 "id": 273,
@@ -20344,6 +21044,30 @@
 },
 {
 "url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Kitchen-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Kitchen-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Bedroom-1-1.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Bedroom-1-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/213-E-Park-Ave_2nd-Floor_Bathroom-1.png",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2022/08/213-EPark-Ave_2nd-Floor_Bathroom-2.jpg",
+"page": "https://www.arpm.com/property/213-e-park-avenue/"
+},
+{
+"url": "https://www.arpm.com/wp-content/uploads/2021/08/213-E-Park-Ave-Exterior-Updated-back.png",
 "page": "https://www.arpm.com/property/213-e-park-avenue/"
 }
 ],
