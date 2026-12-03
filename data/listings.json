@@ -104,12 +104,12 @@
 "beds": 3,
 "baths": "3.5",
 "sqft": "1240",
-"price": "$1,126 / person",
+"price": "$1,099 / person",
 "img": "https://www.theyardsatoldstate.com/wp-content/uploads/2024/11/13053_100054877_60aebdcbaed669.28387606527.jpg",
 "rates": [
 {
 "n": 3,
-"pp": 1126,
+"pp": 1099,
 "was": null
 }
 ],
@@ -388,7 +388,8 @@
 "lease": "2027-2028 Annual",
 "page": "https://www.theyardsatoldstate.com/floor-plan/5br-5-5ba-garfield-b-t6/"
 }
-]
+],
+"checked": "Dec 3, 2026"
 },
 {
 "id": 2,
@@ -779,12 +780,12 @@
 "beds": 4,
 "baths": "4",
 "sqft": "1888",
-"price": "$1,070 / person",
+"price": "$1,080 / person",
 "img": "https://www.heightsatstatecollege.com/wp-content/uploads/2026/10/668d822eaf1023.10568083882.jpg",
 "rates": [
 {
 "n": 4,
-"pp": 1070,
+"pp": 1080,
 "was": null
 }
 ],
@@ -806,7 +807,8 @@
 ],
 "page": "https://www.heightsatstatecollege.com/floor-plans/"
 }
-]
+],
+"checked": "Dec 3, 2026"
 },
 {
 "id": 4,
@@ -7341,7 +7343,7 @@
 2,
 5
 ],
-"price": "$889–$1,469 per person / mo (2027-2028)",
+"price": "$889–$1,499 per person / mo (2027-2028)",
 "ppm": 889,
 "est": false,
 "lat": 40.7798,
@@ -7420,12 +7422,12 @@
 "beds": 2,
 "baths": "2.5",
 "sqft": "1398",
-"price": "$1,469 / person",
+"price": "$1,499 / person",
 "img": "https://www.brexxpsu.com/wp-content/uploads/2026/08/8336_100045863_5e3b2ab3037e04.91658588128.png",
 "rates": [
 {
 "n": 2,
-"pp": 1469,
+"pp": 1499,
 "was": null
 }
 ],
@@ -7793,7 +7795,8 @@
 "status": "Fully rented",
 "page": "https://www.brexxpsu.com/floor-plans/#5x5h-hawthorne"
 }
-]
+],
+"checked": "Dec 3, 2026"
 },
 {
 "id": 62,
@@ -10028,7 +10031,8 @@
 }
 ],
 "lease": "2027-2028 Full Year",
-"page": "https://www.apartmentstore.com/locations/state-college/penn-state-apartments/one-bedroom-furnished-15/"
+"page": "https://www.apartmentstore.com/locations/state-college/penn-state-apartments/one-bedroom-furnished-15/",
+"status": "Fully rented"
 },
 {
 "name": "Two Bedroom Standard Furnished",
@@ -10170,12 +10174,13 @@
 }
 ],
 "lease": "2027-2028 Full Year",
-"page": "https://www.apartmentstore.com/locations/state-college/penn-state-apartments/three-bedroom-furnished-6/"
+"page": "https://www.apartmentstore.com/locations/state-college/penn-state-apartments/three-bedroom-furnished-6/",
+"status": "Fully rented"
 }
 ],
 "manager": "The Apartment Store",
 "lease_label": "2027-2028 Full Year",
-"checked": "Nov 27, 2026"
+"checked": "Dec 3, 2026"
 },
 {
 "id": 89,
@@ -11232,7 +11237,8 @@
 }
 ],
 "lease": "2027-2028 Full Year",
-"page": "https://www.apartmentstore.com/locations/state-college/greenwich-court/one-bedroom-furnished-style-a/"
+"page": "https://www.apartmentstore.com/locations/state-college/greenwich-court/one-bedroom-furnished-style-a/",
+"status": "Fully rented"
 },
 {
 "name": "One Bedroom Furnished Style B",
@@ -11475,7 +11481,7 @@
 ],
 "manager": "The Apartment Store",
 "lease_label": "2027-2028 Full Year",
-"checked": "Nov 27, 2026",
+"checked": "Dec 3, 2026",
 "years": {
 "2026-27": {
 "price": "$935–$963 per person / mo (Immediate Availability)",
