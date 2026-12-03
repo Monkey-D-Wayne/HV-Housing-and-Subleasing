@@ -90,7 +90,14 @@ main.homemain{display:block}
   .band{padding:56px 0}
 }
 @media (max-width:560px){
-  .topnav a:not(.btn){display:none}
+  /* phones: logo + "Find housing" on top, the menu links in a row underneath (same tint when pressed, solid orange on the page you're on) */
+  .topbar{flex-wrap:wrap;justify-content:flex-start;height:auto;row-gap:2px;column-gap:4px;padding-top:10px;padding-bottom:8px}
+  .topnav{display:contents}
+  .topbar .brand{order:0}
+  .topnav .btn{order:1;margin-left:auto}
+  .topbar::after{content:"";order:2;flex-basis:100%;height:0}
+  .topnav a:not(.btn){order:3;padding:6px 11px;font-size:13.5px}
+  .topnav a:not(.btn):first-child{margin-left:-11px}
   .pick{flex-direction:column}
   .pick .btn{width:100%}
   .lede{font-size:16px}

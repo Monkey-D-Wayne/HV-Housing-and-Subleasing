@@ -406,7 +406,7 @@ function msgLabel(s){if(!USER)return "Sign in with your psu.edu email to message
   return CHATS.some(c=>c.sublet_id===s.id&&c.i_am==="student")?"Open your chat":"Message "+(s.contact_name||"the poster")}
 function open(id){const s=byId[id];if(!s)return;gi=0;MAP.select(id);const ph=s.photos||[];const b=bById[s.building_id];
   const vs=badges(s);
-  $("#dlgbody").innerHTML=`<div class="hero" id="hero">${photoOf(s,0)}${ph.length>1?`<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count" id="gcount">1 / ${ph.length}</span><button class="allph" id="allph">See all ${ph.length} photos</button>`:""}<button class="close" aria-label="Close">×</button></div>
+  $("#dlgbody").innerHTML=`<div class="hero${ph.length>1?" multi":""}" id="hero">${photoOf(s,0)}${ph.length>1?`<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count" id="gcount">1 / ${ph.length}</span><button class="allph" id="allph">See all ${ph.length} photos</button>`:""}<button class="close" aria-label="Close">×</button></div>
   <div class="body"><div><span class="kind">${s.kind==="takeover"?"Lease takeover":"Sublet"} · ${s.space==="unit"?"Whole place":"Private room"}${s.example?" · Example listing":""}</span><h2>${esc(s.title)}</h2>
    <div class="addr">${esc(s.building_name?s.building_name+", ":"")}${esc(s.address)}, State College, PA · ${s.mi.toFixed(1)} mi from Old Main (${distTxt(s.mi)})</div></div>
   ${s.pending?`<div class="pendnote"><b>Pending.</b> ${esc(PENDING_TXT)} You can still message the poster in case it falls through.</div>`:""}
@@ -421,6 +421,7 @@ function open(id){const s=byId[id];if(!s)return;gi=0;MAP.select(id);const ph=s.p
   d.querySelector(".close").onclick=()=>d.close();
   const show=k=>{gi=(k+ph.length)%ph.length;const h=$("#hero");h.querySelector("img,.nophoto")?.remove();h.insertAdjacentHTML("afterbegin",photoOf(s,gi));const c=$("#gcount");if(c)c.textContent=`${gi+1} / ${ph.length}`};
   d.querySelector(".prev")?.addEventListener("click",()=>show(gi-1));d.querySelector(".next")?.addEventListener("click",()=>show(gi+1));
+  heroStep=ph.length>1?dir=>show(gi+dir):null;
   d.querySelector("#allph")?.addEventListener("click",()=>lbOpen(ph,gi,s.title));
   $("#hero").addEventListener("click",e=>{if(e.target.tagName==="IMG")lbOpen(ph,gi,s.title)});
   $("#contactbtn").onclick=()=>{if(!USER){openAuth(()=>open(id));return}
@@ -799,12 +800,16 @@ async function unsubscribeFromLink(token,all){const d=$("#alerts");let msg;
 
 /* ---------- photo viewer ---------- */
 let LB={list:[],i:0,title:""};
-function lbShow(){const d=$("#lb");d.querySelectorAll(".lbprev,.lbnext").forEach(b=>b.style.visibility=LB.list.length>1?"":"hidden");const u=LB.list[LB.i];d.querySelector(".lbimg").innerHTML=`<img src="${esc(u)}" alt="${esc(LB.title)} photo ${LB.i+1}" referrerpolicy="no-referrer">`;d.querySelector(".lbcap").textContent=`${LB.title} · ${LB.i+1} / ${LB.list.length}`;d.querySelector(".lbthumbs").innerHTML=LB.list.length>1?LB.list.map((x,k)=>`<button data-k="${k}" aria-current="${k===LB.i}"><img src="${esc(x)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join(""):""}
+function lbShow(){const d=$("#lb");d.querySelectorAll(".lbprev,.lbnext").forEach(b=>b.style.visibility=LB.list.length>1?"":"hidden");const u=LB.list[LB.i];const li=d.querySelector(".lbimg");li.classList.toggle("multi",LB.list.length>1);li.innerHTML=`<img src="${esc(u)}" alt="${esc(LB.title)} photo ${LB.i+1}" referrerpolicy="no-referrer">`;d.querySelector(".lbcap").textContent=`${LB.title} · ${LB.i+1} / ${LB.list.length}`;d.querySelector(".lbthumbs").innerHTML=LB.list.length>1?LB.list.map((x,k)=>`<button data-k="${k}" aria-current="${k===LB.i}"><img src="${esc(x)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join(""):""}
 function lbOpen(list,i,title){if(!list.length)return;LB={list,i,title};const d=$("#lb");lbShow();if(!d.open)d.showModal()}
 function lbStep(k){LB.i=(LB.i+k+LB.list.length)%LB.list.length;lbShow()}
 function lbInit(){const d=$("#lb");d.querySelector(".lbclose").onclick=()=>d.close();d.querySelector(".lbprev").onclick=()=>lbStep(-1);d.querySelector(".lbnext").onclick=()=>lbStep(1);
   d.querySelector(".lbthumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){LB.i=+b.dataset.k;lbShow()}});
-  d.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")lbStep(-1);if(e.key==="ArrowRight")lbStep(1)});d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  d.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")lbStep(-1);if(e.key==="ArrowRight")lbStep(1)});d.addEventListener("click",e=>{if(e.target===d)d.close()});
+  // swipe through photos with a finger: in the full-screen viewer and on the big photo at the top of a listing
+  hvSwipe(d,".lbimg.multi",(_,dir)=>lbStep(dir));
+  hvSwipe($("#dlg"),".hero.multi",(_,dir)=>heroStep?heroStep(dir):false)}
+let heroStep=null;
 
 /* ---------- map: Google Maps when a key is set, otherwise OpenStreetMap ---------- */
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=ok;s.onerror=()=>no(new Error("Couldn't load "+src));document.head.appendChild(s)})}
