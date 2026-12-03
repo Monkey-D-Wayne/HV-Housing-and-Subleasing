@@ -126,7 +126,7 @@ function plansHtml(l){
 }
 /* full-screen photo viewer */
 let LB={list:[],i:0,title:""};
-function lbShow(){const d=$("#lb");d.querySelectorAll(".lbprev,.lbnext").forEach(b=>b.style.visibility=LB.list.length>1?"":"hidden");const u=LB.list[LB.i];d.querySelector(".lbimg").innerHTML=`<img src="${esc(u)}" alt="${esc(LB.title)} photo ${LB.i+1}" referrerpolicy="no-referrer">`;d.querySelector(".lbcap").textContent=`${LB.title} · ${LB.i+1} / ${LB.list.length}`;d.querySelector(".lbthumbs").innerHTML=LB.list.length>1?LB.list.map((x,k)=>`<button data-k="${k}" aria-current="${k===LB.i}"><img src="${esc(x)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join(""):"";d.querySelector('.lbthumbs [aria-current="true"]')?.scrollIntoView({block:"nearest",inline:"center"})}
+function lbShow(){const d=$("#lb");d.querySelectorAll(".lbprev,.lbnext").forEach(b=>b.style.visibility=LB.list.length>1?"":"hidden");const u=LB.list[LB.i];const li=d.querySelector(".lbimg");li.classList.toggle("multi",LB.list.length>1);li.innerHTML=`<img src="${esc(u)}" alt="${esc(LB.title)} photo ${LB.i+1}" referrerpolicy="no-referrer">`;d.querySelector(".lbcap").textContent=`${LB.title} · ${LB.i+1} / ${LB.list.length}`;d.querySelector(".lbthumbs").innerHTML=LB.list.length>1?LB.list.map((x,k)=>`<button data-k="${k}" aria-current="${k===LB.i}"><img src="${esc(x)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join(""):"";d.querySelector('.lbthumbs [aria-current="true"]')?.scrollIntoView({block:"nearest",inline:"center"})}
 function lbOpen(list,i,title){if(!list.length)return;LB={list,i,title};const d=$("#lb");lbShow();if(!d.open)d.showModal()}
 function lbStep(k){LB.i=(LB.i+k+LB.list.length)%LB.list.length;lbShow()}
 let gi=0;
@@ -136,7 +136,7 @@ function open(id,yr){
   const ph=l.photos||[];
   const credit=ph.length?`Photos: ${ph.map(p=>`<a href="${esc(p.page||p.url)}" target="_blank" rel="noopener">${esc(host(p.page||p.url))}</a>`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. Photos belong to the building's owner or manager.`:"No photo of this building yet.";
   const priceSrc=l.source==="psu"?`Penn State Housing ${yrTxt(l.cy)} rates (<a href="${PSU}" target="_blank" rel="noopener">liveon.psu.edu</a>)`:l.source==="ocp"?`Penn State Off-Campus Housing (<a href="${OCP}" target="_blank" rel="noopener">livingoffcampus.psu.edu</a>)`:l.srcName&&l.site?`${esc(l.srcName)} (<a href="${esc(l.site)}" target="_blank" rel="noopener">${esc(host(l.site))}</a>)`:l.source==="site"&&l.site?`the building's website (<a href="${esc(l.site)}" target="_blank" rel="noopener">${esc(host(l.site))}</a>)`:"public listing sites";
-  $("#dlgbody").innerHTML=`<div class="hero" id="hero">${pic(l,0)}${ph.length>1?`<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count" id="gcount">1 / ${ph.length}</span><button class="allph" id="allph">See all ${ph.length} photos</button>`:""}<button class="close" aria-label="Close">×</button></div>
+  $("#dlgbody").innerHTML=`<div class="hero${ph.length>1?" multi":""}" id="hero">${pic(l,0)}${ph.length>1?`<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><span class="count" id="gcount">1 / ${ph.length}</span><button class="allph" id="allph">See all ${ph.length} photos</button>`:""}<button class="close" aria-label="Close">×</button></div>
   <div class="body"><div><span class="kind">${TLABEL[l.type]}${l.grad?" · Grad & professional":""}</span><h2>${esc(l.name)}</h2><div class="addr">${esc(l.address)}, State College, PA · ${l.mi.toFixed(1)} mi from Old Main (${distTxt(l)})</div>${l.manager?`<div class="addr">Managed by ${esc(l.manager)}</div>`:""}</div>
   ${l.yrs.length>1?`<label class="yrpick"><span>School year</span><select id="yrsel">${l.yrs.map(y=>`<option value="${y}"${y===l.cy?" selected":""}>${yrTxt(y)}</option>`).join("")}</select></label>`:`<div class="yrpick one">School year: <b>${yrTxt(l.cy)}</b>${l.cy==="2027-28"&&l.source!=="psu"?" · no 2026–27 openings listed":""}</div>`}
   <div class="facts"><div class="fact"><span>Listed price</span><b style="font-size:14px">${esc(l.price)}</b></div><div class="fact"><span>Per person, from</span><b>${per}</b></div><div class="fact"><span>Bedrooms</span><b>${bedsTxt(l)}</b></div><div class="fact"><span>Lease</span><b>${l.source==="psu"?"Academic year":(l.cy!=="2027-28"&&l.lease?esc(l.lease):l.lease||/(\d+(?:\.\d+)?)-month/.exec(l.price)?.[0]||"Ask")}</b></div></div>${l.ppm==null?"":PNOTE}
@@ -151,6 +151,7 @@ function open(id,yr){
   d.querySelector("#yrsel")?.addEventListener("change",e=>open(id,e.target.value));
   const show=k=>{gi=(k+ph.length)%ph.length;const h=$("#hero");h.querySelector("img,.nophoto")?.remove();h.insertAdjacentHTML("afterbegin",pic(l,gi));const c=$("#gcount");if(c)c.textContent=`${gi+1} / ${ph.length}`};
   d.querySelector(".prev")?.addEventListener("click",()=>show(gi-1));d.querySelector(".next")?.addEventListener("click",()=>show(gi+1));
+  heroStep=ph.length>1?dir=>show(gi+dir):null;
   const urls=ph.map(p=>p.url);
   d.querySelector("#allph")?.addEventListener("click",()=>lbOpen(urls,gi,l.name));
   $("#hero").addEventListener("click",e=>{if(e.target.tagName==="IMG")lbOpen(urls,gi,l.name)});
@@ -241,7 +242,10 @@ function lbInit(){const d=$("#lb");if(!d)return;d.querySelector(".lbclose").oncl
   d.querySelector(".lbthumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){LB.i=+b.dataset.k;lbShow()}});
   d.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")lbStep(-1);if(e.key==="ArrowRight")lbStep(1)});
   d.addEventListener("click",e=>{if(e.target===d)d.close()});
-  let x0=null;d.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)lbStep(dx<0?1:-1);x0=null})}
+  // swipe through photos with a finger: in the full-screen viewer and on the big photo at the top of a listing
+  hvSwipe(d,".lbimg.multi",(_,dir)=>lbStep(dir));
+  hvSwipe($("#dlg"),".hero.multi",(_,dir)=>heroStep?heroStep(dir):false)}
+let heroStep=null;
 async function start(){
   wire();lbInit();
   const res=await fetch("data/listings.json",{cache:"no-cache"});ALL=await res.json();

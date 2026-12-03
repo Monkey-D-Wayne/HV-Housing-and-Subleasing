@@ -81,10 +81,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%)}
 .ptag span{display:inline-block;background:rgba(10,16,28,.62);color:#fff;font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .count{position:absolute;bottom:8px;right:8px;background:rgba(10,16,28,.62);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px}
 .photo img{transition:transform .35s ease}
-.card:hover .photo img{transform:scale(1.035)}
+@media (hover:hover){.card:hover .photo img{transform:scale(1.035)}}
+/* phones: the card dims a little while your finger is on it, like the tint on tabs */
+@media (hover:none){.card{-webkit-tap-highlight-color:transparent}.card .photo{transition:filter .12s ease}.card:active .photo{filter:brightness(.9)}.card:active .meta .t b{color:var(--accent)}}
 .card.hot .photo{box-shadow:0 0 0 3px var(--accent)}
 /* flip through photos on the card: arrows on mouse hover, swipe on phones */
-.photo.multi{touch-action:pan-y}
+.photo.multi,.dlg .hero.multi,.lbimg.multi{touch-action:pan-y pinch-zoom}
+.photo.multi img,.dlg .hero.multi img,.lbimg.multi img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .cnav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#16181d;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25);opacity:0;transition:opacity .15s ease,transform .15s ease;z-index:2}
 .cnav svg{width:14px;height:14px}
 .cnav.prev{left:8px}.cnav.next{right:8px}
@@ -116,7 +119,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%)}
 dialog{border:none;padding:0;border-radius:18px;background:var(--surface);color:var(--ink);width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(10,16,28,.55)}
 .dlg{display:flex;flex-direction:column}
-.dlg .hero{position:relative;aspect-ratio:16/8;background:var(--line)}
+.dlg .hero{position:relative;aspect-ratio:16/8;background:var(--line);overflow:hidden}
 .dlg .hero svg,.dlg .hero img{width:100%;height:100%;display:block;object-fit:cover}
 .dlg .close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:var(--surface);color:var(--ink);font-size:20px;box-shadow:var(--shadow)}
 .dlg .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:var(--surface);color:var(--ink);font-size:18px;box-shadow:var(--shadow)}
@@ -135,6 +138,9 @@ dialog::backdrop{background:rgba(10,16,28,.55)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:10px;transition:background .15s,border-color .15s;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* pressed look for buttons (shows on phones too, where there is no hover) */
+.btn{-webkit-tap-highlight-color:transparent}
+.btn:active,.dlg .nav:active,.dlg .close:active,.allph:active{filter:brightness(.92)}
 
 @media (max-width:900px){
   main{grid-template-columns:minmax(0,1fr)}
@@ -197,7 +203,7 @@ dialog::backdrop{background:rgba(10,16,28,.55)}
 .lbcap{flex:1;font-size:14px;color:#cfd6e2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbclose{background:none;border:none;color:#fff;font-size:30px;line-height:1;padding:4px 8px}
 .lbstage{flex:1;min-height:0;display:flex;align-items:center;gap:8px;padding:0 8px}
-.lbimg{flex:1;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+.lbimg{flex:1;height:100%;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
 .lbimg img{max-width:100%;max-height:100%;object-fit:contain;background:#fff1}
 .lbprev,.lbnext{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:26px;line-height:1}
 .lbthumbs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 14px}
