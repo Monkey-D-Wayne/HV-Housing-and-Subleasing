@@ -17,8 +17,8 @@
 --
 -- The template is marked "pending lawyer review" until site_settings.sublease_template_reviewed is turned on
 -- (only after a lawyer has reviewed sublease_text below).
--- Step 5 (payments and deposit protection through a licensed partner) is NOT built. It hooks in at
--- subleases.payment_status and the 'approved' status: see the note at the end of section A.
+-- Step 5 (deposit protection through Stripe, a licensed payment company) lives in deposits.sql: it starts once
+-- status = 'approved', and never changes the signed text.
 
 -- A. Tables -----------------------------------------------------------------------------------------
 create table if not exists public.subleases (
@@ -80,7 +80,8 @@ create table if not exists public.subleases (
   pdf_made_at          timestamptz,
   signed_emailed_at    timestamptz,                        -- both students got the signed PDF
   decision_emailed_at  timestamptz,                        -- both students got the landlord's answer
-  -- Step 5 hook: how money moves. Today always 'off_rhedr' (the two pay each other directly; the text says so).
+  -- Kept for compatibility, always 'off_rhedr'. Deposits paid through Rhedr (Stripe) are tracked in public.deposits
+  -- (deposits.sql) instead. The note below was the original plan.
   -- When payments through a licensed partner exist, add values like 'requested', 'held', 'released', 'refunded'
   -- here, only offer them once status = 'approved', and add the payment terms to sublease_text as a new
   -- template version (never change what an already signed sublease says).

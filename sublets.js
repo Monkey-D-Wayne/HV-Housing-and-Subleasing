@@ -239,6 +239,7 @@ function demoChat(who){
       return subView(c)},
     async resendLandlord(){throw new Error("Only the student who posted the sublet can do this")},
     async subleasePdf(){throw new Error("In demo mode there's no PDF. On the live site you get the signed PDF here and by email.")},
+    async deposit(){return null},
     onChat(f){L.push(f);return ()=>{const i=L.indexOf(f);if(i>=0)L.splice(i,1)}}
   };
   function cid0(c){return c.id}
@@ -327,6 +328,14 @@ function liveApi(){
     async signSublease(id,name,hash){await ready;need();const {data,error}=await sb.rpc("sublease_sign",{p_id:id,p_name:name,p_hash:hash,p_consent:true});err(error);return data},
     async resendLandlord(id,email){await ready;need();const {data,error}=await sb.rpc("sublease_landlord_resend",{p_id:id,p_email:email});err(error);return data},
     async subleasePdf(path){await ready;need();const {data,error}=await sb.storage.from("subleases").createSignedUrl(path,300,{download:true});err(error);return data.signedUrl},
+    // deposit protection through Stripe (supabase/deposits.sql and the deposits Edge Function). Rhedr never holds the money.
+    async deposit(sid){await ready;if(!user)return null;const {data,error}=await sb.rpc("my_deposit",{p_sublease:sid});if(error&&/Could not find the function/i.test(error.message))return null;err(error);return data||null},
+    async depositFn(body){const {data,error}=await sb.functions.invoke("deposits",{body});if(error)throw new Error(/not found|404|Failed to send/i.test(error.message)?"Deposit protection isn't switched on yet. Try again soon.":error.message);if(data?.error)throw new Error(data.error);return data},
+    async depositSetup(sid){await ready;need();const {error}=await sb.rpc("deposit_poster_terms",{p_sublease:sid,p_agree:true});err(error);return this.depositFn({action:"onboard",sublease:sid})},
+    async depositCheck(sid){await ready;need();return this.depositFn({action:"onboard_check",sublease:sid})},
+    async depositPay(sid){await ready;need();const {data:id,error}=await sb.rpc("deposit_start",{p_sublease:sid,p_agree:true});err(error);return this.depositFn({action:"checkout",deposit:id})},
+    async depositOk(id){await ready;need();const {error}=await sb.rpc("deposit_ok",{p_id:id});err(error)},
+    async depositClaim(id,reason,text){await ready;need();const {error}=await sb.rpc("deposit_claim",{p_id:id,p_reason:reason,p_text:text});err(error)},
     // live updates (Supabase Realtime); the page also checks every few seconds in case they're off
     onChat(f){let ch=null,off=false;ready.then(()=>{if(off)return;ch=sb.channel("rhedr-chat-"+Math.random().toString(36).slice(2))
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>f({type:"message",row:p.new}))
@@ -621,8 +630,9 @@ function subStep(x){const me=x.i_am,other=me==="poster"?"the other student":"the
   return {hot:true,title:"Next: read and sign the sublease",text:`${(me==="poster"?x.student_signed_at:x.poster_signed_at)?"The other student already signed. ":""}Once you both sign, you'll see each other's psu.edu email.`,btn:"Read and sign"}}
 
 async function openSublease(cid,quiet){const c=CHATS.find(x=>x.id===cid)||CHAT;if(!c)return;CHAT=c;
-  let x;try{x=await API.sublease(cid)}catch(e){toast(e.message);return}
+  let x,dep=null;try{x=await API.sublease(cid)}catch(e){toast(e.message);return}
   if(!x){if(!quiet)toast("This chat has no sublease yet.");return}
+  if(x.status==="approved"&&x.deposit>0)try{dep=await API.deposit(x.id)}catch(e){console.error(e)}
   if(quiet&&!SUBVIEW)return;
   const keep=quiet?$("#subbody")?.scrollTop:0;
   SUBVIEW=true;stopPoll();
@@ -648,13 +658,14 @@ async function openSublease(cid,quiet){const c=CHATS.find(x=>x.id===cid)||CHAT;i
         <span>${LL[x.landlord_status]||""}${x.landlord_note?` Their note: "${esc(x.landlord_note)}"`:""}</span>
         ${x.pdf_path?`<button class="btn" data-x="pdf">Download the signed PDF</button>`:`<span class="fine">The signed PDF is being made. You'll get it by email too.</span>`}
         ${poster&&x.status==="signed"&&x.landlord_status==="pending"?`<details class="resend"><summary>Wrong landlord email, or they didn't get it?</summary><form id="resend" class="stack"><label>Landlord or property manager email<input name="e" type="email" required value="${esc(x.landlord_email||"")}"></label><button class="btn">${x.landlord_sent_at?"Send the approval request again":"Use this email"}</button></form></details>`:""}</div>`}
+      ${dep?depBox(x,dep):""}
       ${form}
       <div class="sigs">${sig("Sublessor (poster)",x.poster_legal_name,x.poster_signed_at)}${sig("Subtenant",x.student_legal_name,x.student_signed_at)}</div>
       <p class="fine">Landlord: ${esc(x.landlord_name||"not added yet")}${x.landlord_email?` · ${esc(x.landlord_email)}`:""}. ${LL[x.landlord_status]&&x.status==="draft"?LL[x.landlord_status]:""}</p>
       <h3 class="agh">The sublease</h3>
       <div class="agreement" id="agtext">${window.RhedrSublease.render(x.text)}</div>
       ${signBox}
-      <p class="fine subfoot">Rhedr isn't a party to the sublease and doesn't hold money. Pay each other directly, see the place before you pay, and get a receipt. Questions: <a href="mailto:support@rhedr.com">support@rhedr.com</a>.</p>
+      <p class="fine subfoot">Rhedr isn't a party to the sublease and doesn't hold money. ${dep?"A deposit paid through Rhedr is held by Stripe, a licensed payment company, in the poster's own Stripe account. Pay rent to each other directly":"Pay each other directly"}, see the place before you pay, and get a receipt. Questions: <a href="mailto:support@rhedr.com">support@rhedr.com</a>.</p>
     </div></div>`);
   if(quiet&&keep)$("#subbody").scrollTop=keep;
   $("#chatbody .back").onclick=()=>{SUBVIEW=false;openChat(c.id)};
@@ -667,8 +678,52 @@ async function openSublease(cid,quiet){const c=CHATS.find(x=>x.id===cid)||CHAT;i
     if(myName)nf.n.onchange=()=>{if(nf.n.value.trim()&&nf.n.value.trim()!==myName)busy(()=>API.subleaseName(x.id,nf.n.value),nf.n,"Name changed")}}
   const sg=$("#sign");if(sg)sg.onsubmit=e=>{e.preventDefault();if(!sg.ok.checked){toast("Check the box to agree to sign electronically");return}
     busy(()=>API.signSublease(x.id,sg.n.value,x.hash),sg.querySelector("button"),"Signed")};
+  // Stripe's pages open in this tab and send you back to this chat
+  const go=async(f,btn)=>{btn.disabled=true;try{const r=await f();if(r?.url){location.href=r.url;return}if(r?.ready)toast("Your deposit payout is set up.");await openSublease(c.id,true)}catch(e){toast(e.message)}finally{btn.disabled=false}};
+  const ds=$("#depsetup");if(ds)ds.onsubmit=e=>{e.preventDefault();if(!ds.ok.checked){toast("Check the box to agree to the deposit protection terms");return}go(()=>API.depositSetup(x.id),ds.querySelector("button"))};
+  const dp=$("#deppay");if(dp)dp.onsubmit=e=>{e.preventDefault();if(!dp.ok.checked){toast("Check the box to agree to the deposit protection terms");return}go(()=>API.depositPay(x.id),dp.querySelector("button"))};
+  const dk=$("#depok");if(dk)dk.onclick=()=>{if(confirmBox(dk))busy(()=>API.depositOk(dep.deposit.id),dk,"Thanks. The deposit is on its way to the poster.")};
+  const dc=$("#depclaim");if(dc)dc.onsubmit=e=>{e.preventDefault();busy(()=>API.depositClaim(dep.deposit.id,dc.r.value,dc.t.value),dc.querySelector("button"),"Reported. Rhedr holds the deposit and looks at it.")};
   const rs=$("#resend");if(rs)rs.onsubmit=e=>{e.preventDefault();busy(()=>API.resendLandlord(x.id,rs.e.value),rs.querySelector("button"),"Sent to the landlord again")};
   threadPoll=setInterval(()=>{if(document.visibilityState==="visible"&&$("#chat").open&&SUBVIEW)refreshChats()},15000)}
+/* ---------- deposit protection (supabase/deposits.sql) ---------- */
+// The money goes to the poster's own Stripe account and waits there until 48 hours after move-in. Rhedr only tells
+// Stripe when to pay it out or refund it.
+const DEPWHY=[["cant_move_in","I couldn't move in (no keys, no access, or it isn't available)"],["not_as_described","The place isn't what the sublease and listing say"],["not_livable","It isn't safe or livable"],["other","Something else"]];
+// "I moved in, all good" asks twice, so a stray tap doesn't release the money
+function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to release the deposit";setTimeout(()=>{delete b.dataset.sure;b.textContent="I moved in, all good: release it"},6000);return false}
+function depBox(x,dep){const d=dep.deposit,amt=fmt(dep.amount),poster=dep.i_am==="poster",pn=esc(x.poster_legal_name||"the poster"),sn=esc(x.student_legal_name||"the subtenant");
+  const until=d?.window_ends_at?new Date(d.window_ends_at).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})+" ET":"";
+  const paying=!poster&&(!d||["paying","canceled","failed"].includes(d.status));
+  const test=dep.mode==="test"?`<p class="deptest"><b>Test mode.</b> No real money moves.${paying?" Pay with Stripe's test card 4000 0000 0000 0077, any future date, any CVC.":""}</p>`:"";
+  const terms=`<a href="/terms#deposits" target="_blank" rel="noopener">deposit protection terms</a>`;
+  const how=`<p class="fine">${poster?"The":`You pay the ${amt} deposit from your sublease, and the`} money goes to ${poster?"your":pn+"'s"} own Stripe account. Stripe, a licensed payment company, holds it there until 48 hours after move-in starts. If ${poster?sn+" reports":"you report"} a problem moving in before then, Rhedr looks at it and decides whether it's paid out or refunded. If not, it's paid out to ${poster?"your bank":pn} automatically, and from then on it's the security deposit in section 6 of the sublease. Rhedr never holds the money.</p>`;
+  let h="";
+  if(!d||d.status==="canceled"||d.status==="failed"){
+    if(poster&&!dep.poster_ready)h=`<b>Get the ${amt} deposit through Rhedr</b>${how}
+      <form id="depsetup" class="stack"><label class="chkline"><input type="checkbox" name="ok"><span>I agree to Rhedr's ${terms} and to <a href="https://stripe.com/legal/connect-account" target="_blank" rel="noopener">Stripe's Connected Account Agreement</a>.</span></label>
+      <button class="btn primary">${dep.poster_started?"Finish setting up with Stripe":"Set up the deposit payout with Stripe"}</button><p class="fine">Stripe asks for your name, date of birth, the last 4 digits of your SSN and your bank account. Rhedr never sees them. It's optional: you can also get the deposit directly, as the sublease says.</p></form>`;
+    else if(poster)h=`<b>${CHECK} Deposit payout set up</b><span>Waiting for ${sn} to pay the ${amt} deposit through Rhedr.${d?.status==="failed"?" The last payment didn't go through.":""}</span>`;
+    else if(!dep.poster_ready)h=`<b>Deposit protection</b><span>${pn} can take the ${amt} deposit through Rhedr, so it's held by Stripe until 48 hours after you move in. They haven't set it up yet; ask them in the chat. Or pay them directly, as the sublease says.</span>`;
+    else h=`<b>Pay the ${amt} deposit with deposit protection</b>${how}${d?.status==="failed"?`<p class="mtip">The last payment didn't go through. You can try again.</p>`:""}
+      <form id="deppay" class="stack"><label class="chkline"><input type="checkbox" name="ok"><span>I agree to Rhedr's ${terms}. I understand Rhedr decides a move-in problem I report within 48 hours of move-in, and that Stripe processes the payment.</span></label>
+      <button class="btn primary">Pay the ${amt} deposit</button><p class="fine">Card, or bank account (bank payments take a few days to confirm). Opens Stripe's secure checkout page.</p></form>`;
+  }else if(d.status==="paying")h=poster?`<b>Deposit</b><span>${sn} opened the payment page for the ${amt} deposit but hasn't paid yet.</span>`
+    :`<b>Finish paying the ${amt} deposit</b><form id="deppay" class="stack"><label class="chkline"><input type="checkbox" name="ok" checked><span>I agree to Rhedr's ${terms}.</span></label><button class="btn primary">Continue to payment</button></form>`;
+  else if(d.status==="processing")h=`<b>Deposit: bank payment on its way</b><span>Stripe takes a few business days to confirm bank payments. You'll both see it here when it does.</span>`;
+  else if(d.status==="held")h=`<b>${CHECK} ${amt} deposit paid, held by Stripe</b><span>${poster?`It's paid out to your bank automatically on ${esc(until)} unless ${sn} reports a move-in problem before then.`
+      :`It stays in ${pn}'s Stripe account until ${esc(until)}. If something's wrong when you move in, report it before then. If everything's fine, it's paid out to ${pn} automatically.`}</span>
+    ${poster?"":`${dep.today>=x.start_date?`<button class="btn" id="depok" type="button">I moved in, all good: release it</button>`:""}
+      <details class="resend"><summary>Problem moving in?</summary><form id="depclaim" class="stack"><label>What went wrong<select name="r" required><option value="">Choose…</option>${DEPWHY.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join("")}</select></label>
+      <label>What happened <small>(Rhedr and ${pn} read this)</small><textarea name="t" rows="4" maxlength="1500" required minlength="15"></textarea></label><button class="btn primary">Report it and hold the deposit</button>
+      <p class="fine">Add photos in the chat. Rhedr usually decides within 2 days and may pay it out, refund it all, or refund part of it.</p></form></details>`}`;
+  else if(d.status==="claimed")h=`<b>Move-in problem reported</b><span>${sn} reported: ${esc(d.claim_reason_text)}. "${esc(d.claim_text)}" The ${amt} deposit stays in Stripe until Rhedr decides (usually within 2 days). Add details or photos in the chat, or write to support@rhedr.com.</span>`;
+  else{const back=d.refund_amount||0,out=dep.amount-back;
+    const what=d.decision==="refund"?`All ${amt} goes back to ${sn}.`:d.decision==="split"?`${fmt(back)} goes back to ${sn} and ${fmt(out)} goes to ${pn}.`:`The ${amt} goes to ${pn}.`;
+    const why=d.decision_note?` Rhedr's note: "${esc(d.decision_note)}"`:"";
+    const state=d.status==="releasing"||d.status==="refunding"?" Stripe is processing it.":d.status==="refunded"?" Refunded: it takes 5 to 10 business days to show up.":d.status==="released"?" Paid out.":d.status==="split"?" Done.":"";
+    h=`<b>${["released","refunded","split"].includes(d.status)?CHECK+" ":""}Deposit ${d.decision==="release"?"released":"decided"}</b><span>${d.auto?"No move-in problem was reported in 48 hours. ":d.moved_in_ok_at?`${sn} confirmed the move-in. `:""}${what}${state}${why}</span>`}
+  return `<div class="depbox">${test}${h}</div>`}
 function subFacts(x){const r=(k,v)=>v?`<div><span>${k}</span><b>${v}</b></div>`:"";
   return `<div class="kgrid subk">${r("Place",esc(x.address||"")+(x.unit?", Unit "+esc(x.unit):""))}${r("Dates",x.start_date&&x.end_date?`${dTxt(x.start_date)} – ${dTxt(x.end_date)}`:"")}${r("Rent",x.rent?fmt(x.rent)+" / mo":"")}${r("Deposit",x.deposit!=null?fmt(x.deposit):"")}${r("Landlord",esc(x.landlord_name||""))}</div>`}
 function subForm(x){const v=k=>esc(x[k]??"");const from=x.filled_from_chat||[];
@@ -885,7 +940,14 @@ async function start(){wire();lbInit();$("#demonote").hidden=!API.demo;
   if(qs.get("unsubscribe")){unsubscribeFromLink(qs.get("unsubscribe"),qs.get("all")==="1");clean()}
   else if(qs.get("s")){const id=+qs.get("s");if(byId[id])open(id);else toast("That sublet is no longer listed.");clean()}
   else if(qs.get("alerts")==="1"){openAlerts();clean()}
-  else if(qs.get("chat")){const id=+qs.get("chat");clean();if(USER)openChat(id);else openAuth(()=>openChat(id))}
+  else if(qs.get("chat")){const id=+qs.get("chat"),dep=qs.get("deposit"),po=qs.get("payouts"),sl=+qs.get("sublease")||0;clean();
+    // back from Stripe: the payout setup (?payouts=done|retry) or the checkout page (?deposit=paid|back)
+    const go=async()=>{await openChat(id);if(!dep&&!po)return;
+      if(po==="done"&&sl)try{const r=await API.depositCheck(sl);toast(r?.ready?"Your deposit payout is set up. The subtenant can pay now.":"Stripe still needs a few details. Tap Finish setting up.")}catch(e){toast(e.message)}
+      if(po==="retry")toast("That Stripe link expired. Tap Finish setting up with Stripe again.");
+      if(dep==="paid")toast("Payment sent. Stripe is confirming it; it shows here in a moment.");
+      await openSublease(id)};
+    if(USER)go();else openAuth(go)}
   else if(/[?&]post=1/.test(location.search))openPost();
 }
 start();

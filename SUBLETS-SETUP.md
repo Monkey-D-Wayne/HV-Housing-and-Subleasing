@@ -172,6 +172,7 @@ The test list is `tests/contact-filter-cases.json` (tricks that must be hidden a
 - **Lease checks**: open https://rhedr.com/admin (see section 7). Each proof shows the listing next to what the AI read, with green, yellow or red. Press **Approve** or pick a reason and press **Reject**. The file is deleted right after.
 - **Reports**: listings: **Table Editor**, `sublet_reports`. Chats: **Chat reports** on rhedr.com/admin.
 - **Landlord emails to check** (every signed sublease, emailed to boaz@rhedr.com): rhedr.com/admin, **Subleases**. Check the email really belongs to the landlord or property manager (compare it with the building's or manager's website; a **Personal email** badge means Gmail, Yahoo, psu.edu or similar, so look closer). Press **Looks right: send the link**, or **Can't confirm** to ask the poster to fix it. The landlord gets nothing until you press it.
+- **Deposits** (when deposit protection is on): rhedr.com/admin, **Deposits**. Move-in problems are emailed to boaz@rhedr.com and listed first. See section 11e.
 - The free plan pauses a project after a week with no visits. If that happens, open the Supabase dashboard and click **Restore**. Once students use the site regularly it stays awake.
 
 ## 10. Signing the sublease on Rhedr, and the landlord's approval
@@ -185,7 +186,7 @@ Once both signed:
 - If the landlord **approves**, Rhedr marks the listing **Taken**, which hides it from the sublets page, and tells both students in the chat and the final email. If the deal falls through, the poster taps **Relist** in My sublets. If the landlord **declines**, the listing stays up and the Pending label goes away.
 - The landlord's answer shows in the chat, and both students get the final PDF. Landlords who don't answer get a reminder after 3 days and after 7 days. The poster can fix the landlord's email and send again.
 
-The template says **"Draft template, pending lawyer review"** on the page, in the PDF and in the emails until you turn it off (step 10d). Signed subleases are listed under **Subleases** on https://rhedr.com/admin. Each has two PDFs: **Parties' PDF** is what the students and the landlord got (legal names, the place, dates, rent, deposit, signatures with date and time, the landlord's answer; no emails, IP addresses or devices). **Record copy (confidential)** is Rhedr's evidence: the same agreement plus both emails, each signature's IP address and device, the landlord's email and IP, and the full step-by-step log. Only admins can open record copies. Don't send a record copy to anyone unless a signature is disputed or the law requires it. Payments and deposit holding (moat step 5) are not built; `subleases.payment_status` is the hook for them.
+The template says **"Draft template, pending lawyer review"** on the page, in the PDF and in the emails until you turn it off (step 10d). Signed subleases are listed under **Subleases** on https://rhedr.com/admin. Each has two PDFs: **Parties' PDF** is what the students and the landlord got (legal names, the place, dates, rent, deposit, signatures with date and time, the landlord's answer; no emails, IP addresses or devices). **Record copy (confidential)** is Rhedr's evidence: the same agreement plus both emails, each signature's IP address and device, the landlord's email and IP, and the full step-by-step log. Only admins can open record copies. Don't send a record copy to anyone unless a signature is disputed or the law requires it. Deposit protection (moat step 5) is section 11.
 
 ### 10a. Update the database (do this before the new site goes live)
 1. Open the [SQL Editor](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/sql/new), click **+ New query**.
@@ -214,3 +215,70 @@ The words live in one place: the `sublease_text` function in `supabase/subleases
 update public.site_settings set sublease_template_reviewed = true where id = 1;
 ```
 New subleases then drop the "pending lawyer review" notices. Subleases already made keep theirs, because signed text never changes.
+
+## 11. Deposit protection through Stripe (test mode first)
+
+Once the landlord approves a sublease that has a deposit, the two students can choose to pay the deposit through Rhedr instead of directly. **Rhedr never holds the money.** Stripe, a licensed payment company, does every money step:
+
+1. The poster taps **Set up the deposit payout with Stripe**, agrees to the deposit protection terms, and fills in Stripe's own page (name, date of birth, last 4 of SSN, bank account). Rhedr never sees those. Their Stripe account is set to **manual payouts**, so money only leaves it when Rhedr tells Stripe to.
+2. The subtenant agrees to the terms and pays on Stripe's checkout page (card, or bank account). The payment lands in the **poster's own Stripe account** and waits there.
+3. The subtenant has until 48 hours after move-in day starts (11:59 PM ET the day after the start date) to **report a problem**, or taps **I moved in, all good** to release it sooner.
+4. No problem: Rhedr tells Stripe to pay it out to the poster's bank. A problem: **you decide** on rhedr.com/admin, **Deposits**: pay it all out, refund it all, or refund part. Stripe does the refund.
+
+Every step shows up in the students' chat (which also emails them) and in the sublease's audit log. Rhedr takes no fee. Rhedr does pay Stripe's costs: about 2.9% + 30¢ on a card payment, 0.8% (max $5) on a bank payment, and Stripe's Connect fees (about $2 a month for each poster who got a payout that month, plus 0.25% + 25¢ per payout). On a $500 deposit by card that's roughly $17. **Rhedr also covers chargebacks** (when a student's bank takes a payment back), which is why problems should be reported on Rhedr instead.
+
+**It stays off until you turn it on, and stays in test mode until the lawyer okays it.** Test mode only shows on subleases where you (boaz@rhedr.com) are one of the two students, and only works with Stripe test keys, so no real money can move.
+
+### 11a. Make a Stripe account (10 minutes)
+1. Go to https://dashboard.stripe.com/register. Sign up with **boaz@rhedr.com**, then confirm the email Stripe sends.
+2. When it asks about your business, you can **skip** activating payments for now. You'll start in a **sandbox** (test mode): a banner at the top says so. Everything below happens in the sandbox.
+3. Turn on Connect: in the left menu click **Connect** (or search "Connect" at the top). Click **Get started**. When it asks what you're building, choose **Marketplace** (other people get paid through your platform). If it asks who pays fees, choose **Platform (Rhedr)**, and for onboarding choose **Stripe-hosted onboarding** with the **Express Dashboard**. Finish the questions.
+4. Optional, but students see it: **Settings** (gear icon), **Connect**, **Branding**: business name **Rhedr**, upload the square logo (`rhedr-logos/rhedr-D-final-google-profile-1024.png` in the project files), color `#c2410c`. **Save**.
+5. **Settings**, **Payment methods**: make sure **Cards** and **ACH Direct Debit** (US bank accounts) are on.
+
+### 11b. Copy the test secret key into Supabase
+1. In Stripe, click **Developers** (bottom left, or top right), then **API keys**. Next to **Secret key** (starts with `sk_test_`), click **Reveal** and copy it. Never paste it anywhere else.
+2. Open [Supabase Edge Function secrets](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/functions/secrets). Under **Add new secret**: Name `STRIPE_SECRET_KEY`, Value: the key you copied. Click **Save**.
+
+### 11c. Update the database and deploy the function
+1. Open the [SQL Editor](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/sql/new), click **+ New query**, paste the whole file [supabase/deposits.sql](https://github.com/Monkey-D-Wayne/hv-housing-and-subleasing/blob/main/supabase/deposits.sql) and click **Run**. Safe to run again. (subleases.sql only changed in its comments, so it doesn't need to run again.)
+2. [Edge Functions](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/functions), **Deploy a new function**, **Via Editor**. Name it exactly `deposits`. Delete the example code, paste the whole file [supabase/functions/deposits/index.ts](https://github.com/Monkey-D-Wayne/hv-housing-and-subleasing/blob/main/supabase/functions/deposits/index.ts), click **Deploy function**.
+3. In its **Details** (or **Settings**) tab, turn **off** "Verify JWT" and save, like the other functions. (Stripe can't send a Supabase sign-in; the function checks every caller itself.)
+
+### 11d. Tell Stripe where to send payment updates (webhook)
+1. In Stripe: **Developers**, **Webhooks** (newer dashboards call it **Workbench**, **Event destinations**). Click **Add endpoint** (or **+ Add destination**).
+2. Events from: **Your account**. Select these 5 events (type each name in the search box and tick it):
+   - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
+   - `checkout.session.expired`
+   - `charge.dispute.created`
+3. Destination type: **Webhook endpoint**. Endpoint URL:
+   ```
+   https://jszujotoetfhywyshxjq.supabase.co/functions/v1/deposits
+   ```
+   Click **Add endpoint** (or **Create destination**).
+4. On the endpoint's page, under **Signing secret**, click **Reveal** and copy it (starts with `whsec_`).
+5. Back in [Supabase secrets](https://supabase.com/dashboard/project/jszujotoetfhywyshxjq/functions/secrets), add a secret: Name `STRIPE_WEBHOOK_SECRET`, Value: what you copied. **Save**.
+
+### 11e. Turn on test mode and try it
+1. Open https://rhedr.com/admin, tab **Deposits**, choose **Test (only subleases with an admin in them)**.
+2. You need a sublease the landlord approved, with a deposit, where one of the two students is boaz@rhedr.com and the other is your psu.edu account (the same way you tested signing). Use a start date of today or tomorrow, so you can try the move-in steps.
+3. As the **poster**: open the chat, tap **Sublease**. The orange **Get the deposit through Rhedr** box is there. Tick the box, tap **Set up the deposit payout with Stripe**. On Stripe's page use the test values: phone `000 000 0000`, SMS code `000000`, date of birth `01/01/1901`, SSN last 4 `0000`, address line `address_full_match`, routing number `110000000`, account number `000123456789`. (If Stripe shows a **Use test data** button, that works too.) You come back to the chat and it says the payout is set up.
+4. As the **subtenant** (the other account): **Sublease**, tick the box, **Pay the deposit**. On Stripe's checkout page use card `4000 0000 0000 0077` (this test card makes the money available right away), any future date, any CVC, any ZIP. You come back and the chat says the deposit is held.
+5. Then try one of:
+   - **I moved in, all good** (shows from the start date): it's paid out right away.
+   - **Problem moving in?**: pick a reason, type what happened, **Report it**. You get an email; open **Deposits** in admin, choose a decision, type a reason (both students see it), **Decide**.
+   - Do nothing: an hourly job pays it out once the 48 hours pass.
+6. In Stripe (sandbox), **Connect**, **Accounts** shows the poster's account and its payouts; **Payments** shows the deposit and any refund.
+
+### 11f. Going live (only after the lawyer okays it)
+Don't do this until a lawyer has reviewed the setup and the deposit protection terms (the "Deposit protection" part of /terms). Then:
+1. Activate your Stripe account for real payments (Stripe asks for Rhedr's business details and your bank account), and redo 11a steps 3 to 5 outside the sandbox.
+2. Make the live webhook (11d with live mode on) and replace both secrets with the **live** values (`sk_live_...`, and the live `whsec_...`).
+3. Add a secret `DEPOSITS_LIVE_APPROVED` with value `yes`. Without it, the function refuses a live key.
+4. In the SQL Editor run:
+   ```sql
+   update public.site_settings set deposits_mode = 'live' where id = 1;
+   ```
+To turn it off at any time: rhedr.com/admin, **Deposits**, **Off**. Deposits already paid still finish (payout or refund).
